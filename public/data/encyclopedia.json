@@ -2234,6 +2234,78 @@
     ]
   },
   {
+    "id": "culinary-gardener",
+    "name": "The Culinary Gardener",
+    "type": "special",
+    "description": "A two-sided polypropylene shopper from the 2026 Mystery Packs, named on its hang tag as the Culinary Gardener. Both faces lay vintage engraved line art over a white field of faded Fearless Flyer-style copy, framed in black with tan borders. Front, \"the GARDENER\": a bearded garden gnome, seedlings, gloves, shears, a rake, daffodils, a songbird, and a galvanized watering can. Back, \"the HOME COOK\": wok, cast-iron skillet, whisks, corkscrew, mortar and pestle, and a citrus juicer. Lime-green side panels; the underside riffs on William Carlos Williams' icebox plums over a grocery checklist.",
+    "design": {
+      "subtitle": "Garden to Table",
+      "blurb": "A two-sided 2026 Mystery Pack shopper the hang tag calls the Culinary Gardener. Both faces lay vintage engraved line art over a white field of faded Fearless Flyer-style copy, framed in black with tan borders and black handles. The Gardener side gathers a bearded garden gnome, a raised planter of seedlings, gloves, pruning shears, a rake, daffodils, a songbird, a ladybug, and a big galvanized watering can. Flip it over and the Home Cook takes the kitchen: wok, cast-iron skillet, whisks, corkscrew, mortar and pestle, citrus juicer, and garlic. The side panels go loud lime green, and the underside prints a riff on William Carlos Williams' icebox plums over a grocery checklist.",
+      "angleCaptions": {
+        "front": "The GARDENER: a bearded garden gnome among seedlings, shears, a rake, daffodils, and a galvanized watering can",
+        "back": "The HOME COOK: wok, cast-iron skillet, whisks, corkscrew, mortar and pestle, and a citrus juicer",
+        "left": "Lime-green side panel: a bouquet of white flowers over butterflies, a spade, and a leafy sprig",
+        "right": "Lime-green side panel: an oversized fork and spoon, a gloved hand lifting a teaspoon",
+        "bottom": "\"I have eaten the plums that were in the icebox\" in a tan cloud over a TJ's grocery checklist"
+      }
+    },
+    "source": "https://www.ebay.com/itm/227660724188",
+    "year": 2026,
+    "referencePhotos": [
+      "bags/special-bags/culinary-gardener/front.png",
+      "bags/special-bags/culinary-gardener/back.png",
+      "bags/special-bags/culinary-gardener/left.png",
+      "bags/special-bags/culinary-gardener/right.png",
+      "bags/special-bags/culinary-gardener/bottom.png"
+    ],
+    "referencePhotoSources": {
+      "front": "https://www.ebay.com/itm/227660724188",
+      "back": "https://www.ebay.com/itm/227660724188",
+      "left": "https://www.ebay.com/itm/227660724188",
+      "right": "https://www.ebay.com/itm/227660724188",
+      "bottom": "https://www.ebay.com/itm/227660724188"
+    },
+    "materials": [
+      "polypropylene"
+    ]
+  },
+  {
+    "id": "mystery-pack",
+    "name": "Mystery Pack",
+    "type": "special",
+    "description": "The 2026 Mystery Pack's paper bag, reprinted as a kraft-brown polypropylene tote with black handles. Front: a wide-eyed, open-mouthed engraved young man under a big question mark, TRADER JOE'S across his forehead, above \"1-2-3 Mystery Pack Bag\". Back: the same man grinning beside a TRADER JOE'S speech bubble and the pack's fine print, ending \"It's a Mystery.\" Side panels: a hand raising a magnifying glass to an eye amid question marks. Underside: \"Excuse us. Did you Peek?\"",
+    "design": {
+      "subtitle": "Which Items? It's a Mystery",
+      "blurb": "The 2026 Mystery Pack bag, reprinted as a tote. Kraft-brown polypropylene with black handles carries the same vintage engraved young man as the paper pack. On the front he gapes wide-eyed under a big question mark, TRADER JOE'S printed across his forehead, above a numbered 1-2-3 and \"Mystery Pack Bag\" in old-fashioned type. Around back he's grinning, with a TRADER JOE'S speech bubble and the pack's own fine print: possibly household items, possibly pet food, possibly toilet paper. \"It's a Mystery.\" The side panels show a hand holding a magnifying glass over an eye in a storm of question marks, and the underside asks, \"Excuse us. Did you Peek?\"",
+      "angleCaptions": {
+        "front": "Wide-eyed and open-mouthed under a big question mark, TRADER JOE'S across his forehead: 1-2-3 Mystery Pack Bag",
+        "back": "Grinning beside a TRADER JOE'S speech bubble: \"Which items? It's a Mystery.\"",
+        "left": "A hand raises a magnifying glass to a watching eye, question marks tumbling all around",
+        "right": "The mirror image: magnifier and eye on the other hand, more question marks below",
+        "bottom": "\"Excuse us. Did you Peek?\" inside a thin white frame"
+      }
+    },
+    "source": "https://www.ebay.com/itm/227659357935",
+    "year": 2026,
+    "referencePhotos": [
+      "bags/special-bags/mystery-pack/front.png",
+      "bags/special-bags/mystery-pack/back.png",
+      "bags/special-bags/mystery-pack/left.png",
+      "bags/special-bags/mystery-pack/right.png",
+      "bags/special-bags/mystery-pack/bottom.png"
+    ],
+    "referencePhotoSources": {
+      "front": "https://www.ebay.com/itm/227659357935",
+      "back": "https://www.ebay.com/itm/227659357935",
+      "left": "https://www.ebay.com/itm/227659357935",
+      "right": "https://www.ebay.com/itm/227659357935",
+      "bottom": "https://www.ebay.com/itm/227659357935"
+    },
+    "materials": [
+      "polypropylene"
+    ]
+  },
+  {
     "id": "recycled-ocean-plastic",
     "name": "Recycled Ocean Plastic",
     "type": "special",
