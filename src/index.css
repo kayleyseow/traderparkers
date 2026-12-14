@@ -247,3 +247,34 @@ li[id^="note-"]:target > a {
   .frame-swing.is-releasing { transform: none; animation: none; }
   .glint-streak { animation: none !important; }
 }
+
+@keyframes us-map-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes us-map-pin-in {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes us-map-pin-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.2); }
+}
+
+@keyframes us-map-press {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+/* Small spaced-out section label (e.g. States & Cities on the Pantry progress bar). */
+.tj-section-label {
+  font-family: var(--tj-body);
+  letter-spacing: 0.35em;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.6;
+}

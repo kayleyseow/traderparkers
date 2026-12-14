@@ -12,6 +12,7 @@ import { DEFAULT_VISIBILITY } from '../types'
 import TopNav from '../TopNav'
 import Footer from '../Footer'
 import StoreChip from '../StoreChip'
+import UsMap from '../UsMap'
 import { defaultReferencePhotos } from '../bagPhotos'
 import { parseLocalDate } from '../dates'
 import { US_LOCALES } from '../usLocales'
@@ -320,6 +321,9 @@ export default function Pantry() {
         </header>
 
         {stats && <StatsRow stats={stats} visibility={visibility} />}
+        {bags && bags.length > 0 && visibility.state && (
+          <UsMap bags={bags} encyclopediaById={encyclopediaById} stores={stores} />
+        )}
 
         {bags === null && <LoadingState />}
         {bags && bags.length === 0 && <EmptyState />}
@@ -450,9 +454,9 @@ function FeaturedStat({
     <section
       aria-label={`${label} progress`}
       onMouseEnter={() => setRunId((r) => r + 1)}
-      className="mb-16 mt-2 mx-auto w-full max-w-[33.6rem] border-y-2 border-[var(--tj-ink)] px-4 py-8 text-center"
+      className="mb-10 mt-2 mx-auto w-full max-w-[33.6rem] border-b-2 border-[var(--tj-ink)] px-4 pt-2 pb-8 text-center"
     >
-      <p className="font-[var(--tj-body)] tracking-[0.35em] text-[0.7rem] uppercase font-semibold opacity-60 mb-5">
+      <p className="tj-section-label mb-5">
         {label}
       </p>
       <div className="flex items-baseline justify-center gap-2 mb-6">
@@ -519,7 +523,7 @@ function StatsRow({
   }
 
   return (
-    <div className="mb-12 mx-auto w-fit max-w-full border-y-2 border-[var(--tj-ink)] font-[var(--tj-body)] font-semibold tracking-[0.18em] text-sm">
+    <div className="mb-10 mx-auto w-fit max-w-full border-b-2 border-[var(--tj-ink)] font-[var(--tj-body)] font-semibold tracking-[0.18em] text-sm">
       {/* Mobile: vertical stack with horizontal dividers, full-width bars. */}
       <div className="sm:hidden flex flex-col divide-y-2 divide-[var(--tj-ink)] w-[20rem] max-w-[88vw] mx-auto">
         {cells.map((cell) => (
@@ -691,14 +695,26 @@ function FilterBar({
       )}
 
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <label className="flex-1 min-w-[14rem] max-w-md">
+        <label className="relative flex-1 min-w-[14rem] max-w-md">
           <span className="sr-only">Search the pantry</span>
+          <svg
+            aria-hidden
+            viewBox="0 0 24 24"
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--tj-ink)] opacity-60"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.2}
+            strokeLinecap="round"
+          >
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="M15.5 15.5 21 21" />
+          </svg>
           <input
             type="search"
             value={query}
             onChange={(e) => onQuery(e.target.value)}
             placeholder="Search memories, places, stores, states…"
-            className="w-full border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] px-3 py-2 font-[var(--tj-body)] text-sm outline-none focus:bg-white"
+            className="w-full border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] pl-9 pr-3 py-2 font-[var(--tj-body)] text-sm outline-none focus:bg-white"
           />
         </label>
         <label className="flex items-center gap-2 font-[var(--tj-body)] tracking-[0.2em] text-[0.7rem] uppercase font-semibold">
@@ -1010,7 +1026,6 @@ function BagCard({
   const heroSrc =
     bag.photos[0] ?? (encyclopediaEntry ? defaultReferencePhotos(encyclopediaEntry)[0] : undefined)
   const heroUrl = resolvePhotoUrl(heroSrc)
-  const usingFallbackPhotos = bag.photos.length === 0 && Boolean(heroSrc)
 
   // Frames sit flat (no resting tilt) so they look "museum-mounted" rather
   // than askew. The bag-tilt class still provides the hover lift behavior.
@@ -1137,11 +1152,6 @@ function BagCard({
         </Link>
       </div>
 
-      {usingFallbackPhotos && (
-        <p className="mt-3 text-center font-[var(--tj-body)] tracking-[0.18em] text-[0.55rem] uppercase opacity-45">
-          Reference photos shown. Parker hasn't added her own yet.
-        </p>
-      )}
     </article>
   )
 }
