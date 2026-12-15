@@ -140,6 +140,26 @@
     "url": "https://locations.traderjoes.com/az/phoenix/282/"
   },
   {
+    "storeNumber": "320",
+    "name": "Phoenix",
+    "streetAddress": "21001 North Tatum Blvd",
+    "city": "Phoenix",
+    "state": "AZ",
+    "zip": "85050",
+    "phone": "480-999-3209",
+    "url": "https://locations.traderjoes.com/az/phoenix/320/"
+  },
+  {
+    "storeNumber": "321",
+    "name": "Phoenix",
+    "streetAddress": "4519 East Thomas Rd",
+    "city": "Phoenix",
+    "state": "AZ",
+    "zip": "85018",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/az/phoenix/321/"
+  },
+  {
     "storeNumber": "90",
     "name": "Phoenix - Town & Country",
     "streetAddress": "4821 N 20Th St",
@@ -206,7 +226,7 @@
     "city": "Tucson",
     "state": "AZ",
     "zip": "85719",
-    "phone": "",
+    "phone": "520-265-8872",
     "url": "https://locations.traderjoes.com/az/tucson/288/"
   },
   {
@@ -276,7 +296,7 @@
     "city": "Anaheim Hills",
     "state": "CA",
     "zip": "92807",
-    "phone": "",
+    "phone": "657-213-7194",
     "url": "https://locations.traderjoes.com/ca/anaheim-hills/295/"
   },
   {
@@ -932,7 +952,7 @@
   {
     "storeNumber": "103",
     "name": "Laguna Niguel - Ocean Ranch",
-    "streetAddress": "32351 Street of the Golden Lantern",
+    "streetAddress": "32391 Golden Lantern",
     "city": "Laguna Niguel",
     "state": "CA",
     "zip": "92677",
@@ -948,6 +968,16 @@
     "zip": "94904",
     "phone": "415-945-7955",
     "url": "https://locations.traderjoes.com/ca/greenbrae/235/"
+  },
+  {
+    "storeNumber": "313",
+    "name": "Leucadia",
+    "streetAddress": "1590 Leucadia Blvd",
+    "city": "Leucadia",
+    "state": "CA",
+    "zip": "92024",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/ca/leucadia/313/"
   },
   {
     "storeNumber": "208",
@@ -1386,7 +1416,7 @@
     "city": "Paso Robles",
     "state": "CA",
     "zip": "93446",
-    "phone": "",
+    "phone": "805-464-6634",
     "url": "https://locations.traderjoes.com/ca/paso-robles/291/"
   },
   {
@@ -1500,6 +1530,16 @@
     "url": "https://locations.traderjoes.com/ca/redondo-bch-/38/"
   },
   {
+    "storeNumber": "314",
+    "name": "Riverbank",
+    "streetAddress": "2135 Claribel Rd",
+    "city": "Riverbank",
+    "state": "CA",
+    "zip": "95367",
+    "phone": "209-542-1011",
+    "url": "https://locations.traderjoes.com/ca/riverbank/314/"
+  },
+  {
     "storeNumber": "15",
     "name": "Riverside",
     "streetAddress": "6225 Riverside Plaza",
@@ -1588,6 +1628,16 @@
     "zip": "92128",
     "phone": "858-673-0526",
     "url": "https://locations.traderjoes.com/ca/san-diego/23/"
+  },
+  {
+    "storeNumber": "299",
+    "name": "San Diego - Clairemont",
+    "streetAddress": "3962 Clairemont Mesa Blvd",
+    "city": "San Diego",
+    "state": "CA",
+    "zip": "92117",
+    "phone": "858-224-8885",
+    "url": "https://locations.traderjoes.com/ca/san-diego/299/"
   },
   {
     "storeNumber": "26",
@@ -2360,6 +2410,16 @@
     "url": "https://locations.traderjoes.com/co/denver/302/"
   },
   {
+    "storeNumber": "311",
+    "name": "Denver",
+    "streetAddress": "8564 East Northfield Blvd",
+    "city": "Denver",
+    "state": "CO",
+    "zip": "80238",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/co/denver/311/"
+  },
+  {
     "storeNumber": "300",
     "name": "Denver Grocery",
     "streetAddress": "750 N Colorado Blvd",
@@ -2640,6 +2700,16 @@
     "url": "https://locations.traderjoes.com/fl/boca-raton/773/"
   },
   {
+    "storeNumber": "877",
+    "name": "Boynton Beach",
+    "streetAddress": "334 N Congress Ave",
+    "city": "Boynton Beach",
+    "state": "FL",
+    "zip": "33426",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/fl/boynton-beach/877/"
+  },
+  {
     "storeNumber": "781",
     "name": "Coral Gables",
     "streetAddress": "211 S. Dixie Highway",
@@ -2796,7 +2866,7 @@
     "city": "Orlando",
     "state": "FL",
     "zip": "32828",
-    "phone": "",
+    "phone": "321-445-0119",
     "url": "https://locations.traderjoes.com/fl/orlando/876/"
   },
   {
@@ -2848,6 +2918,16 @@
     "zip": "33156",
     "phone": "305-661-1432",
     "url": "https://locations.traderjoes.com/fl/miami/770/"
+  },
+  {
+    "storeNumber": "846",
+    "name": "Sarasota",
+    "streetAddress": "8199 S Tamiami Trail",
+    "city": "Sarasota",
+    "state": "FL",
+    "zip": "34231",
+    "phone": "941-491-6483",
+    "url": "https://locations.traderjoes.com/fl/sarasota/846/"
   },
   {
     "storeNumber": "761",
@@ -2906,7 +2986,7 @@
     "city": "West Palm Beach",
     "state": "FL",
     "zip": "33405",
-    "phone": "",
+    "phone": "561-566-5402",
     "url": "https://locations.traderjoes.com/fl/west-palm-beach/796/"
   },
   {
@@ -2966,7 +3046,7 @@
     "city": "Johns Creek",
     "state": "GA",
     "zip": "30097",
-    "phone": "",
+    "phone": "770-676-2632",
     "url": "https://locations.traderjoes.com/ga/johns-creek/806/"
   },
   {
@@ -3110,6 +3190,26 @@
     "url": "https://locations.traderjoes.com/il/batavia/689/"
   },
   {
+    "storeNumber": "884",
+    "name": "Chicago",
+    "streetAddress": "804 West Montrose Ave",
+    "city": "Chicago",
+    "state": "IL",
+    "zip": "60613",
+    "phone": "773-200-2770",
+    "url": "https://locations.traderjoes.com/il/chicago/884/"
+  },
+  {
+    "storeNumber": "860",
+    "name": "Chicago",
+    "streetAddress": "6191 N Lincoln Ave",
+    "city": "Chicago",
+    "state": "IL",
+    "zip": "60659",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/il/chicago/860/"
+  },
+  {
     "storeNumber": "688",
     "name": "Chicago",
     "streetAddress": "3745 N Lincoln Ave",
@@ -3210,6 +3310,16 @@
     "url": "https://locations.traderjoes.com/il/chicago/706/"
   },
   {
+    "storeNumber": "880",
+    "name": "Joliet",
+    "streetAddress": "2741 Plainfield Rd",
+    "city": "Joliet",
+    "state": "IL",
+    "zip": "60435",
+    "phone": "815-642-2224",
+    "url": "https://locations.traderjoes.com/il/joliet/880/"
+  },
+  {
     "storeNumber": "685",
     "name": "La Grange",
     "streetAddress": "25 N la Grange Rd",
@@ -3286,7 +3396,7 @@
     "city": "Oswego",
     "state": "IL",
     "zip": "60543",
-    "phone": "",
+    "phone": "630-324-4002",
     "url": "https://locations.traderjoes.com/il/oswego/861/"
   },
   {
@@ -3366,7 +3476,7 @@
     "city": "Merriam",
     "state": "KS",
     "zip": "66202",
-    "phone": "",
+    "phone": "913-354-3961",
     "url": "https://locations.traderjoes.com/ks/merriam/821/"
   },
   {
@@ -3456,7 +3566,7 @@
     "city": "Lafayette",
     "state": "LA",
     "zip": "70508",
-    "phone": "",
+    "phone": "337-352-5744",
     "url": "https://locations.traderjoes.com/la/lafayette/807/"
   },
   {
@@ -3466,7 +3576,7 @@
     "city": "Mandeville",
     "state": "LA",
     "zip": "70471",
-    "phone": "",
+    "phone": "504-497-0926",
     "url": "https://locations.traderjoes.com/la/mandeville/863/"
   },
   {
@@ -3486,7 +3596,7 @@
     "city": "New Orleans",
     "state": "LA",
     "zip": "70115",
-    "phone": "",
+    "phone": "504-327-4795",
     "url": "https://locations.traderjoes.com/la/new-orleans/793/"
   },
   {
@@ -3710,13 +3820,23 @@
     "url": "https://locations.traderjoes.com/ma/peabody/516/"
   },
   {
+    "storeNumber": "581",
+    "name": "Quincy",
+    "streetAddress": "111 General Mcconville Way",
+    "city": "Quincy",
+    "state": "MA",
+    "zip": "02169",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/ma/quincy/581/"
+  },
+  {
     "storeNumber": "873",
     "name": "Reading",
     "streetAddress": "34 Walkers Brook Drive",
     "city": "Reading",
     "state": "MA",
     "zip": "01867",
-    "phone": "",
+    "phone": "781-903-8503",
     "url": "https://locations.traderjoes.com/ma/reading/873/"
   },
   {
@@ -3768,6 +3888,16 @@
     "zip": "21401",
     "phone": "410-573-0505",
     "url": "https://locations.traderjoes.com/md/annapolis/650/"
+  },
+  {
+    "storeNumber": "883",
+    "name": "Baltimore - Anneslie",
+    "streetAddress": "6311 York Road",
+    "city": "Baltimore",
+    "state": "MD",
+    "zip": "21212",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/md/baltimore/883/"
   },
   {
     "storeNumber": "645",
@@ -3908,6 +4038,16 @@
     "zip": "48823",
     "phone": "517-274-8581",
     "url": "https://locations.traderjoes.com/mi/east-lansing/804/"
+  },
+  {
+    "storeNumber": "881",
+    "name": "Farmington Hills",
+    "streetAddress": "27658 Middlebelt Rd",
+    "city": "Farmington Hills",
+    "state": "MI",
+    "zip": "48334",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/mi/farmington-hills/881/"
   },
   {
     "storeNumber": "707",
@@ -4270,6 +4410,16 @@
     "url": "https://locations.traderjoes.com/ne/lincoln/722/"
   },
   {
+    "storeNumber": "872",
+    "name": "Omaha",
+    "streetAddress": "210 N 191 St",
+    "city": "Omaha",
+    "state": "NE",
+    "zip": "68022",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/ne/omaha/872/"
+  },
+  {
     "storeNumber": "719",
     "name": "Omaha",
     "streetAddress": "10305 Pacific St",
@@ -4410,6 +4560,16 @@
     "url": "https://locations.traderjoes.com/nj/iselin/593/"
   },
   {
+    "storeNumber": "874",
+    "name": "Jersey City",
+    "streetAddress": "55 Hudson St",
+    "city": "Jersey City",
+    "state": "NJ",
+    "zip": "07302",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/nj/jersey-city/874/"
+  },
+  {
     "storeNumber": "631",
     "name": "Marlton",
     "streetAddress": "300 P Route 73 s",
@@ -4492,7 +4652,7 @@
   {
     "storeNumber": "592",
     "name": "West Orange",
-    "streetAddress": "471 Mt Pleasant Ave",
+    "streetAddress": "457 Mt Pleasant Ave",
     "city": "West Orange",
     "state": "NJ",
     "zip": "07052",
@@ -4950,6 +5110,16 @@
     "url": "https://locations.traderjoes.com/ny/staten-island/580/"
   },
   {
+    "storeNumber": "570",
+    "name": "Syracuse",
+    "streetAddress": "3515 West Genesee St",
+    "city": "Syracuse",
+    "state": "NY",
+    "zip": "13219",
+    "phone": "680-288-2769",
+    "url": "https://locations.traderjoes.com/ny/syracuse/570/"
+  },
+  {
     "storeNumber": "537",
     "name": "Syracuse",
     "streetAddress": "3422 Erie Blvd e",
@@ -5010,6 +5180,16 @@
     "url": "https://locations.traderjoes.com/ny/williamsville/575/"
   },
   {
+    "storeNumber": "596",
+    "name": "Yonkers",
+    "streetAddress": "2482 Central Park Ave",
+    "city": "Yonkers",
+    "state": "NY",
+    "zip": "10710",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/ny/yonkers/596/"
+  },
+  {
     "storeNumber": "567",
     "name": "Yorktown",
     "streetAddress": "3240 Crompond Road",
@@ -5068,6 +5248,16 @@
     "zip": "44060",
     "phone": "440-350-7216",
     "url": "https://locations.traderjoes.com/oh/mentor/709/"
+  },
+  {
+    "storeNumber": "599",
+    "name": "University Heights",
+    "streetAddress": "2643 Warrensville Center Rd",
+    "city": "University Heights",
+    "state": "OH",
+    "zip": "44118",
+    "phone": "216-616-9025",
+    "url": "https://locations.traderjoes.com/oh/university-heights/599/"
   },
   {
     "storeNumber": "677",
@@ -5138,6 +5328,16 @@
     "zip": "97005",
     "phone": "503-626-7398",
     "url": "https://locations.traderjoes.com/or/beaverton/141/"
+  },
+  {
+    "storeNumber": "363",
+    "name": "Bend",
+    "streetAddress": "61284 S Hwy 97",
+    "city": "Bend",
+    "state": "OR",
+    "zip": "97702",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/or/bend/363/"
   },
   {
     "storeNumber": "150",
@@ -5596,7 +5796,7 @@
     "city": "Austin",
     "state": "TX",
     "zip": "78759",
-    "phone": "512-241-1248",
+    "phone": "512-241-1285",
     "url": "https://locations.traderjoes.com/tx/austin/454/"
   },
   {
@@ -5628,6 +5828,26 @@
     "zip": "78738",
     "phone": "737-379-1680",
     "url": "https://locations.traderjoes.com/tx/bee-cave/450/"
+  },
+  {
+    "storeNumber": "434",
+    "name": "Bellaire",
+    "streetAddress": "5130 Bellaire Blvd",
+    "city": "Bellaire",
+    "state": "TX",
+    "zip": "77401",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/tx/bellaire/434/"
+  },
+  {
+    "storeNumber": "458",
+    "name": "Cedar Park",
+    "streetAddress": "1800 E Whitestone Blvd",
+    "city": "Cedar Park",
+    "state": "TX",
+    "zip": "78613",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/tx/cedar-park/458/"
   },
   {
     "storeNumber": "456",
@@ -5666,7 +5886,7 @@
     "city": "Dallas",
     "state": "TX",
     "zip": "75254",
-    "phone": "972-239-3901",
+    "phone": "972-239-3910",
     "url": "https://locations.traderjoes.com/tx/dallas/407/"
   },
   {
@@ -5716,7 +5936,7 @@
     "city": "Houston",
     "state": "TX",
     "zip": "77098",
-    "phone": "713-526-4034",
+    "phone": "713-526-4142",
     "url": "https://locations.traderjoes.com/tx/houston/426/"
   },
   {
@@ -5760,13 +5980,23 @@
     "url": "https://locations.traderjoes.com/tx/kingwood/433/"
   },
   {
+    "storeNumber": "412",
+    "name": "Mansfield",
+    "streetAddress": "1580 E Debbie Ln",
+    "city": "Mansfield",
+    "state": "TX",
+    "zip": "76063",
+    "phone": "",
+    "url": "https://locations.traderjoes.com/tx/mansfield/412/"
+  },
+  {
     "storeNumber": "408",
     "name": "McKinney",
     "streetAddress": "2851 Craig Dr",
     "city": "McKinney",
     "state": "TX",
     "zip": "75070",
-    "phone": "214-491-1893",
+    "phone": "214-491-1894",
     "url": "https://locations.traderjoes.com/tx/mckinney/408/"
   },
   {
@@ -5786,7 +6016,7 @@
     "city": "Plano",
     "state": "TX",
     "zip": "75093",
-    "phone": "972-312-9538",
+    "phone": "972-312-9539",
     "url": "https://locations.traderjoes.com/tx/plano/402/"
   },
   {
@@ -5872,11 +6102,11 @@
   {
     "storeNumber": "356",
     "name": "Herriman",
-    "streetAddress": "4850 W 13400 South",
+    "streetAddress": "4918 West 13400 South",
     "city": "Herriman",
     "state": "UT",
     "zip": "84096",
-    "phone": "",
+    "phone": "385-462-2150",
     "url": "https://locations.traderjoes.com/ut/herriman/356/"
   },
   {
@@ -5928,6 +6158,16 @@
     "zip": "84106",
     "phone": "801-720-8834",
     "url": "https://locations.traderjoes.com/ut/salt-lake-city/354/"
+  },
+  {
+    "storeNumber": "359",
+    "name": "West Jordan",
+    "streetAddress": "5561 W 7800 s",
+    "city": "West Jordan",
+    "state": "UT",
+    "zip": "84081",
+    "phone": "801-905-8615",
+    "url": "https://locations.traderjoes.com/ut/west-jordan/359/"
   },
   {
     "storeNumber": "647",
@@ -6376,7 +6616,7 @@
     "city": "Spokane Valley",
     "state": "WA",
     "zip": "99216",
-    "phone": "",
+    "phone": "509-661-2014",
     "url": "https://locations.traderjoes.com/wa/spokane-valley/296/"
   },
   {
