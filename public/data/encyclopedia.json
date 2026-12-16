@@ -1733,6 +1733,212 @@
     ]
   },
   {
+    "id": "reusable-gift-bag",
+    "name": "Reusable Gift Bags",
+    "type": "standard",
+    "description": "Trader Joe's half-size polypropylene gift bags, sold as sets of three: the 2023 Gift Bag for All Seasons (Pasta, Party, Food), the 2024 holiday set (Pink, Blue, White), and the 2026 holiday set (Gingerbread, Dessert, Woodland).",
+    "design": {
+      "subtitle": "Three to a Set",
+      "blurb": "Trader Joe’s half-size gift bags, made from the same washable polypropylene as the reusable shopping bags and sold in sets of three designs for well under a dollar apiece.\n\nThe first set, the Gift Bag for All Seasons, showed up in December 2023 at $0.79 and came back in 2026: Pasta, a field of yellow noodle shapes labeled in handwriting with PASTA shouted down the sides; Party, with hats, milkshakes, pies, and champagne flutes over checkerboard sides; and Food, bright produce and sweets over blue oven mitts and teacups, with a can of Trader Joe’s Corn tucked in, of course. Holiday sets followed for $0.79 apiece (item 079477). The 2024 set paired a pink “Eat Drink and Be Merry” bag with blue vintage ornaments and a cream print of pomegranates and mushrooms. The 2026 set went cozier: chocolate-brown gingerbread houses, a cream bakery of pies and cakes, and a white winter woodland of bears, owls, and a snowman. Every bag in both holiday sets has plaid or striped short sides."
+    },
+    "source": "https://www.traderjoes.com/home/products/pdp/gift-bag-for-all-seasons-076669",
+    "year": 2023,
+    "materials": [
+      "polypropylene"
+    ],
+    "variants": [
+      {
+        "id": "pasta",
+        "name": "Pasta",
+        "description": "Black handles; white body scattered with yellow pasta shapes, each labeled in handwriting. The short sides are covered in maroon PASTA lettering.",
+        "referencePhotos": [
+          "bags/special-bags/gift-bag-for-all-seasons/pasta/front.png",
+          "bags/special-bags/gift-bag-for-all-seasons/pasta/back.png",
+          "bags/special-bags/gift-bag-for-all-seasons/pasta/left.png",
+          "bags/special-bags/gift-bag-for-all-seasons/pasta/right.png",
+          "bags/special-bags/gift-bag-for-all-seasons/pasta/bottom.png"
+        ],
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Limited-Trader-Joes-Pasta-Themed-Gift-Bag-6a726d3c44ad4d9633528203",
+          "back": "https://poshmark.com/listing/Trader-Joes-Plastic-Reusable-SmallShopping-Tote-Bag-Pasta-65bd901c0c84270f8406da2c",
+          "left": "https://poshmark.com/listing/Trader-Joes-Gift-Bag-for-All-Seasons-Pasta-Party-and-Food-Set-of-3-69e3dd88243dae7d9fdf7199",
+          "right": "https://poshmark.com/listing/Trader-Joes-Gift-Bag-for-all-Seasons-657463bcdff94dab4e673d50",
+          "bottom": "https://poshmark.com/listing/Trader-Joes-Gift-Bag-for-All-Seasons-Pasta-Party-and-Food-Set-of-3-69e3dd88243dae7d9fdf7199"
+        },
+        "group": "2023 · All Seasons",
+        "year": 2023
+      },
+      {
+        "id": "party",
+        "name": "Party",
+        "description": "Maroon handles; white body with party hats, milkshakes, pies, donuts, champagne flutes, and cupcakes in red, brown, and lavender. Checkerboard short sides.",
+        "referencePhotos": [
+          "bags/special-bags/gift-bag-for-all-seasons/party/front.png",
+          "bags/special-bags/gift-bag-for-all-seasons/party/back.png",
+          "bags/special-bags/gift-bag-for-all-seasons/party/left.png",
+          "bags/special-bags/gift-bag-for-all-seasons/party/right.png",
+          "bags/special-bags/gift-bag-for-all-seasons/party/bottom.png"
+        ],
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes-Gift-Bag-for-all-Seasons-Desserts-NWT-68e703739f19e2e6efca5c4f",
+          "back": "https://poshmark.com/listing/Trader-Joes-Gift-Bag-for-all-Seasons-657463bcdff94dab4e673d50",
+          "left": "https://poshmark.com/listing/Trader-Joes-Gift-Bag-for-all-Seasons-Desserts-NWT-68e703739f19e2e6efca5c4f",
+          "right": "https://poshmark.com/listing/Trader-Joes-Gift-Bag-for-All-Seasons-Pasta-Party-and-Food-Set-of-3-69e3dd88243dae7d9fdf7199",
+          "bottom": "https://poshmark.com/listing/Trader-Joes-Gift-Bag-for-all-Seasons-Desserts-NWT-68e703739f19e2e6efca5c4f"
+        },
+        "group": "2023 · All Seasons",
+        "year": 2023
+      },
+      {
+        "id": "food",
+        "name": "Food",
+        "description": "Orange-red handles; light-blue body with oven mitts, teacups, and whisks behind bright foods: a tomato, an artichoke, butternut squash, a cupcake, an ice cream cone, and a can of Trader Joe’s Corn. Polka-dot short sides.",
+        "referencePhotos": [
+          "bags/special-bags/gift-bag-for-all-seasons/food/front.png",
+          "bags/special-bags/gift-bag-for-all-seasons/food/back.png",
+          "bags/special-bags/gift-bag-for-all-seasons/food/left.png",
+          "bags/special-bags/gift-bag-for-all-seasons/food/right.png",
+          "bags/special-bags/gift-bag-for-all-seasons/food/bottom.png"
+        ],
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes-Gift-Bag-for-all-Seasons-657463bcdff94dab4e673d50",
+          "back": "https://poshmark.com/listing/Trader-Joes-Gift-Bags-For-All-Seasons-Set-of-2-Food-Foodie-Theme-NWT-6aefa2fe7aaa648ed5001a79",
+          "left": "https://poshmark.com/listing/2-Trader-Joes-Gift-Bags-6720f607cf86b1e5da2be62e",
+          "right": "https://poshmark.com/listing/Trader-Joes-Gift-Bag-6a09e6379936d6cdb7846c95",
+          "bottom": "https://poshmark.com/listing/2-Trader-Joes-Gift-Bags-6720f607cf86b1e5da2be62e"
+        },
+        "group": "2023 · All Seasons",
+        "year": 2023
+      },
+      {
+        "id": "2024-pink",
+        "name": "Pink",
+        "group": "2024 · Holiday",
+        "year": 2024,
+        "description": "Pink handles; \"Eat Drink and Be Merry with Trader Joe’s\" in a wreath of holiday treats: wine, candy canes, pretzels, cheese, mushrooms. Plaid short sides.",
+        "referencePhotos": [
+          "bags/standard-bags/reusable-gift-bag/2024-pink/front.png",
+          "bags/standard-bags/reusable-gift-bag/2024-pink/back.png",
+          "bags/standard-bags/reusable-gift-bag/2024-pink/left.png",
+          "bags/standard-bags/reusable-gift-bag/2024-pink/right.png",
+          "bags/standard-bags/reusable-gift-bag/2024-pink/bottom.png"
+        ],
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/NWT-Trader-Joes-Pink-Eat-Drink-and-Be-Merry-Holiday-Gift-Bag-Tote-SKU-79477-67fbf280006e43a5c0c55496",
+          "back": "https://poshmark.com/listing/TRADER-JOES-Holiday-Gift-Tote-Bag-6753c82abfd9a6be6e366b8b",
+          "left": "https://poshmark.com/listing/Trader-Joes-Eat-Drink-and-Be-Merry-Small-Holiday-Tote-6a6d668bb09b7c0fc8b78178",
+          "right": "https://poshmark.com/listing/Trader-Joes-Eat-Drink-and-Be-Merry-Small-Holiday-Tote-6a6d668bb09b7c0fc8b78178",
+          "bottom": "https://poshmark.com/listing/NWT-Trader-Joes-Pink-Eat-Drink-and-Be-Merry-Holiday-Gift-Bag-Tote-SKU-79477-67fbf280006e43a5c0c55496"
+        }
+      },
+      {
+        "id": "2024-blue",
+        "name": "Blue",
+        "group": "2024 · Holiday",
+        "year": 2024,
+        "description": "Navy handles; vintage pink, red, and white Christmas ornaments on royal blue. Pink-and-red striped short sides.",
+        "referencePhotos": [
+          "bags/standard-bags/reusable-gift-bag/2024-blue/front.png",
+          "bags/standard-bags/reusable-gift-bag/2024-blue/back.png",
+          "bags/standard-bags/reusable-gift-bag/2024-blue/left.png",
+          "bags/standard-bags/reusable-gift-bag/2024-blue/right.png",
+          "bags/standard-bags/reusable-gift-bag/2024-blue/bottom.png"
+        ],
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes-Reusable-Gift-Bag-Set-Holidays-693df98d850012c9b7ebfe44",
+          "left": "https://poshmark.com/listing/Trader-Joes-reusable-gift-bag-675796776ccbb62e42387520",
+          "right": "https://poshmark.com/listing/Trader-Joes-reusable-gift-bag-675796776ccbb62e42387520",
+          "bottom": "https://poshmark.com/listing/NWT-Trader-Joes-Blue-Holiday-Ornament-Reusable-Gift-Bag-Tote-SKU-79477-67fbf3ef001542ca97c5dde1",
+          "back": "https://poshmark.com/listing/Trader-Joes-Reusable-Gift-Bag-Set-Holidays-693df98d850012c9b7ebfe44"
+        }
+      },
+      {
+        "id": "2024-white",
+        "name": "White",
+        "group": "2024 · Holiday",
+        "year": 2024,
+        "description": "Red handles; pomegranates, red-capped mushrooms, pink pine sprigs, and blue snowflakes on cream. Navy-striped short sides.",
+        "referencePhotos": [
+          "bags/standard-bags/reusable-gift-bag/2024-white/front.png",
+          "bags/standard-bags/reusable-gift-bag/2024-white/back.png",
+          "bags/standard-bags/reusable-gift-bag/2024-white/left.png",
+          "bags/standard-bags/reusable-gift-bag/2024-white/right.png",
+          "bags/standard-bags/reusable-gift-bag/2024-white/bottom.png"
+        ],
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/NWT-Trader-Joes-Cream-Holiday-Mushroom-Pomegranate-Gift-Bag-Tote-SKU-79477-67fbf39388849a057d314900",
+          "back": "https://poshmark.com/listing/Trader-Joes-Reusable-Gift-Bag-Set-Holidays-693df98d850012c9b7ebfe44",
+          "left": "https://poshmark.com/listing/Lot-of-Two-Trader-Joes-Reusable-Gift-Bags-White-Woodland-Print-6af11dbb7e297b64c0f874f0",
+          "right": "https://poshmark.com/listing/Lot-of-Two-Trader-Joes-Reusable-Gift-Bags-White-Woodland-Print-6af11dbb7e297b64c0f874f0",
+          "bottom": "https://poshmark.com/listing/NWT-Trader-Joes-Cream-Holiday-Mushroom-Pomegranate-Gift-Bag-Tote-SKU-79477-67fbf39388849a057d314900"
+        }
+      },
+      {
+        "id": "2026-gingerbread",
+        "name": "Gingerbread",
+        "group": "2026 · Holiday",
+        "year": 2026,
+        "description": "Red-brown handles; gingerbread houses, gingerbread men, stars, and snowflakes on chocolate brown. Red, pink, and cream plaid sides.",
+        "referencePhotos": [
+          "bags/standard-bags/reusable-gift-bag/2026-gingerbread/front.png",
+          "bags/standard-bags/reusable-gift-bag/2026-gingerbread/back.png",
+          "bags/standard-bags/reusable-gift-bag/2026-gingerbread/left.png",
+          "bags/standard-bags/reusable-gift-bag/2026-gingerbread/right.png",
+          "bags/standard-bags/reusable-gift-bag/2026-gingerbread/bottom.png"
+        ],
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes-Mini-Reusable-Gift-Tote-Bag-Gingerbread-Cookies-Houses-w-Plaid-6b1db2478b21c81782340369",
+          "back": "https://www.ebay.com/itm/128246609173",
+          "left": "https://poshmark.com/listing/Trader-Joes-Red-Gingerbread-Reusable-Gift-Bag-6b208960e625d2e8e94d8f02",
+          "right": "https://poshmark.com/listing/Trader-Joes-Red-Gingerbread-Reusable-Gift-Bag-6b208960e625d2e8e94d8f02",
+          "bottom": "https://poshmark.com/listing/2026-Trader-Joes-Holiday-Reusable-Gift-Bag-Set-NWT-6b13a49b7049a114a28a8558"
+        }
+      },
+      {
+        "id": "2026-dessert",
+        "name": "Dessert",
+        "group": "2026 · Holiday",
+        "year": 2026,
+        "description": "Red-brown handles; pies, cakes, cookies, cherries, and candy canes on cream. Red, olive, and cream striped sides; solid pink bottom.",
+        "referencePhotos": [
+          "bags/standard-bags/reusable-gift-bag/2026-dessert/front.png",
+          "bags/standard-bags/reusable-gift-bag/2026-dessert/back.png",
+          "bags/standard-bags/reusable-gift-bag/2026-dessert/left.png",
+          "bags/standard-bags/reusable-gift-bag/2026-dessert/right.png",
+          "bags/standard-bags/reusable-gift-bag/2026-dessert/bottom.png"
+        ],
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes-Mini-Reusable-Gift-Tote-Bag-Winter-Holiday-Christmas-Desserts-NWT-6b1a1afeb94eb882c9ce2d59",
+          "left": "https://poshmark.com/listing/Trader-Joes-Reusable-Holiday-Gift-Bags-Set-of-3-Christmas-Tote-Bags-13x10x7-6b254681571a7edd9b0dba95",
+          "right": "https://poshmark.com/listing/Trader-Joes-Reusable-Holiday-Gift-Bags-Set-of-3-Christmas-Tote-Bags-13x10x7-6b254681571a7edd9b0dba95",
+          "bottom": "https://poshmark.com/listing/NWT-Trader-Joes-Reusable-Gift-Bag-Holiday-Edition-Limited-Time-2026-6b241f20a1bf20b20a2e169c",
+          "back": "https://poshmark.com/listing/Trader-Joes-Mini-Reusable-Gift-Tote-Bag-Winter-Holiday-Christmas-Desserts-NWT-6b1a1afeb94eb882c9ce2d59"
+        }
+      },
+      {
+        "id": "2026-woodland",
+        "name": "Woodland",
+        "group": "2026 · Holiday",
+        "year": 2026,
+        "description": "Red-brown handles; bears, owls, squirrels, a snowman, and a stocking among pine trees on white. Red, blue, and cream plaid sides; red-orange bottom.",
+        "referencePhotos": [
+          "bags/standard-bags/reusable-gift-bag/2026-woodland/front.png",
+          "bags/standard-bags/reusable-gift-bag/2026-woodland/back.png",
+          "bags/standard-bags/reusable-gift-bag/2026-woodland/left.png",
+          "bags/standard-bags/reusable-gift-bag/2026-woodland/right.png",
+          "bags/standard-bags/reusable-gift-bag/2026-woodland/bottom.png"
+        ],
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes-Mini-Reusable-Gift-Tote-Bag-Winter-Snow-Woodland-Animals-w-Plaid-6b1ea965b75e9f0aa4bef2fb",
+          "left": "https://poshmark.com/listing/Red-Cream-Holiday-Reusable-Gift-Bag-6b208b0d6c3583b2555fa145",
+          "right": "https://poshmark.com/listing/Red-Cream-Holiday-Reusable-Gift-Bag-6b208b0d6c3583b2555fa145",
+          "bottom": "https://poshmark.com/listing/2026-Trader-Joes-Holiday-Reusable-Gift-Bag-Set-NWT-6b13a49b7049a114a28a8558",
+          "back": "https://poshmark.com/listing/Trader-Joes-Mini-Reusable-Gift-Tote-Bag-Winter-Snow-Woodland-Animals-w-Plaid-6b1ea965b75e9f0aa4bef2fb"
+        }
+      }
+    ]
+  },
+  {
     "id": "stand-up-collapsible",
     "name": "Stand-Up Collapsible Grocery Bag",
     "type": "standard",
