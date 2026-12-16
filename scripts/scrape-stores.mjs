@@ -45,6 +45,11 @@ function extractZip(title) {
   return title?.match(/\b(\d{5})\b/)?.[1] ?? null
 }
 
+// Fallback when the page title has no store name: "south-pasadena" -> "South Pasadena".
+function titleFromSlug(slug) {
+  return slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+}
+
 function extractStoreName(title) {
   // "Bedford (562) | ..." -> "Bedford"
   return title?.match(/^([^(]+?)\s*\(\d+\)/)?.[1]?.trim() ?? null
@@ -85,7 +90,7 @@ async function scrapeStorePage(store) {
   const title = extractTitle(html)
   return {
     storeNumber: store.storeNumber,
-    name: extractStoreName(title) ?? store.citySlug,
+    name: extractStoreName(title) ?? titleFromSlug(store.citySlug),
     streetAddress: extractMeta(html, 'business:contact_data:street_address'),
     city: extractMeta(html, 'business:contact_data:locality') ?? null,
     state: store.state,

@@ -71,7 +71,7 @@
   },
   {
     "storeNumber": "285",
-    "name": "gilbert",
+    "name": "Gilbert",
     "streetAddress": "1779 E. Williams Field Rd.",
     "city": "Gilbert",
     "state": "AZ",
@@ -581,7 +581,7 @@
   },
   {
     "storeNumber": "242",
-    "name": "cypress",
+    "name": "Cypress",
     "streetAddress": "5245 Katella Ave.",
     "city": "Cypress",
     "state": "CA",
@@ -1381,7 +1381,7 @@
   },
   {
     "storeNumber": "32",
-    "name": "pasadena",
+    "name": "Pasadena",
     "streetAddress": "3035 E Huntington Dr",
     "city": "Pasadena",
     "state": "CA",
@@ -1851,7 +1851,7 @@
   },
   {
     "storeNumber": "223",
-    "name": "san-diego",
+    "name": "San Diego",
     "streetAddress": "13480 Highlands Place",
     "city": "San Diego",
     "state": "CA",
@@ -1861,7 +1861,7 @@
   },
   {
     "storeNumber": "226",
-    "name": "san-francisco",
+    "name": "San Francisco",
     "streetAddress": "788 Laguna St",
     "city": "San Francisco",
     "state": "CA",
@@ -2041,7 +2041,7 @@
   },
   {
     "storeNumber": "4",
-    "name": "south-pasadena",
+    "name": "South Pasadena",
     "streetAddress": "1129 Fair Oaks Ave",
     "city": "South Pasadena",
     "state": "CA",
@@ -3101,7 +3101,7 @@
   },
   {
     "storeNumber": "799",
-    "name": "sandy-springs",
+    "name": "Sandy Springs",
     "streetAddress": "4600 Roswell Rd",
     "city": "Sandy Springs",
     "state": "GA",
@@ -3641,7 +3641,7 @@
   },
   {
     "storeNumber": "500",
-    "name": "boston",
+    "name": "Boston",
     "streetAddress": "500 Boylston St",
     "city": "Boston",
     "state": "MA",
@@ -4771,7 +4771,7 @@
   },
   {
     "storeNumber": "278",
-    "name": "reno",
+    "name": "Reno",
     "streetAddress": "13945 S Virginia St",
     "city": "Reno",
     "state": "NV",
@@ -5381,7 +5381,7 @@
   },
   {
     "storeNumber": "276",
-    "name": "gresham",
+    "name": "Gresham",
     "streetAddress": "2083 Ne Burnside Rd",
     "city": "Gresham",
     "state": "OR",
@@ -5961,7 +5961,7 @@
   },
   {
     "storeNumber": "429",
-    "name": "katy",
+    "name": "Katy",
     "streetAddress": "2717 Commercial Center Blvd",
     "city": "Katy",
     "state": "TX",
@@ -6151,7 +6151,7 @@
   },
   {
     "storeNumber": "354",
-    "name": "salt-lake-city",
+    "name": "Salt Lake City",
     "streetAddress": "2160 S 700 e",
     "city": "Salt Lake City",
     "state": "UT",
@@ -6631,7 +6631,7 @@
   },
   {
     "storeNumber": "272",
-    "name": "vancouver",
+    "name": "Vancouver",
     "streetAddress": "16701 Mill Plain Blvd",
     "city": "Vancouver",
     "state": "WA",
@@ -6641,7 +6641,7 @@
   },
   {
     "storeNumber": "271",
-    "name": "vancouver",
+    "name": "Vancouver",
     "streetAddress": "14007 Ne 10Th Ave",
     "city": "Vancouver",
     "state": "WA",
