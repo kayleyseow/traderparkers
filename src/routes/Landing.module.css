@@ -258,7 +258,9 @@
 
 .sealRingText {
   font-family: var(--tj-script);
-  font-weight: 700;
+  /* The Trader Joe's face has one weight; a faux bold hollows out the A's. */
+  font-weight: 400;
+  font-synthesis: none;
   fill: var(--tj-red);
   font-size: 16px;
   letter-spacing: 2px;
