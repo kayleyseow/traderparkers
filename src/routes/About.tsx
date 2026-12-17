@@ -569,6 +569,7 @@ export default function About() {
           </Section>
 
           <Section label="From the Crew">
+            <CrewGate>
             <div className="space-y-8">
               <NickCarousel />
               <div className="space-y-4">
@@ -934,6 +935,7 @@ export default function About() {
               </div>
               <HemadriCarousel />
             </div>
+            </CrewGate>
           </Section>
 
           <Section
@@ -2098,6 +2100,48 @@ function HemadriCarousel() {
    mounts a fresh batch of confetti each time. burstId changes on every
    activation, which re-keys ConfettiBurst so React unmounts the old
    particles and remounts new ones (with new random angles/colors). */
+const CREW_NAMES = ['parker', 'kayley', 'nick', 'camille', 'teja', 'uma', 'robert', 'madhu', 'alexa', 'hemadri']
+
+function isCrewName(input: string) {
+  const name = input.trim().toLowerCase().replace(/^trader\s+/, '')
+  return CREW_NAMES.includes(name)
+}
+
+function CrewGate({ children }: { children: React.ReactNode }) {
+  const [unlocked, setUnlocked] = useState(false)
+  const [value, setValue] = useState('')
+
+  if (unlocked) return <div className="space-y-4">{children}</div>
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (isCrewName(value)) setUnlocked(true)
+  }
+
+  return (
+    <form onSubmit={submit} className="flex flex-col items-center gap-3 py-6 text-center">
+      <p className="font-serif italic">These notes are for the crew. Who goes there?</p>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder="Your name"
+          aria-label="Your name"
+          autoComplete="off"
+          className="w-48 border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] px-3 py-1.5 text-base focus:outline-none"
+        />
+        <button
+          type="submit"
+          className="font-[var(--tj-body)] font-semibold tracking-[0.25em] text-[0.7rem] uppercase border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] text-[var(--tj-ink)] px-3 py-2 hover:bg-[var(--tj-ink)] hover:text-[var(--tj-cream)] transition-colors"
+        >
+          Open
+        </button>
+      </div>
+    </form>
+  )
+}
+
 function BirthdayGreeting() {
   const [burstId, setBurstId] = useState(0)
   const trigger = () => setBurstId((id) => id + 1)
