@@ -57,7 +57,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2021
+    "year": 2021,
+    "referencePhotoSources": {
+      "front": "https://www.instagram.com/reel/DWIBFA1jox4/",
+      "back": "https://poshmark.com/listing/Trader-Joes-Arizona-Yellow-Hummingbird-Tote-Bag-6aee345eb9dd7073c14558d6",
+      "left": "https://www.instagram.com/reel/DWIBFA1jox4/",
+      "right": "https://www.instagram.com/reel/DWIBFA1jox4/",
+      "bottom": "https://www.instagram.com/reel/DWIBFA1jox4/"
+    }
   },
   {
     "id": "az-sonoran-voyage",
@@ -86,7 +93,12 @@
     "materials": [
       "polypropylene"
     ],
-    "retired": true
+    "retired": true,
+    "referencePhotoSources": {
+      "front": "https://poshmark.com/listing/Trader-Joes-Rare-2017-Arizona-Reusable-Shopping-Bag-6aec7fb909c3e3f09a3aff2c",
+      "left": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Arizona-6733be18dc8a4ec412992d3b",
+      "bottom": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Arizona-6733be18dc8a4ec412992d3b"
+    }
   },
   {
     "id": "ca-norcal",
@@ -151,7 +163,14 @@
           "bags/locations/southern-california/right.png",
           "bags/locations/southern-california/bottom.png"
         ],
-        "source": "https://meandjorge.com/florida-trader-joes-bag/"
+        "source": "https://meandjorge.com/florida-trader-joes-bag/",
+        "referencePhotoSources": {
+          "front": "https://meandjorge.com/florida-trader-joes-bag/",
+          "back": "https://poshmark.com/listing/Trader-JoeS-Southern-California-Reusable-Grocery-Bag-Green-Blue-6aed646c32f93428351fc0ec",
+          "left": "https://meandjorge.com/florida-trader-joes-bag/",
+          "right": "https://meandjorge.com/florida-trader-joes-bag/",
+          "bottom": "https://meandjorge.com/florida-trader-joes-bag/"
+        }
       },
       {
         "id": "green",
@@ -193,7 +212,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2022
+    "year": 2022,
+    "referencePhotoSources": {
+      "front": "https://poshmark.com/listing/Trader-Joes-Colorado-Reusable-Tote-Bag-6af3f4dd046d1f92896f406c",
+      "back": "https://poshmark.com/listing/Trader-Joes-Colorado-Reusable-Tote-Bag-6af3f4dd046d1f92896f406c",
+      "left": "https://poshmark.com/listing/NWT-Colorado-Trader-Joes-State-Reusable-Shopping-Tote-Bag-6b1e0ccf70333f42e3d1a10f",
+      "right": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-COLORADO-68bc6b22e9c77df5bb188ac7",
+      "bottom": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-COLORADO-68bc6b22e9c77df5bb188ac7"
+    }
   },
   {
     "id": "ct",
@@ -253,7 +279,10 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2020
+    "year": 2020,
+    "referencePhotoSources": {
+      "back": "https://poshmark.com/listing/Trader-Joes-Washington-DC-Regional-Reusable-Grocery-Bag-6b025af7ebb1a5f5f365478a"
+    }
   },
   {
     "id": "de",
@@ -283,7 +312,12 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2017
+    "year": 2017,
+    "referencePhotoSources": {
+      "front": "https://www.ebay.com/itm/186366999080",
+      "back": "https://www.ebay.com/itm/186366999080",
+      "right": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-delaware/"
+    }
   },
   {
     "id": "fl",
@@ -313,7 +347,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2016
+    "year": 2016,
+    "referencePhotoSources": {
+      "front": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-bag-florida/",
+      "back": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-bag-florida/",
+      "left": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-bag-florida/",
+      "right": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-bag-florida/",
+      "bottom": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-bag-florida/"
+    }
   },
   {
     "id": "ga",
@@ -343,7 +384,11 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2024
+    "year": 2024,
+    "referencePhotoSources": {
+      "front": "https://www.ebay.com/itm/880096646575",
+      "back": "https://www.ebay.com/itm/880096646575"
+    }
   },
   {
     "id": "ga-atlanta",
@@ -374,11 +419,11 @@
     "source": "https://www.ebay.com/itm/168328169750",
     "year": 2016,
     "referencePhotoSources": {
-      "front": "https://www.ebay.com/itm/168328169750",
-      "back": "https://www.ebay.com/itm/168328169750",
-      "left": "https://poshmark.com/listing/TRADER-JOES-Reusable-Shopping-Bag-Discontinued-Atlanta-theme-New-with-Tags-676f5321cf86b194ced925b6",
-      "right": "https://poshmark.com/listing/TRADER-JOES-Reusable-Shopping-Bag-Discontinued-Atlanta-theme-New-with-Tags-676f5321cf86b194ced925b6",
-      "bottom": "https://poshmark.com/listing/TRADER-JOES-Reusable-Shopping-Bag-Discontinued-Atlanta-theme-New-with-Tags-676f5321cf86b194ced925b6"
+      "back": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-atlanta/",
+      "left": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-atlanta/",
+      "right": "https://poshmark.com/listing/Trader-Joes-Atlanta-Georgia-Reusable-Grocery-Tote-Bag-6ae7d72bab650b854b8a3095",
+      "bottom": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-atlanta/",
+      "front": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-atlanta/"
     },
     "materials": [
       "polypropylene"
@@ -714,7 +759,11 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2022
+    "year": 2022,
+    "referencePhotoSources": {
+      "front": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-north-carolina/",
+      "back": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-north-carolina/"
+    }
   },
   {
     "id": "ne",
@@ -774,7 +823,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2022
+    "year": 2022,
+    "referencePhotoSources": {
+      "front": "https://poshmark.com/listing/TRADER-JOESS-New-Hampshire-Reusable-Collectible-Tote-Bag-6b1ae9764985e862840a8ade",
+      "back": "https://poshmark.com/listing/TRADER-JOESS-New-Hampshire-Reusable-Collectible-Tote-Bag-6b1ae9764985e862840a8ade",
+      "left": "https://academy.groundhogapps.com/products/trader-joes-new-hampshire-reusable-shopping-bag-carry-tote/51030308/",
+      "right": "https://academy.groundhogapps.com/products/trader-joes-new-hampshire-reusable-shopping-bag-carry-tote/51030308/",
+      "bottom": "https://academy.groundhogapps.com/products/trader-joes-new-hampshire-reusable-shopping-bag-carry-tote/51030308/"
+    }
   },
   {
     "id": "nj",
@@ -955,7 +1011,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2018
+    "year": 2018,
+    "referencePhotoSources": {
+      "front": "https://poshmark.com/listing/Trader-JoeS-Ohio-State-Reusable-Grocery-Bag-Blue-Red-6aed655d221dcbbe72153cda",
+      "back": "https://poshmark.com/listing/Trader-JoeS-Ohio-State-Reusable-Grocery-Bag-Blue-Red-6aed655d221dcbbe72153cda",
+      "left": "https://www.mercari.com/us/item/m83574903959/",
+      "right": "https://www.mercari.com/us/item/m83574903959/",
+      "bottom": "https://www.mercari.com/us/item/m83574903959/"
+    }
   },
   {
     "id": "ok",
@@ -1046,7 +1109,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2022
+    "year": 2022,
+    "referencePhotoSources": {
+      "front": "https://poshmark.com/listing/NWT-Trader-Joes-2026-Mystery-Reusable-Bag-Portland-Oregon-6b1c975670333f55afc2025c",
+      "back": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-Portland-Oregon-PDX-691485169f19e24677c7240f",
+      "left": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-Portland-Oregon-PDX-691485169f19e24677c7240f",
+      "right": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-Portland-Oregon-PDX-691485169f19e24677c7240f",
+      "bottom": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-Portland-Oregon-PDX-691485169f19e24677c7240f"
+    }
   },
   {
     "id": "pa-philadelphia",
@@ -1107,7 +1177,11 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2022
+    "year": 2022,
+    "referencePhotoSources": {
+      "front": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-rhode-island/",
+      "back": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-rhode-island/"
+    }
   },
   {
     "id": "sc",
@@ -1137,7 +1211,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2017
+    "year": 2017,
+    "referencePhotoSources": {
+      "front": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-south-carolina-new-design/",
+      "back": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-south-carolina-new-design/",
+      "left": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-south-carolina-new-design/",
+      "right": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-south-carolina-new-design/",
+      "bottom": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-south-carolina-new-design/"
+    }
   },
   {
     "id": "tn",
@@ -1206,7 +1287,14 @@
       "polypropylene"
     ],
     "year": 2018,
-    "retired": true
+    "retired": true,
+    "referencePhotoSources": {
+      "front": "https://poshmark.com/listing/Trader-Joes-Nashville-Tennessee-Reusable-Grocery-Tote-Bag-New-With-Tags-65bab5215d686bb8f39e4841",
+      "back": "https://poshmark.com/listing/Trader-Joes-NASHVILLE-Reusable-Bag-NWT-6adce1ce106eeb9ffdc54de7",
+      "left": "https://www.kmart.com/tjoe-1-trader-joe-s-nashville-tenn-theme-reusable/p-A081321145",
+      "right": "https://www.kmart.com/tjoe-1-trader-joe-s-nashville-tenn-theme-reusable/p-A081321145",
+      "bottom": "https://www.kmart.com/tjoe-1-trader-joe-s-nashville-tenn-theme-reusable/p-A081321145"
+    }
   },
   {
     "id": "tx",
@@ -1327,7 +1415,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2025
+    "year": 2025,
+    "referencePhotoSources": {
+      "front": "https://poshmark.com/listing/NWT-Trader-Joes-2026-Mystery-Reusable-Bag-Washington-6b203222ebb1a5ba11c5e96b",
+      "back": "https://poshmark.com/listing/NWT-Trader-Joes-2026-Mystery-Reusable-Bag-Washington-6b203222ebb1a5ba11c5e96b",
+      "left": "https://poshmark.com/listing/NWT-Washington-Trader-Joes-State-Reusable-Shopping-Tote-Bag-6afccb7bb3acded414a4ee21",
+      "right": "https://www.mercari.com/us/item/m56237322925/",
+      "bottom": "https://www.mercari.com/us/item/m56237322925/"
+    }
   },
   {
     "id": "wi",
@@ -1357,7 +1452,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2016
+    "year": 2016,
+    "referencePhotoSources": {
+      "front": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-wisconsin/",
+      "back": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-wisconsin/",
+      "left": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-wisconsin/",
+      "right": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-wisconsin/",
+      "bottom": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-wisconsin/"
+    }
   },
   {
     "id": "classic-reusable",
