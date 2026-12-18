@@ -974,17 +974,39 @@
         "bottom": "Airmail-postcard state map: light bulbs, Black Mesa, the Ozarks, Sooners, and the Trail of Tears labeled across the state"
       }
     },
-    "referencePhotos": [
-      "bags/locations/oklahoma/front.png",
-      "bags/locations/oklahoma/back.png",
-      "bags/locations/oklahoma/left.png",
-      "bags/locations/oklahoma/right.png",
-      "bags/locations/oklahoma/bottom.png"
+    "variants": [
+      {
+        "id": "regular",
+        "name": "Regular",
+        "referencePhotos": [
+          "bags/locations/oklahoma/front.png",
+          "bags/locations/oklahoma/back.png",
+          "bags/locations/oklahoma/left.png",
+          "bags/locations/oklahoma/right.png",
+          "bags/locations/oklahoma/bottom.png"
+        ],
+        "source": "https://www.mercari.com/us/item/m83574903959/",
+        "referencePhotoSources": {
+          "bottom": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Oklahomans-Trail-of-Tears-672c02e69d05c419cb30b12a"
+        },
+        "year": 2024
+      },
+      {
+        "id": "flycatcer-misprint",
+        "name": "Flycatcer Misprint",
+        "year": 2024,
+        "description": "An error print from the 2024 Mystery Packs: the state-bird label on the bottom map panel reads “Scissor-tailed Flycatcer,” missing the H (the regular bag reads “Flycatcher”). The State Meal side looks the same as the regular bag. Resellers call it rare; listings have asked anywhere from about $10 to $100.",
+        "referencePhotos": [
+          "bags/locations/oklahoma/misprint/back.png",
+          "bags/locations/oklahoma/misprint/bottom.png"
+        ],
+        "source": "https://poshmark.com/listing/RARE-Trader-Joe-Mystery-Bag-OK-Misspelled-67771eeccf86b18c2ac571bb",
+        "referencePhotoSources": {
+          "back": "https://poshmark.com/listing/RARE-Trader-Joe-Mystery-Bag-OK-Misspelled-67771eeccf86b18c2ac571bb",
+          "bottom": "https://poshmark.com/listing/RARE-Trader-Joe-Mystery-Bag-OK-Misspelled-67771eeccf86b18c2ac571bb"
+        }
+      }
     ],
-    "referencePhotoSources": {
-      "bottom": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Oklahomans-Trail-of-Tears-672c02e69d05c419cb30b12a"
-    },
-    "source": "https://www.mercari.com/us/item/m83574903959/",
     "note": "Now considered a rare find. The bottom-panel map labels the Trail of Tears among Oklahoma's landmarks (alongside Black Mesa, the Ozarks, Cavanal, and the Sooners), and the bag was reportedly pulled from circulation over that line. Well documented in TJ collector communities.",
     "noteSources": [
       "https://www.reddit.com/r/traderjoes/comments/18b0x8y/mystery_pack_question_im_updating_2019_reusable/",
@@ -1950,12 +1972,12 @@
     "description": "Holds its own shape so groceries don't tip over; folds flat for storage.",
     "design": {
       "subtitle": "Greetings from Trader Joe’s",
-      "blurb": "A tall navy collapsible grocery bag built around six interior compartments that hold the bag upright on its own when filled. The front print reads \"Greetings from Trader Joe’s\" in carnival script over a moonlit sky: stylized pink and lilac clouds, silhouetted palm trees, and a smiling sun-moon face floating overhead like a vintage Curiosa print. Orange-red base banding and matching cotton-strap handles. The bag stands upright when packed and folds flat when empty, designed for produce, deli runs, glass jars, and anything top-heavy that the standard tote would slump around. Sized between the Classic Canvas Tote and the Large Insulated.",
+      "blurb": "A tall navy collapsible grocery bag built around six interior compartments that hold the bag upright on its own when filled. The front print reads \"Greetings from Trader Joe’s\" in carnival script over a moonlit sky: stylized pink and lilac clouds, silhouetted palm trees, and a smiling sun-moon face floating overhead like a vintage Curiosa print. The reverse is a second full scene, a giant rutabaga, a biplane and a grocery cart, which is why early coverage described the bag as coming in two designs; it is one bag printed on both faces. The two side panels differ too, one orange and one blue fading to purple, both with hibiscus. Orange-red base banding and matching cotton-strap handles. The bag stands upright when packed and folds flat when empty, designed for produce, deli runs, glass jars, and anything top-heavy that the standard tote would slump around. Sized between the Classic Canvas Tote and the Large Insulated.",
       "angleCaptions": {
         "front": "Carnival-script \"Greetings from Trader Joe’s\" under a moonlit sky with palm trees and a sun-moon face",
-        "back": "The illustrated print continues around the reverse, palm trees and clouds on the back panel",
-        "left": "Side panel: more painted clouds and a tropical horizon line",
-        "right": "Other side panel, mirroring the left",
+        "back": "The other printed face: a giant rutabaga, a biplane and a grocery cart under its own \"Greetings from Trader Joe’s\"",
+        "left": "Side panel in orange with hibiscus flowers",
+        "right": "The other side panel, blue fading to purple, also with hibiscus",
         "bottom": "Looking down: six interior compartments that keep the bag standing upright when full"
       }
     },
@@ -1973,8 +1995,8 @@
     ],
     "referencePhotoSources": {
       "front": "https://poshmark.com/listing/67d22c3ef9927ce1b9e58d55",
-      "back": "https://poshmark.com/listing/67d22c3ef9927ce1b9e58d55",
-      "left": "https://poshmark.com/listing/67d22c3ef9927ce1b9e58d55",
+      "back": "https://poshmark.com/listing/Trader-Joes-StandUp-Collapsible-Grocery-Tote-Bag-Reusable-6-Gallon-G2509-NEW-6b25234006c773198b1193af",
+      "left": "https://poshmark.com/listing/Trader-Joes-Reusable-Stand-Up-Collapsible-Grocery-Shopping-Tote-Bag-NWT-6b157414f42df69b93b40725",
       "right": "https://poshmark.com/listing/69e5a31c04b36d7a2603ac41",
       "bottom": "https://poshmark.com/listing/69e5a31c04b36d7a2603ac41"
     }
@@ -3391,6 +3413,91 @@
     ]
   },
   {
+    "id": "unique-grocery",
+    "name": "Vintage “A Unique Grocery Store”",
+    "type": "special",
+    "description": "A plain natural-canvas Trader Joe’s tote from the early 2000s, printed in maroon with the classic bread, cheese and wine circle logo and the old motto “A Unique Grocery Store” underneath.",
+    "design": {
+      "subtitle": "The Original Motto",
+      "blurb": "About as plain as a Trader Joe’s bag gets: undyed natural cotton canvas, self-fabric handles, and a single maroon print centered on the front. The print is the classic circle logo, a loaf of bread, a wedge of cheese and a wine bottle stacked above “TRADER JOE’S,” with the store’s old motto, “A Unique Grocery Store,” set in a small serif line underneath. It comes from before the illustrated state and special-edition totes, when the bag was simply a sturdy carryall with the logo on it, and that simplicity is a big part of why collectors now hunt for it.",
+      "angleCaptions": {
+        "front": "The classic bread, cheese and wine circle logo in maroon, with “A Unique Grocery Store” underneath"
+      }
+    },
+    "source": "https://www.reddit.com/r/traderjoes/comments/xxawqm/heard_were_showing_off_our_old_bags_anyone_else/",
+    "year": "early 2000s",
+    "referencePhotos": [
+      "bags/canvas-bags/unique-grocery/front.png"
+    ],
+    "referencePhotoSources": {
+      "front": "https://www.reddit.com/r/traderjoes/comments/xxawqm/heard_were_showing_off_our_old_bags_anyone_else/"
+    },
+    "materials": [
+      "canvas"
+    ],
+    "history": "This tote was on Trader Joe’s shelves by the early 2000s, when the company still described itself the same way: in June 2002 the traderjoes.com home page summed the store up as “a unique grocery store with foods from the exotic to the basic,” and by mid-2003 that line had given way to “specialty retail grocery store.” When a Redditor posted the bag in October 2022 as “from the early 2000s,” other shoppers chimed in that it had been their college book bag in 2001 to 2003 and that they had picked up three of them in 2005.\n\nMore than one version turns up secondhand. The common one has a bold, woodcut-style logo, printed anywhere from maroon to bright red, sometimes on one side and sometimes on both. A second print uses a finer, engraving-style drawing that adds a bunch of grapes, and new-with-tags copies of it come with a kraft “Reusable Grocery Bag” hang tag. One commenter in the 2022 thread said the very first bag was green, and a green-logo canvas tote without the motto surfaced on Poshmark in October 2026. None of these versions has a firm date yet.\n\nIt has since become one of the more sought-after vintage Trader Joe’s bags. Tasting Table and other outlets featured it in 2026 roundups of the store’s tote history, and secondhand listings in late 2026 mostly asked $40 to $55.",
+    "references": [
+      {
+        "label": "Reddit r/traderjoes: “From the early 2000s,” owners recall 2001 to 2005, Oct 2022",
+        "url": "https://www.reddit.com/r/traderjoes/comments/xxawqm/heard_were_showing_off_our_old_bags_anyone_else/"
+      },
+      {
+        "label": "Tasting Table: the evolution of Trader Joe’s tote bags, Feb 2026",
+        "url": "https://tastingtable.com/2093998/trader-joes-tote-bags-evolution"
+      },
+      {
+        "label": "traderjoes.com home page, June 2002 (Wayback Machine): “a unique grocery store with foods from the exotic to the basic”",
+        "url": "http://web.archive.org/web/20020601155051/http://www.traderjoes.com/"
+      },
+      {
+        "label": "Poshmark: new-with-tags fine-line tote with kraft hang tag, June 2026",
+        "url": "https://poshmark.com/listing/VINTAGE-TRADER-JOES-A-UNIQUE-GROCERY-STORE-CANVAS-TOTE-BAG-6a3028e3b14a066c0aeb9560"
+      },
+      {
+        "label": "Poshmark: bold-print tote with “Made in Mexico, RN # 54899” label, Sept 2024",
+        "url": "https://poshmark.com/listing/NO-LONGER-AVAILABLE-Trader-Joes-Vintage-Canvas-Tote-Bag-Cotton-Reusable-66d8af2cc38372f92728068a"
+      }
+    ],
+    "variants": [
+      {
+        "id": "bold",
+        "name": "Bold Print",
+        "description": "The best-known version: a chunky, woodcut-style circle logo with bread, a wine bottle and a holey wedge of cheese over heavy “TRADER JOE’S” lettering, and “A Unique Grocery Store” underneath. The ink runs from maroon-brown to bright red between bags. Some are printed on both sides and some on one side only, and the sewn-in labels seen so far read “100% Cotton, Made in Mexico, RN # 54899.”",
+        "referencePhotos": [
+          "bags/canvas-bags/unique-grocery/front.png"
+        ],
+        "source": "https://www.reddit.com/r/traderjoes/comments/xxawqm/heard_were_showing_off_our_old_bags_anyone_else/",
+        "referencePhotoSources": {
+          "front": "https://www.reddit.com/r/traderjoes/comments/xxawqm/heard_were_showing_off_our_old_bags_anyone_else/"
+        }
+      },
+      {
+        "id": "fine-line",
+        "name": "Fine-Line Print",
+        "description": "A version with a finer, engraving-style drawing inside the circle: sliced bread, a bunch of grapes, a labeled wine bottle and a wedge of cheese, with the same motto underneath. New-with-tags examples come with a kraft paper hang tag reading “Trader Joe’s Reusable Grocery Bag,” printed on recycled paper. Nothing dates this print yet; sellers list it as early 2000s, but it may be a later run.",
+        "referencePhotos": [
+          "bags/canvas-bags/unique-grocery/fineline/front.png"
+        ],
+        "source": "https://www.ebay.com/itm/177161268078",
+        "referencePhotoSources": {
+          "front": "https://www.ebay.com/itm/177161268078"
+        }
+      },
+      {
+        "id": "green",
+        "name": "Green Logo",
+        "description": "The same circle logo printed in green, with no motto line and shorter handles. A shopper in the 2022 Reddit thread said the very first version of this bag was green, before the red logo; this listing is the only photographed example found so far, and it is not dated.",
+        "referencePhotos": [
+          "bags/canvas-bags/unique-grocery/green/front.png"
+        ],
+        "source": "https://poshmark.com/listing/Vintage-Trader-Joes-Green-Logo-Canvas-Tote-Bag-Reusable-6ad6723842b6adc03b1e3319",
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Vintage-Trader-Joes-Green-Logo-Canvas-Tote-Bag-Reusable-6ad6723842b6adc03b1e3319"
+        }
+      }
+    ]
+  },
+  {
     "id": "vintage-lady",
     "name": "Vintage Fruit-Hat Lady",
     "type": "special",
@@ -3526,5 +3633,47 @@
       }
     ],
     "history": "This tote first turned up on Trader Joe’s shelves as a new bag in the summer of 2013. A tea blogger in New Jersey bought one in July for $2.49, and a month later another tea blogger found them at the Monroe Drive store in Atlanta for $2.99, while a friend in New York was spotting them at the same time. The New Jersey post singled out the teapots and teacups hidden among the cookware.\n\nThe hang tag read “Heavy duty 100% Cotton” and “Made in Lowell, MA USA.” Trader Joe’s had been selling cotton canvas bags sewn in Lowell since at least 2008. The city’s reusable-bag factory, UnWrapped, Inc., listed “Cotton Tote Bags (Nationwide Grocer)” among its contracts, so it most likely made this one, though no source names Trader Joe’s outright.\n\nLike most Trader Joe’s bags, it never had an official name. The tag carried only care instructions and an item number, so resellers call it “Vintage Kitchen” or “Victorian Kitchen.”"
+  },
+  {
+    "id": "vintage-black-kitchen",
+    "name": "Vintage Black Kitchen",
+    "type": "special",
+    "description": "A vintage black cotton canvas tote printed all over with white line drawings of kitchen tools, from whisks and graters to colanders, rolling pins and chef's hats, with red Trader Joe's wordmarks scattered between them.",
+    "design": {
+      "subtitle": "Every Tool in the Drawer",
+      "blurb": "A black cotton canvas Trader Joe’s tote covered edge to edge in white chalk-line drawings of kitchen tools: whisks, box graters, colanders, rolling pins, ladles, measuring spoons, pepper mills, skillets, cleavers, a meat tenderizer and a chef’s toque or two, all tossed at angles like a utensil drawer spilled across the fabric. Small red TRADER JOE’S wordmarks are sprinkled between them. The same print wraps the self-fabric handles, and the back matches the front. It shares its red woven label and its “Made in USA, Lowell, MA” tag with the yellow Victorian Pantry tote, which makes the two look like siblings from the same run. Resellers list it as a “black kitchen utensil” tote.",
+      "angleCaptions": {
+        "front": "Kitchen tools in white chalk line on black canvas, with red Trader Joe’s wordmarks tossed between",
+        "back": "The utensil drawer keeps spilling on the reverse, same print and same red wordmarks"
+      }
+    },
+    "source": "https://poshmark.com/listing/6b195fbef086eda102103d0a",
+    "year": "2010s",
+    "referencePhotos": [
+      "bags/canvas-bags/vintage-black-kitchen/front.png",
+      "bags/canvas-bags/vintage-black-kitchen/back.png"
+    ],
+    "referencePhotoSources": {
+      "front": "https://poshmark.com/listing/6b195fbef086eda102103d0a",
+      "back": "https://poshmark.com/listing/6b195fbef086eda102103d0a"
+    },
+    "materials": [
+      "canvas"
+    ],
+    "history": "There is no dated sighting of this tote from when it was new; the earliest resale listing found is from November 2022. Its labels date it instead. It carries the same red woven TRADER JOE’S label and the same “Made in USA, Lowell, MA” tag as the yellow Victorian Pantry tote, which shoppers photographed new in stores in the summer of 2013, so it most likely comes from that same early-2010s run of cotton totes.\n\nTrader Joe’s had been selling canvas bags sewn in Lowell, Massachusetts since at least 2008, so a late-2000s date can’t be fully ruled out. The likely maker is UnWrapped, Inc., a Lowell factory that listed cotton tote bags for a “nationwide grocer” among its work, though no source names Trader Joe’s outright. Like its sibling, it never had an official name.",
+    "references": [
+      {
+        "label": "Poshmark: earliest resale listing found, Nov 2022",
+        "url": "https://poshmark.com/listing/6365af720b476de13480ac89"
+      },
+      {
+        "label": "Tea With Friends: the sibling Victorian Pantry tote sold new, Aug 2013",
+        "url": "https://teawithfriends.blogspot.com/2013/08/tea-totes-and-trader-joes.html"
+      },
+      {
+        "label": "UnWrapped, Inc. (Lowell, MA): cotton totes for a “nationwide grocer”",
+        "url": "https://web.archive.org/web/2016/http://www.unwrappedinc.com/"
+      }
+    ]
   }
 ]
