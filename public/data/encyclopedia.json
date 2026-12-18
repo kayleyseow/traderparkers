@@ -85,7 +85,8 @@
     "year": 2017,
     "materials": [
       "polypropylene"
-    ]
+    ],
+    "retired": true
   },
   {
     "id": "ca-norcal",
@@ -381,7 +382,8 @@
     },
     "materials": [
       "polypropylene"
-    ]
+    ],
+    "retired": true
   },
   {
     "id": "id",
@@ -858,7 +860,7 @@
       "bags/locations/nevada/right.png",
       "bags/locations/nevada/bottom.png"
     ],
-    "source": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-NV-Casino-Chip-65613ff052eee17c6c1e80a8",
+    "source": "https://www.amazon.com/DESIGN-Trader-Nevada-reusable-Shopping/dp/B09GMMWBZN",
     "materials": [
       "polypropylene"
     ],
@@ -874,11 +876,12 @@
     "description": "A bold typographic Nevada bag, with the words NEVADA TRADER JOE'S stacked and overlapping in red, yellow, blue, and black across the main panels. The side runs a column of heart-stamped poker chips down a black field.",
     "design": {
       "subtitle": "Place Your Bets",
-      "blurb": "A loud, graphic Nevada bag built almost entirely from typography. The words NEVADA and TRADER JOE'S overlap each other in red, yellow, blue, and black across both main panels, like a billboard caught mid-shuffle. The side panel switches gears into a tower of heart-stamped poker chips stacked floor-to-ceiling, the only literal Vegas wink on the whole bag.",
+      "blurb": "A loud, graphic Nevada bag built almost entirely from typography. The words NEVADA and TRADER JOE'S overlap each other in red, yellow, blue, and black across both main panels, like a billboard caught mid-shuffle. The side panel switches gears into a tower of heart-stamped poker chips, each ringed with “NEVADA · TRADER JOE'S,” and the underside pays out in an all-over slot-machine print of cherries and lemons.\n\nThis was Nevada’s original Trader Joe’s bag, in stores by 2016 and replaced by the 2021 Nevada design; sellers now list it as retired.",
       "angleCaptions": {
         "front": "NEVADA + TRADER JOE'S overlapping in red, yellow, blue, and black",
         "back": "More stacked NEVADA + TJ's typography, the second main panel",
-        "right": "A tower of heart-stamped poker chips down the side"
+        "left": "A tower of heart-stamped poker chips down the side",
+        "bottom": "Cherries and lemons in an all-over slot-machine print"
       }
     },
     "referencePhotos": [
@@ -887,11 +890,12 @@
       "bags/locations/nevada-poker-chips/left.png",
       "bags/locations/nevada-poker-chips/bottom.png"
     ],
-    "source": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-NV-Casino-Chip-65613ff052eee17c6c1e80a8",
+    "source": "https://www.amazon.com/dp/B01BIFZX6G",
     "materials": [
       "polypropylene"
     ],
-    "year": 2023
+    "year": 2016,
+    "retired": true
   },
   {
     "id": "ny",
@@ -1179,7 +1183,8 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2018
+    "year": 2018,
+    "retired": true
   },
   {
     "id": "tx",
@@ -2159,7 +2164,7 @@
   },
   {
     "id": "reusable-breakfast",
-    "name": "Reusable Breakfast Tote",
+    "name": "Breakfast",
     "type": "special",
     "description": "A bright yellow canvas tote that doodles breakfast on both faces, with a waffle dictionary entry on the front and a toast one on the back.",
     "design": {
@@ -2182,6 +2187,17 @@
     },
     "materials": [
       "canvas"
+    ],
+    "history": "According to Tasting Table's 2026 history of Trader Joe's totes, this sunny yellow bag debuted in June 2021. It \"was advertised as limited-edition, causing a bit of a frenzy online,\" with shoppers trying to work out when it would reach their stores.\n\nIt soon became a resale item. In March 2023 VICE pointed readers to Amazon, where it was listed at $14.89, calling it a \"tote plastered with a waffle and bacon design\" and quoting its definition of a waffle as \"a considerate pancake with pockets.\" No primary 2021 source was found.",
+    "references": [
+      {
+        "label": "Tasting Table: how TJ's tote bags have evolved, Feb 2026",
+        "url": "https://tastingtable.com/2093998/trader-joes-tote-bags-evolution"
+      },
+      {
+        "label": "VICE (Wayback capture): the waffle tote resold on Amazon, Mar 2023",
+        "url": "http://web.archive.org/web/20240305114817/https://www.vice.com/en/article/dy3zxm/trader-joes-tote-bag"
+      }
     ]
   },
   {
@@ -2218,6 +2234,17 @@
     },
     "materials": [
       "jute"
+    ],
+    "history": "The Coffee Jute Bag arrived in October 2025. Dengarden (via Yahoo Shopping) reported on October 21 that it had \"just dropped\" at $4.99: 100% jute, nine-gallon capacity, in stores only. Trader Joe's describes its jute bags as made \"by a trusted supplier in India.\"\n\nIt came back in April 2026, when Parade (via AOL) called it a \"limited release,\" still at $4.99. The \"1967\" and \"Product of Pasadena\" on the front point to the year and city of the first Trader Joe's; the bag itself is a 2025 design.",
+    "references": [
+      {
+        "label": "Dengarden via Yahoo Shopping: new $4.99 Coffee Jute Bag, Oct 2025",
+        "url": "https://shopping.yahoo.com/home-garden/home-decor/articles/trader-joe-selling-iconic-vintage-191500946.html"
+      },
+      {
+        "label": "Parade via AOL: $4.99 coffee jute tote returns, Apr 2026",
+        "url": "https://www.aol.com/articles/trader-joe-4-99-jute-100300650.html"
+      }
     ]
   },
   {
@@ -2254,6 +2281,21 @@
     },
     "materials": [
       "jute"
+    ],
+    "history": "Trader Joe's website had a product page for the Citrus Jute Bag (item 076250) by January 2024, when the Wayback Machine first captured it. That fits the catalog's 2023 date, though no dated 2023 sighting was found.\n\nIn May 2024 Apartment Therapy (via Yahoo) reported a restock at $3.99. The nine-gallon bag has a lemon on one side and a lime on the other, and Trader Joe's says it is made by \"a trusted supplier\" in India from jute fibers. It was on shelves again at the same $3.99 in May 2025, per Dengarden (via Yahoo).",
+    "references": [
+      {
+        "label": "Wayback Machine: traderjoes.com Citrus Jute Bag product page, captured Jan 2024",
+        "url": "https://web.archive.org/web/20240116080728/https://www.traderjoes.com/home/products/pdp/citrus-jute-bag-076250"
+      },
+      {
+        "label": "Apartment Therapy via Yahoo: $3.99 Citrus Jute Bag restock, May 2024",
+        "url": "https://www.yahoo.com/lifestyle/4-trader-joe-summer-gem-201500721.html"
+      },
+      {
+        "label": "Dengarden via Yahoo: $4 citrus jute bag back, May 2025",
+        "url": "https://www.yahoo.com/lifestyle/cut-back-plastic-bags-4-223000642.html"
+      }
     ]
   },
   {
@@ -2366,7 +2408,7 @@
   },
   {
     "id": "pickle-cotton",
-    "name": "Pickle Cotton Bag",
+    "name": "Pickle",
     "type": "special",
     "description": "A canvas tote dressed up as a vintage circus poster, with Trader Joe's pickle department as the headline act and a giant green dill in the starring role.",
     "design": {
@@ -2389,11 +2431,26 @@
     },
     "materials": [
       "canvas"
+    ],
+    "history": "Tasting Table's 2026 history of Trader Joe's totes dates this one to September 2021, calling it \"a limited edition pickle-themed tote\" printed on both sides, one of which reads \"guaranteed to sell out, come early.\" The Takeout also describes \"a limited-time run of pickle-themed totes\" in 2021. No primary 2021 source, such as a news story or store post, was found.\n\nIt still turns heads. In July 2026 Tasting Table relayed a Redditor's story of a stranger offering $50 for the pickle-printed bag they were carrying.",
+    "references": [
+      {
+        "label": "Tasting Table: how TJ's tote bags have evolved, Feb 2026",
+        "url": "https://tastingtable.com/2093998/trader-joes-tote-bags-evolution"
+      },
+      {
+        "label": "The Takeout: how Trader Joe's totes have changed, Apr 2026",
+        "url": "https://www.thetakeout.com/2138458/trader-joes-tote-changes/"
+      },
+      {
+        "label": "Tasting Table: the nostalgic TJ's tote that deserves a comeback, Jul 2026",
+        "url": "https://www.tastingtable.com/2205692/nostalgic-trader-joes-tote-bag-deserves-comeback/"
+      }
     ]
   },
   {
     "id": "sardine",
-    "name": "Sardine Bag",
+    "name": "Sardine",
     "type": "special",
     "description": "A turquoise canvas tote dressed up as a vintage sardine tin on the front and a 'Sardine Toast' recipe poster on the back, riding the tinned-fish renaissance that swept food media in the early 2020s.",
     "design": {
@@ -2412,6 +2469,21 @@
     ],
     "materials": [
       "canvas"
+    ],
+    "history": "Chowhound's 2026 roundup of favorite Trader Joe's totes says the sardine bag \"was sold in stores in 2023,\" which matches the catalog. Sporked, writing in May 2026, called it \"a glorious explosion of pastel blues, pinks, and greens\" and said only that it came out a few years back. The MSRP Down mystery-bag guide also lists a \"Sardines\" specialty bag in the 2023 Mystery Packs, though it doesn't describe it, so it may be a different design. One undated resale listing calls this tote a 2021 limited edition; no source backs that up.",
+    "references": [
+      {
+        "label": "Chowhound: favorite Trader Joe's tote bags over the years, Apr 2026",
+        "url": "https://www.chowhound.com/2150999/favorite-trader-joes-tote-bags-over-years/"
+      },
+      {
+        "label": "Sporked: vintage TJ's totes that deserve a comeback, May 2026",
+        "url": "https://sporked.com/article/vintage-trader-joes-totes/"
+      },
+      {
+        "label": "MSRP Down: every Trader Joe's mystery-bag design 2023-2026, Dec 2026",
+        "url": "https://msrpdown.com/guides/trader-joes-mystery-bags/"
+      }
     ]
   },
   {
@@ -2442,6 +2514,21 @@
     ],
     "materials": [
       "polypropylene"
+    ],
+    "history": "Trader Joe's introduced the Comfort Food bag in July 2025. Allrecipes (via Yahoo, July 31) reported it as a new 99-cent bag with five food pairings: mac and cheese, cookies and milk, bacon and eggs, ketchup and fries, and peanut butter and jam. The Kitchn (via AOL) called it \"new to the shelves\" on August 3 and rounded the price to $1. The company's own product page (item 081037) was captured by the Wayback Machine the same day.",
+    "references": [
+      {
+        "label": "Allrecipes via Yahoo: TJ's new 99-cent Comfort Food bag, Jul 2025",
+        "url": "https://www.yahoo.com/lifestyle/articles/trader-joes-99-cent-fans-130000264.html"
+      },
+      {
+        "label": "The Kitchn via AOL: TJ's just dropped the Comfort Food Grocery Bag, Aug 2025",
+        "url": "https://www.aol.com/trader-joe-just-dropped-adorable-181500710.html"
+      },
+      {
+        "label": "Wayback Machine: traderjoes.com Comfort Food Bag product page, captured Aug 2025",
+        "url": "https://web.archive.org/web/20250803210806/https://www.traderjoes.com/home/products/pdp/comfort-food-bag-081037"
+      }
     ]
   },
   {
@@ -2478,6 +2565,21 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "The Flower Shop bag was never sold on its own. It was one of the surprise designs in Trader Joe's November 2025 holiday Mystery Packs, $2.99 for three bags. Subscription Box Ramblings pulled one on November 8, alongside Nevada and Portland bags. Parade (via AOL) called it the season's coveted design on November 17.\n\nA TikTok creator showed a Flower Shop design in the 2026 packs too, per Martha Stewart via Yahoo.",
+    "references": [
+      {
+        "label": "Subscription Box Ramblings: TJ's 2025 Mystery Pack mini review, Nov 2025",
+        "url": "https://subscriptionboxramblings.com/2025/11/trader-joes-2025-mystery-pack-mini-review"
+      },
+      {
+        "label": "Parade via AOL: TJ's coveted new mystery bag design for 2025, Nov 2025",
+        "url": "https://www.aol.com/articles/trader-joes-coveted-mystery-bag-212500187.html"
+      },
+      {
+        "label": "Martha Stewart via Yahoo Shopping: Flower Shop design in 2026 packs, Nov 2026",
+        "url": "https://shopping.yahoo.com/home-garden/home-decor/articles/trader-joe-mystery-packs-back-162712981.html"
+      }
     ]
   },
   {
@@ -2550,6 +2652,25 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "This tote copies the brown paper sack Trader Joe's uses for its Mystery Packs, three surprise bags for $2.99. Food Republic described that sack in December 2023: a portrait of \"a man with a question mark over his head,\" with \"No peeking\" on the back.\n\nFor the 2026 run, which Sporked reported would last only from November 2 to 4, Trader Joe's told reporters the packs held \"two new bags that have never been seen before.\" No outlet named or pictured those two designs, so this tote may be one of them, but no source confirms it.",
+    "references": [
+      {
+        "label": "Food Republic: TJ's Mystery Bags back for the holidays, Dec 2023",
+        "url": "https://www.foodrepublic.com/1461922/trader-joes-mystery-bags-holiday-gift"
+      },
+      {
+        "label": "Martha Stewart via Yahoo Shopping: Mystery Packs back with two new bags, Nov 2026",
+        "url": "https://shopping.yahoo.com/home-garden/home-decor/articles/trader-joe-mystery-packs-back-162712981.html"
+      },
+      {
+        "label": "Sporked: Trader Joe's Mystery Bags are coming back, Nov 2-4 window, Oct 2026",
+        "url": "https://sporked.com/article/trader-joes-mystery-bags/"
+      },
+      {
+        "label": "Aisle of Shame: $3 Mystery Bag Packs are back, new designs unconfirmed, Nov 2026",
+        "url": "https://www.aisleofshame.com/trader-joes-mystery-bag-packs-2026/"
+      }
     ]
   },
   {
@@ -2586,16 +2707,23 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "No news coverage or official product page was found for this bag, and the catalog's 2022 date is unconfirmed. The earliest dated sighting found is a Poshmark resale listing from May 2025 for a set of Trader Joe's tote bags \"featuring ocean designs\" and \"made from recycled ocean plastic,\" which matches the claim printed on this bag's underside. Unverified resale snippets suggest there were several ocean designs, so this may be one of a series.",
+    "references": [
+      {
+        "label": "Poshmark: set of TJ's recycled-ocean-plastic totes, resale listing, May 2025",
+        "url": "https://poshmark.com/listing/Trader-Joes-Recycled-Ocean-Plastic-Tote-Bags-and-one-viral-Canvas-bag-blue-681f8e6a006e434477f4815b"
+      }
     ]
   },
   {
     "id": "george-washington-peanuts",
     "name": "George Washington Carver Peanuts",
     "type": "special",
-    "description": "Non-location collectible 6-gallon polypropylene shopper built around George Washington Carver and peanuts; sometimes labeled \"The Peanut Bag.\" First spotted in stores in 2020, it came back as a rare find in the 2025 Mystery Packs.",
+    "description": "Non-location collectible 6-gallon polypropylene shopper built around George Washington Carver and peanuts; sometimes labeled \"The Peanut Bag.\" Resale listings show it by November 2023, and the press treated it as a rare new find in the 2025 Mystery Packs.",
     "design": {
       "subtitle": "The Peanut Bag",
-      "blurb": "A 6-gallon shopper that turns each panel into a page from Trader Joe's peanut catalog, with a tip of the hat to George Washington Carver. The front banners \"GET 'YER PEANUTS HERE!\" in cream over an orange peanut polka-dot. The back is a purple speech bubble: \"George Washington Carver is the man!\" The side panels carry vintage labels for two TJ peanut products, \"Truly Old Fashioned Peanut Butter\" on lilac and \"Dark Chocolate Peanut Butter Cups\" on navy. The underside finishes brown with \"Pre-Posterously Good Peanut Butter Cup Cookies.\" First spotted in stores in 2020, it came back as a rare find in the 2025 Mystery Packs.",
+      "blurb": "A 6-gallon shopper that turns each panel into a page from Trader Joe's peanut catalog, with a tip of the hat to George Washington Carver. The front banners \"GET 'YER PEANUTS HERE!\" in cream over an orange peanut polka-dot. The back is a purple speech bubble: \"George Washington Carver is the man!\" The side panels carry vintage labels for two TJ peanut products, \"Truly Old Fashioned Peanut Butter\" on lilac and \"Dark Chocolate Peanut Butter Cups\" on navy. The underside finishes brown with \"Pre-Posterously Good Peanut Butter Cup Cookies.\" It was around by November 2023, and the press hailed it as a rare new find in the 2025 Mystery Packs.",
       "angleCaptions": {
         "front": "\"GET 'YER PEANUTS HERE!\" in cream over an orange peanut polka-dot, a split peanut up top showing two halves",
         "back": "A purple speech bubble floats above the peanut: \"George Washington Carver is the man!\"",
@@ -2605,7 +2733,7 @@
       }
     },
     "source": "https://poshmark.com/listing/Trader-Joes-George-Washington-Peanuts-Collectible-Design-Tote-Bag-691bf3b1b94491ac1f65cbcd",
-    "year": 2020,
+    "year": 2023,
     "referencePhotos": [
       "bags/special-bags/george-washington-peanuts/front.png",
       "bags/special-bags/george-washington-peanuts/back.png",
@@ -2615,6 +2743,25 @@
     ],
     "materials": [
       "polypropylene"
+    ],
+    "history": "The press first noticed this bag in the 2025 holiday Mystery Packs. Southern Living (via AOL, December 1, 2025) named \"the rare 'Get 'Yer Peanuts Here' peanut bag that honors George Washington Carver\" as one of the season's two new bags, alongside the Flower Shop bag. The MSRP Down mystery-bag guide also lists it as new in 2025 and calls it \"a rarer bag.\" Packs were $2.99 for three.\n\nResale listings show the bag is older than that coverage suggests. A Poshmark seller listed one new with tags on November 24, 2023, during the first Mystery Pack season after the pandemic pause. An eBay seller listed a well-used one as \"Rare Retired\" with photos dated January 2024. That makes November 2023 the earliest dated sighting found. Whether it existed before the 2020 pause is unknown, and nothing found supports a 2020 debut.\n\nIts printed headline, \"Get 'Yer Peanuts Here,\" is the closest thing to an official name.",
+    "references": [
+      {
+        "label": "Southern Living via AOL: TJ's brought back a collectible that sells out every year, Dec 2025",
+        "url": "https://www.aol.com/articles/trader-joes-brought-back-collectible-232504853.html"
+      },
+      {
+        "label": "MSRP Down: every Trader Joe's mystery-bag design 2023-2026, Dec 2026",
+        "url": "https://msrpdown.com/guides/trader-joes-mystery-bags/"
+      },
+      {
+        "label": "Poshmark: peanut bag listed new with tags, Nov 2023",
+        "url": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Peanut-65613e82046d743baa132833"
+      },
+      {
+        "label": "eBay: used \"Rare Retired\" George W Carver peanut bag, photos dated Jan 2024",
+        "url": "https://www.ebay.com/itm/256373807532"
+      }
     ]
   },
   {
@@ -2723,16 +2870,31 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "Trader Joe's announced this bag in a press release on August 17, 2017, timed to its 50th birthday. Stores celebrated over the weekend of August 19 and 20, and the release promised \"a limited-edition 50th Anniversary reusable bag\" for just 50 cents.\n\nIn December 2017 a Hip2Save reader recalled picking one up for 50 cents during the anniversary. The Takeout's 2026 history of Trader Joe's totes also dates the bag to 2017 and describes the storefront under a blue sky. No source found names the artist or the cartoon crew members on the back.",
+    "references": [
+      {
+        "label": "Trader Joe's press release (MultiVu): 50 years celebration, 50-cent anniversary bag, Aug 2017",
+        "url": "https://www.multivu.com/players/English/8142051-trader-joes-50th-anniversary/"
+      },
+      {
+        "label": "Hip2Save: Mystery Bag post, reader recalls 50-cent anniversary bag, Dec 2017",
+        "url": "https://hip2save.com/2017/12/18/trader-joes-mystery-bag-only-2-99-contains-3-cute-reusable-bags-more/"
+      },
+      {
+        "label": "The Takeout: how Trader Joe's totes have changed, Apr 2026",
+        "url": "https://www.thetakeout.com/2138458/trader-joes-tote-changes/"
+      }
     ]
   },
   {
     "id": "chicken-citrus",
     "name": "Mandarin Orange Chicken",
     "type": "special",
-    "description": "A bright purple-and-yellow polypropylene shopper celebrating Trader Joe's most cult-followed frozen product: Mandarin Orange Chicken. Rooster, citrus, chopsticks, and Chinese characters across all five panels. The bag itself was first seen in the 2018 Mystery Packs and was reissued in the 2024 and 2026 packs.",
+    "description": "A bright purple-and-yellow polypropylene shopper celebrating Trader Joe's most cult-followed frozen product: Mandarin Orange Chicken. Rooster, citrus, chopsticks, and Chinese characters across all five panels. The bag itself turned up in the 2018 Mystery Packs and has resurfaced in them many times since, including 2019 and every year from 2024 through 2026.",
     "design": {
       "subtitle": "From the Frozen Aisle",
-      "blurb": "A purple-and-yellow shopper built around Trader Joe’s single most cult-followed frozen product, Mandarin Orange Chicken. The front blares a giant orange-and-yellow rooster on deep purple, with \"Trader Joe’s\" stamped into its body like a vintage Chinese seal and the characters 橙色鸡 (orange chicken) underneath. The back continues with two chickens nose-to-orange, the citrus of their dreams hovering in a Trader Joe’s thought bubble. Side panels carry crossed chopsticks and orange slices on yellow. Mandarin Orange Chicken first hit Trader Joe’s freezers in 2004 after an anonymous chef pitched the recipe to the tasting panel, and it has dominated the Customer Choice Awards every year since 2017, the year it dethroned Cookie Butter as Favorite Overall. The bag itself was first seen in the 2018 Mystery Packs and was reissued in the 2024 and 2026 packs.",
+      "blurb": "A purple-and-yellow shopper built around Trader Joe’s single most cult-followed frozen product, Mandarin Orange Chicken. The front blares a giant orange-and-yellow rooster on deep purple, with \"Trader Joe’s\" stamped into its body like a vintage Chinese seal and the characters 橙色鸡 (orange chicken) underneath. The back continues with two chickens nose-to-orange, the citrus of their dreams hovering in a Trader Joe’s thought bubble. Side panels carry crossed chopsticks and orange slices on yellow. Mandarin Orange Chicken first hit Trader Joe’s freezers in 2004 after an anonymous chef pitched the recipe to the tasting panel, and it has dominated the Customer Choice Awards every year since 2017, the year it dethroned Cookie Butter as Favorite Overall. The bag itself turned up in the 2018 Mystery Packs and has resurfaced in them many times since, including 2019 and every year from 2024 through 2026.",
       "angleCaptions": {
         "front": "A giant orange-and-yellow rooster on deep purple, with 橙色鸡 (orange chicken) stamped underneath",
         "back": "Two chickens nose to orange, the citrus of their dreams hovering in a Trader Joe’s thought bubble",
@@ -2759,16 +2921,35 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "The earliest dated sighting is from the 2018 Mystery Packs. On November 24, 2018, the blog Subscription Box Ramblings photographed this bag in a $2.97 pack, alongside an Atlanta bag and a barbecue-menu bag. It was back for the 2019 season: a Poshmark seller listed one new with tags on November 20, 2019.\n\nIt kept resurfacing in Mystery Packs. Tasting Table named \"the Orange Chicken design\" among retired bags found in the November 2024 packs. In November 2026 a TikTok creator showed a Mandarin Chicken design from that year's packs, per Martha Stewart via Yahoo. Fans use both names.",
+    "references": [
+      {
+        "label": "Subscription Box Ramblings: Trader Joe's Mystery Pack 2018, photos, Nov 2018",
+        "url": "https://subscriptionboxramblings.com/2018/11/trader-joes-mystery-pack-2018/"
+      },
+      {
+        "label": "Poshmark: Orange Chicken tote listed new with tags, Nov 2019",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-Orange-Chicken-Tote-Bag-5dd620a7ffc2d494aa68527e"
+      },
+      {
+        "label": "Tasting Table: what to know before buying TJ's 2024 Mystery Bags, Nov 2024",
+        "url": "https://www.tastingtable.com/1712510/trader-joes-2024-mystery-bags/"
+      },
+      {
+        "label": "Martha Stewart via Yahoo Shopping: Mandarin Chicken design in 2026 packs, Nov 2026",
+        "url": "https://shopping.yahoo.com/home-garden/home-decor/articles/trader-joe-mystery-packs-back-162712981.html"
+      }
     ]
   },
   {
     "id": "corn-can",
     "name": "Whole Kernel Corn",
     "type": "special",
-    "description": "Yellow polypropylene shopper printed to look like an oversized can of Trader Joe's Whole Kernel Corn, top to bottom. The front mimics the canned-goods label (\"Naturally Sweet & Crisp, No Sugar Added, No Preservatives\"), and the back becomes the rear of the same can, complete with a barcode block and a hand-drawn corn-stalk illustration. First seen in the 2018 Mystery Packs, it was reissued in the 2024 packs.",
+    "description": "Yellow polypropylene shopper printed to look like an oversized can of Trader Joe's Whole Kernel Corn, top to bottom. The front mimics the canned-goods label (\"Naturally Sweet & Crisp, No Sugar Added, No Preservatives\"), and the back becomes the rear of the same can, complete with a barcode block and a hand-drawn corn-stalk illustration. It was around by November 2023 and turned up again in the 2024 and 2025 Mystery Packs.",
     "design": {
       "subtitle": "Naturally Sweet & Crisp",
-      "blurb": "A yellow shopper printed top to bottom as an oversized can of Trader Joe’s Whole Kernel Corn. The front mimics the canned-goods label with \"Naturally Sweet & Crisp, No Sugar Added, No Preservatives\" in small print. The back becomes the rear of the can, a barcode panel beside a nutrition block, a green corn stalk running up the edge. Side panels stay in character with vintage manual can openers silhouetted against the lid rings. The underside finishes the joke with \"Ingredients: corn, water, salt.\" and a distributor line addressed to Trader Joe’s actual corporate headquarters in Monrovia, CA. First seen in the 2018 Mystery Packs, it was reissued in the 2024 packs.",
+      "blurb": "A yellow shopper printed top to bottom as an oversized can of Trader Joe’s Whole Kernel Corn. The front mimics the canned-goods label with \"Naturally Sweet & Crisp, No Sugar Added, No Preservatives\" in small print. The back becomes the rear of the can, a barcode panel beside a nutrition block, a green corn stalk running up the edge. Side panels stay in character with vintage manual can openers silhouetted against the lid rings. The underside finishes the joke with \"Ingredients: corn, water, salt.\" and a distributor line addressed to Trader Joe’s actual corporate headquarters in Monrovia, CA. It was around by November 2023 and turned up again in the 2024 and 2025 Mystery Packs.",
       "angleCaptions": {
         "front": "Trader Joe’s Whole Kernel Corn: the front of the can, \"Naturally Sweet & Crisp, No Sugar Added, No Preservatives\"",
         "back": "The back of the can: barcode and ingredients block, a green corn stalk running up the side",
@@ -2778,7 +2959,7 @@
       }
     },
     "source": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Corn-65614215046d74f3bf1348e9",
-    "year": 2018,
+    "year": 2023,
     "referencePhotos": [
       "bags/special-bags/corn-can/front.png",
       "bags/special-bags/corn-can/back.png",
@@ -2795,16 +2976,35 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "No source found dates this bag's debut, so the catalog's 2018 date is unconfirmed. The earliest dated sighting is a Poshmark listing, new with tags, posted on November 24, 2023, the first Mystery Pack season after the pandemic pause. The same seller listed the Nocturne and peanut bags that day.\n\nIn November 2024, Parade (syndicated on Yahoo) reported that an Instagram creator pulled \"a rare corn bag that featured a can of corn on it\" from a 2024 Mystery Pack. The same day, Chowhound noted that some rare pack bags are themed on a food instead of a place, \"like canned corn, for instance.\" Resale listings titled as Mystery Pack pulls show it again in November 2025. No source names a designer.",
+    "references": [
+      {
+        "label": "Poshmark: Whole Kernel Corn bag listed new with tags, Nov 2023",
+        "url": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Corn-65614215046d74f3bf1348e9"
+      },
+      {
+        "label": "Parade via Yahoo: TJ's Mystery Bags are back, rare corn bag pulled, Nov 2024",
+        "url": "https://au.lifestyle.yahoo.com/trader-joes-fan-favorite-limited-003000847.html"
+      },
+      {
+        "label": "Chowhound: TJ's Mystery Bags officially back on shelves, Nov 2024",
+        "url": "https://www.chowhound.com/1712361/trader-joes-mystery-bags-return"
+      },
+      {
+        "label": "Poshmark: corn bag listed as a Mystery Bag pull, Nov 2025",
+        "url": "https://poshmark.com/listing/Trader-Joes-Mystery-Bag-Reusable-Grocery-Tote-Bag-Corn-691624a2b94491a9f506fd56"
+      }
     ]
   },
   {
     "id": "fearless-flyer",
     "name": "Fearless Flyer",
     "type": "special",
-    "description": "Special-edition 6-gallon polypropylene shopper themed around Trader Joe's in-store \"Fearless Flyer\" newsletter — collage of clippings, headlines, and product illustrations in the publication's signature retro newspaper style. First seen in the 2018 Mystery Packs, it came back in the 2019, 2024, and 2026 packs.",
+    "description": "Special-edition 6-gallon polypropylene shopper themed around Trader Joe's in-store \"Fearless Flyer\" newsletter: a collage of clippings, headlines, and product illustrations in the publication's signature retro newspaper style. Already called a retired design when it turned up in the 2024 Mystery Packs, it appeared again in the 2025 and 2026 packs.",
     "design": {
       "subtitle": "The Bag Is the Newsletter",
-      "blurb": "A 6-gallon shopper that turns itself into a page from the Fearless Flyer, Trader Joe’s in-store newsletter. The front is a torn-paper collage on cream newsprint: cut-out \"TRADER JOE’S FEARLESS FLYER\" letters over a bearded Victorian portrait, a pear, berries, and a watermelon slice. The back continues with a red \"Fearless Flyer\" banner, a covered platter lifted mid-flourish, a pickle ribbon, and a Victorian lady reading. Side panels run teal with faint repeating newsprint. The underside is a fake Fearless Flyer article titled \"Reusable Grocery Bag\" describing the bag itself. First seen in the 2018 Mystery Packs, it came back in the 2019, 2024, and 2026 packs.",
+      "blurb": "A 6-gallon shopper that turns itself into a page from the Fearless Flyer, Trader Joe’s in-store newsletter. The front is a torn-paper collage on cream newsprint: cut-out \"TRADER JOE’S FEARLESS FLYER\" letters over a bearded Victorian portrait, a pear, berries, and a watermelon slice. The back continues with a red \"Fearless Flyer\" banner, a covered platter lifted mid-flourish, a pickle ribbon, and a Victorian lady reading. Side panels run teal with faint repeating newsprint. The underside is a fake Fearless Flyer article titled \"Reusable Grocery Bag\" describing the bag itself. Already called a retired design when it turned up in the 2024 Mystery Packs, it appeared again in the 2025 and 2026 packs.",
       "angleCaptions": {
         "front": "Torn-paper collage on cream newsprint: cut-out \"TRADER JOE'S FEARLESS FLYER\" letters over a bearded Victorian portrait, a pear, berries, and a watermelon slice",
         "back": "A red \"Fearless Flyer\" banner over a chef's covered serving platter, a pickle ribbon, and a Victorian lady reading",
@@ -2814,7 +3014,7 @@
       }
     },
     "source": "https://poshmark.com/listing/Trader-Joes-Fearless-Flyer-Reusable-Tote-Bag-Collage-Design-2025-69f541f2cc0a7397d89a3ba6",
-    "year": 2018,
+    "year": 2024,
     "referencePhotos": [
       "bags/special-bags/fearless-flyer/front.png",
       "bags/special-bags/fearless-flyer/back.png",
@@ -2831,6 +3031,25 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "No source found dates this bag's first appearance. The catalog's 2018 date is unconfirmed, since write-ups of the 2018 and 2019 Mystery Packs don't show or name it.\n\nThe earliest dated sighting is from November 2024. A Poshmark seller listed one on November 2, 2024, and writing about that year's $2.99 Mystery Packs, Tasting Table said some shoppers had found retired designs in their packs, \"like the Fearless Flyer bag.\" Calling it retired suggests it is older than 2024. The MSRP Down mystery-bag guide lists it among 2024's returning retired designs.\n\nResale listings point to more pack appearances: sellers listed it as a Mystery Bag pull in November 2025, and a new wave of new-with-tags listings arrived in November and December 2026. Nothing found supports a 2019 reissue.",
+    "references": [
+      {
+        "label": "Poshmark: Fearless Flyer tote listing, Nov 2, 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-Reusable-Tote-Bag-Fearless-Flyer-672596fb3752186a4e1ecedb"
+      },
+      {
+        "label": "Tasting Table: what to know before buying TJ's 2024 Mystery Bags, Nov 2024",
+        "url": "https://www.tastingtable.com/1712510/trader-joes-2024-mystery-bags/"
+      },
+      {
+        "label": "MSRP Down: every Trader Joe's mystery-bag design 2023-2026, Dec 2026",
+        "url": "https://msrpdown.com/guides/trader-joes-mystery-bags/"
+      },
+      {
+        "label": "Poshmark: Fearless Flyer tote listed new with tags, Dec 2026",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-Fearless-Flyer-Vintage-Collage-Reusable-Grocery-Shopping-Tote-6b287c948925d3f9f8e35f20"
+      }
     ]
   },
   {
@@ -2905,10 +3124,10 @@
     "id": "nocturne",
     "name": "Nocturne",
     "type": "special",
-    "description": "A polypropylene shopper that turns Trader Joe's into a city after dark. A gold-lit skyline rises against a midnight-navy sky, but the buildings are actually rows of grocery shelves with product names (\"CORN\" in red label type, and others) lit up like apartment windows. A yellow moon hangs overhead and an elevated train runs across the lower edge. The side panels look down at the parking lot from above, tidy rows of empty shopping carts in cream wireframe against the same navy field, and the underside flickers with a \"TJ's Shop\" neon sign under a row of streetlamps. First seen in the 2018 Mystery Packs, it was reissued in the 2024 and 2026 packs.",
+    "description": "A polypropylene shopper that turns Trader Joe's into a city after dark. A gold-lit skyline rises against a midnight-navy sky, but the buildings are actually rows of grocery shelves with product names (\"CORN\" in red label type, and others) lit up like apartment windows. A yellow moon hangs overhead and an elevated train runs across the lower edge. The side panels look down at the parking lot from above, tidy rows of empty shopping carts in cream wireframe against the same navy field, and the underside flickers with a \"TJ's Shop\" neon sign under a row of streetlamps. It was around by November 2023 and has turned up in the Mystery Packs every year since, 2024 through 2026.",
     "design": {
       "subtitle": "Open Late",
-      "blurb": "A shopper that turns Trader Joe’s into a city after dark. The dark navy field reads at first as a downtown skyline, gold-lit buildings against the night sky with a yellow moon overhead and an elevated train across the lower edge. On closer look, each tower is a row of supermarket shelves, product names like \"CORN\" lit up like apartment windows. The side panels pull overhead, looking down at an empty parking lot of carts in cream wireframe. The underside flickers with \"TJ’s Shop\" in big gold letters under a row of streetlamps. First seen in the 2018 Mystery Packs, it was reissued in the 2024 and 2026 packs.",
+      "blurb": "A shopper that turns Trader Joe’s into a city after dark. The dark navy field reads at first as a downtown skyline, gold-lit buildings against the night sky with a yellow moon overhead and an elevated train across the lower edge. On closer look, each tower is a row of supermarket shelves, product names like \"CORN\" lit up like apartment windows. The side panels pull overhead, looking down at an empty parking lot of carts in cream wireframe. The underside flickers with \"TJ’s Shop\" in big gold letters under a row of streetlamps. It was around by November 2023 and has turned up in the Mystery Packs every year since, 2024 through 2026.",
       "angleCaptions": {
         "front": "A gold-lit grocery-shelf skyline, the night train running along the lower edge with the moon hanging overhead",
         "back": "The other side of the city: a wider moon, the train mid-arrival, a CORN shelf-tower catching the light",
@@ -2918,7 +3137,7 @@
       }
     },
     "source": "https://poshmark.com/listing/Trader-Joes-Reusable-Tote-Nocturne-Night-Cityscape-Limited-Edition-161-x-116-69ed440339a1f6191a6744b4",
-    "year": 2018,
+    "year": 2023,
     "referencePhotos": [
       "bags/special-bags/nocturne/front.png",
       "bags/special-bags/nocturne/back.png",
@@ -2928,6 +3147,25 @@
     ],
     "materials": [
       "polypropylene"
+    ],
+    "history": "No article found covers this bag, so its debut is undated and the catalog's 2018 date is unconfirmed. Resale listings fill in the timeline. A Poshmark seller listed one new with tags, still wearing its \"Nocturne\" hang tag, on November 24, 2023, the first Mystery Pack season after the pandemic pause.\n\nMore new-with-tags listings followed each November since, many titled as Mystery Pack pulls: in 2024, in 2025, and in 2026, including one called \"Trader Joe's Mystery Pack 2026 Nocturne Tote.\" Sellers often call it \"Nocturne Night View.\"",
+    "references": [
+      {
+        "label": "Poshmark: Nocturne bag listed new with tags, Nov 2023",
+        "url": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Nocturn-656144d28634cbd52496bcb2"
+      },
+      {
+        "label": "Poshmark: Nocturne listed as a Mystery Bag, Dec 2024",
+        "url": "https://poshmark.com/listing/Trader-Joeses-Mystery-Bag-Nocturne-Rare-Collectible-6758d3d62d829a776d9e150c"
+      },
+      {
+        "label": "Poshmark: Nocturne listed as a Mystery Bag, Nov 2025",
+        "url": "https://poshmark.com/listing/Trader-Joes-RARE-NOCTURNE-Night-View-Reusable-Shopping-Bag-NWT-Mystery-Bag-6910e979b591ed6d91229c1f"
+      },
+      {
+        "label": "Poshmark: \"Mystery Pack 2026 Nocturne Tote,\" Dec 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Mystery-Pack-2026-Nocturne-Tote-6b2185f897098816f31e453a"
+      }
     ]
   },
   {
@@ -3004,6 +3242,21 @@
     ],
     "materials": [
       "polypropylene"
+    ],
+    "history": "The best date for this bag comes secondhand. A shopper on Reddit wrote that a Trader Joe's employee told them \"these red Hawaiian print bags came out in September 2006.\" Tasting Table (February 2026) and The Takeout (April 2026) both repeat that date, which matches the catalog.\n\nThe bag is best known for lasting. Sporked (May 2026) counted it among the vintage totes that deserve a comeback, pointing to a Reddit thread titled \"TJ bags still in use after an 18 year endurance,\" and The Takeout quoted one Redditor: \"If they ever reissue them, I'll buy 10.\"",
+    "references": [
+      {
+        "label": "Tasting Table: how TJ's tote bags have evolved, Feb 2026",
+        "url": "https://tastingtable.com/2093998/trader-joes-tote-bags-evolution"
+      },
+      {
+        "label": "The Takeout: how Trader Joe's totes have changed, Apr 2026",
+        "url": "https://www.thetakeout.com/2138458/trader-joes-tote-changes/"
+      },
+      {
+        "label": "Sporked: vintage TJ's totes that deserve a comeback, May 2026",
+        "url": "https://sporked.com/article/vintage-trader-joes-totes/"
+      }
     ]
   },
   {
@@ -3067,11 +3320,30 @@
     },
     "materials": [
       "canvas"
+    ],
+    "history": "This red canvas tote arrived in January 2025. Brit + Co covered it on January 7 as an all-new cheese tote: $4, 100% cotton with reinforced seams, about 18.5 by 13.5 inches, stocked on end caps near the registers, with puns like \"You cheddar believe it.\" Allrecipes (via Yahoo) followed on January 16, describing its \"Cheese Adventures\" and \"Cheese Experience\" banners. Spoon University noted the cheddar-yellow handles and a definition of \"turophile\" on the bottom, and the Japanese fan site traderjoesgohan.com lists it as a January 2025 limited edition.",
+    "references": [
+      {
+        "label": "Brit + Co: Trader Joe's new $4 cheese tote, Jan 2025",
+        "url": "https://www.brit.co/trader-joes-cheese-tote-bag/"
+      },
+      {
+        "label": "Allrecipes via Yahoo: TJ's new $4 find shoppers are buying, Jan 2025",
+        "url": "https://ca.style.yahoo.com/trader-joes-4-shoppers-buying-220000168.html"
+      },
+      {
+        "label": "Spoon University: Trader Joe's cheese bag, Jan 2025",
+        "url": "https://spoonuniversity.com/news/trader-joes-cheese-bag"
+      },
+      {
+        "label": "traderjoesgohan.com: TJ's reusable bag list, January 2025 limited edition",
+        "url": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/"
+      }
     ]
   },
   {
     "id": "heritage",
-    "name": "Vintage Heritage Tote",
+    "name": "Vintage Heritage",
     "type": "special",
     "description": "A vintage all-over-print canvas tote stamped edge to edge with the Trader Joe's wreath seal. Predates the polypropylene era and turns up secondhand in a handful of colorways; the cream and red are the two seen most often.",
     "design": {
@@ -3125,14 +3397,14 @@
     "description": "A butter-yellow canvas tote with magenta ribbon handles, both faces starring Edwardian figures at a fruit market. The cover lady wears an elaborate hat piled high with cherries, pears, plums, and grapes.",
     "design": {
       "subtitle": "All the Fruit on Her Hat",
-      "blurb": "A pre-polypropylene Trader Joe’s canvas tote in butter yellow, set off by magenta ribbon handles. Both faces star Edwardian-era figures from what reads like a turn-of-the-century fruit market. The front centers a young woman in an elaborate hat that is itself a fruit basket: cherries, pears, plums, and grapes piled high, with a fan tucked in her hand and a Trader Joe’s signboard tilted in beside her. The back continues the scene with a second figure cradling a paper-wrapped bouquet of fruit, the same shop banner anchored in the composition. The illustration style is straight out of a Belle Époque lithograph, and the bag itself is an early TJ collectible from the canvas era, well before the now-universal polypropylene shoppers.",
+      "blurb": "A pre-polypropylene Trader Joe’s canvas tote in butter yellow, set off by magenta ribbon handles. Both faces star Edwardian-era figures from what reads like a turn-of-the-century fruit market. The front centers a young woman in an elaborate hat that is itself a fruit basket: cherries, pears, plums, and grapes piled high, with a fan tucked in her hand and a Trader Joe’s signboard tilted in beside her. The back continues the scene with a second figure cradling a paper-wrapped bouquet of fruit, the same shop banner anchored in the composition. The illustration style is straight out of a Belle Époque lithograph, and the bag itself is an early TJ collectible from the canvas era, most likely older than the now-universal polypropylene shoppers.",
       "angleCaptions": {
         "front": "An Edwardian woman in a fruit-piled hat, with a Trader Joe’s signboard tilted in beside her",
         "back": "A second figure cradling a paper-wrapped bouquet of fruit, the same shop banner in view"
       }
     },
     "source": "https://poshmark.com/listing/Trader-Joes-Rare-Vintage-Lady-with-Fruit-Green-Tote-Bag-with-Purple-Handles-69065aa0d7555d33d90f39a4",
-    "year": "late 1980s",
+    "year": "c. 1990s",
     "referencePhotos": [
       "bags/canvas-bags/vintage-lady/front.png",
       "bags/canvas-bags/vintage-lady/back.png"
@@ -3143,16 +3415,31 @@
     },
     "materials": [
       "canvas"
+    ],
+    "history": "No dated source pins down when this bag was sold. Tasting Table's February 2026 history of Trader Joe's totes covers it as the \"fruit lady\" bag, chartreuse with Victorian-style ladies and oversized purple produce, and calls it one of the most-resold vintage designs, at $14 to $50. It adds that \"this item's date of origin is unclear, just one resale listing links it to the '90s.\" Resale listings add a little. Sellers describe heavy cotton canvas, a \"By Special Appointment\" Trader Joe's seal, and a side tag reading \"MADE IN USA - LOWELL, MA.\" The earliest dated listing found, from March 2024, already calls it vintage. Nothing found supports a 1980s date, so the catalog now says c. 1990s, following that one '90s resale claim. Treat it as a best guess.",
+    "references": [
+      {
+        "label": "Tasting Table: how TJ's tote bags have evolved, Feb 2026",
+        "url": "https://tastingtable.com/2093998/trader-joes-tote-bags-evolution"
+      },
+      {
+        "label": "Poshmark: Fruit Lady tote listed as vintage, Mar 2024",
+        "url": "https://poshmark.com/listing/Vintage-Trader-Joes-Fruit-Lady-By-Special-Appointment-Reusable-Canvas-Tote-Bag-65e7e26204b36d426ef0b31f"
+      },
+      {
+        "label": "Poshmark: Fruit Lady tote with \"Made in USA - Lowell, MA\" tag, Nov 2026",
+        "url": "https://poshmark.com/listing/Vintage-Trader-Joes-Canvas-Tote-Bag-Victorian-Fruit-Hat-Made-in-USA-Rare-6b0ba15300a65a317318c1a1"
+      }
     ]
   },
   {
     "id": "vintage-produce",
-    "name": "Vintage Painted Produce Tote",
+    "name": "Vintage Painted Produce",
     "type": "special",
     "description": "A Made-in-USA cotton tote in cream with kelly-green ribbon handles, fronted by a riot of hand-painted fruits and vegetables in thick marker strokes. Reads like a farmstand chalkboard menu drawn by an enthusiastic art student.",
     "design": {
       "subtitle": "A Marker-Drawn Market",
-      "blurb": "A Made-in-USA cotton tote in natural cream, with kelly-green ribbon handles and a matching green base band, fronted by a riot of hand-drawn fruits and vegetables in thick marker strokes. Tomatoes, oranges, pears, eggplant, lemons, and cherries crowd the front around a red \"Trader Joe’s\" painted in script. The back continues the cast list with broccoli, watermelons, artichokes, bananas, mushrooms, carrots, and garlic, set against the same painted-banner Trader Joe’s; the print wraps continuously around the gusset onto the base. The whole thing reads like a farmstand chalkboard menu drawn by an enthusiastic art student, and like the rest of TJ’s early canvas pieces, it predates the polypropylene era and tends to surface secondhand.",
+      "blurb": "A Made-in-USA cotton tote in natural cream, with kelly-green ribbon handles and a matching green base band, fronted by a riot of hand-drawn fruits and vegetables in thick marker strokes. Tomatoes, oranges, pears, eggplant, lemons, and cherries crowd the front around a red \"Trader Joe’s\" painted in script. The back continues the cast list with broccoli, watermelons, artichokes, bananas, mushrooms, carrots, and garlic, set against the same painted-banner Trader Joe’s; the print wraps continuously around the gusset onto the base. The whole thing reads like a farmstand chalkboard menu drawn by an enthusiastic art student, It sold for years starting in the mid-2010s and now tends to surface secondhand.",
       "angleCaptions": {
         "front": "Tomatoes, oranges, pears, eggplant, and cherries crowd the front around a painted Trader Joe’s script",
         "back": "Broccoli, watermelons, artichokes, and bananas continue the cast list on the reverse",
@@ -3160,7 +3447,7 @@
       }
     },
     "source": "https://poshmark.com/listing/Trader-Joes-Shopping-Bag-Fruit-Vegetable-100-cotton-MADE-in-USA-Vintage-69f6ad45eba4c4e395a54f65",
-    "year": "1990s",
+    "year": "c. 2014",
     "referencePhotos": [
       "bags/canvas-bags/vintage-produce/front.png",
       "bags/canvas-bags/vintage-produce/back.png",
@@ -3173,6 +3460,25 @@
     },
     "materials": [
       "canvas"
+    ],
+    "history": "This is the fruit-and-veggie canvas tote that press histories date to the mid-2010s. The Takeout (April 11, 2026) says Trader Joe's released it \"around 2014\" and illustrates it with a Reddit photo of this exact design. Tasting Table (February 2026) says a fruits-and-vegetables tote \"debuted around 2014,\" and Chowhound (April 2026) says the veggie bag first appeared in the mid-2010s and that some shoppers picked it up as late as 2021.\n\nOwners in that January 2025 Reddit thread back this up. One won it in a store raffle \"circa 2014,\" and others recall buying theirs in 2016, 2018, 2019 and May 2021. Nothing found ties it to the 1990s, so the catalog now dates it c. 2014.",
+    "references": [
+      {
+        "label": "The Takeout: how TJ's signature totes have changed, Apr 2026",
+        "url": "https://www.thetakeout.com/2138458/trader-joes-tote-changes/"
+      },
+      {
+        "label": "Reddit r/traderjoes: \"Does anyone remember what year my bag was sold?\", Jan 2025",
+        "url": "https://www.reddit.com/r/traderjoes/comments/1hzthk5/does_anyone_remember_what_year_my_bag_was_sold/"
+      },
+      {
+        "label": "Tasting Table: how TJ's tote bags have evolved, Feb 2026",
+        "url": "https://tastingtable.com/2093998/trader-joes-tote-bags-evolution"
+      },
+      {
+        "label": "Chowhound: 8 favorite TJ's tote bags over the years, Apr 2026",
+        "url": "https://www.chowhound.com/2150999/favorite-trader-joes-tote-bags-over-years/"
+      }
     ]
   },
   {
@@ -3182,14 +3488,14 @@
     "description": "A vintage canvas tote printed edge to edge like a page from a Victorian-era kitchen-supply catalog: brass kettles, three-legged stoves, mortars, copper pans, and small Trader Joe's labels tucked between, all rendered in sepia engraving lines.",
     "design": {
       "subtitle": "An Engraved Pantry",
-      "blurb": "A vintage Trader Joe’s tote built like a page from a Victorian-era kitchen-supply catalog. The yellow canvas is printed edge to edge with engraving-style illustrations of late-1800s cookware: brass kettles, three-legged stoves, mortars and pestles, copper pans, eggbeaters, mason jars, packages of cocoa, and a half-dozen tiny \"Trader Joe’s\" labels tucked between them like archival stamps. The back continues the catalog with more of the same. The palette runs through sepia, gold, and faded red, the kind of ink colors you would find in an antique typesetter’s drawer. Another pre-polypropylene TJ collectible, often sold secondhand by listings that call it \"Vintage Kitchen\" or \"Victorian Kitchen.\"",
+      "blurb": "A vintage Trader Joe’s tote built like a page from a Victorian-era kitchen-supply catalog. The yellow canvas is printed edge to edge with engraving-style illustrations of late-1800s cookware: brass kettles, three-legged stoves, mortars and pestles, copper pans, eggbeaters, mason jars, packages of cocoa, and a half-dozen tiny \"Trader Joe’s\" labels tucked between them like archival stamps. The back continues the catalog with more of the same. The palette runs through sepia, gold, and faded red, the kind of ink colors you would find in an antique typesetter’s drawer. A cotton TJ collectible from 2013, often sold secondhand by listings that call it \"Vintage Kitchen\" or \"Victorian Kitchen.\"",
       "angleCaptions": {
         "front": "An engraved kitchen catalog in yellow: kettles, stoves, cocoa boxes, and tiny Trader Joe’s stamps tucked between",
         "back": "The catalog continues on the reverse, the same Victorian-era pantry tools repeating"
       }
     },
     "source": "https://poshmark.com/listing/Victorian-Kitchen-Trader-Joes-Reusable-Canvas-Shopping-Bag-Grocery-Eco-Chef-Vtg-6a0016be5c465e721f035937",
-    "year": "2000s",
+    "year": "2010s",
     "referencePhotos": [
       "bags/canvas-bags/victorian-kitchen/front.png",
       "bags/canvas-bags/victorian-kitchen/back.png"
@@ -3200,6 +3506,25 @@
     },
     "materials": [
       "canvas"
-    ]
+    ],
+    "references": [
+      {
+        "label": "Tea With Friends: sold new in Atlanta, Aug 2013",
+        "url": "https://teawithfriends.blogspot.com/2013/08/tea-totes-and-trader-joes.html"
+      },
+      {
+        "label": "The Tea Enthusiast's Scrapbook: sold new in New Jersey, July 2013",
+        "url": "https://web.archive.org/web/2013/http://www.theteaenthusiastsscrapbook.com/the-tea-enthusiasts-scra/2013/07/trader-joes-reusable-grocery-bag.html"
+      },
+      {
+        "label": "Boy in the Bands: Lowell, MA-made Trader Joe’s canvas bags, 2009",
+        "url": "https://web.archive.org/web/2009/https://www.boyinthebands.com/archives/trader-joes-bag-a-win-on-all-counts/"
+      },
+      {
+        "label": "UnWrapped, Inc. (Lowell, MA): cotton totes for a “nationwide grocer”",
+        "url": "https://web.archive.org/web/2016/http://www.unwrappedinc.com/"
+      }
+    ],
+    "history": "This tote first turned up on Trader Joe’s shelves as a new bag in the summer of 2013. A tea blogger in New Jersey bought one in July for $2.49, and a month later another tea blogger found them at the Monroe Drive store in Atlanta for $2.99, while a friend in New York was spotting them at the same time. The New Jersey post singled out the teapots and teacups hidden among the cookware.\n\nThe hang tag read “Heavy duty 100% Cotton” and “Made in Lowell, MA USA.” Trader Joe’s had been selling cotton canvas bags sewn in Lowell since at least 2008. The city’s reusable-bag factory, UnWrapped, Inc., listed “Cotton Tote Bags (Nationwide Grocer)” among its contracts, so it most likely made this one, though no source names Trader Joe’s outright.\n\nLike most Trader Joe’s bags, it never had an official name. The tag carried only care instructions and an item number, so resellers call it “Vintage Kitchen” or “Victorian Kitchen.”"
   }
 ]
