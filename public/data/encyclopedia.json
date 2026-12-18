@@ -1423,57 +1423,185 @@
     "id": "insulated-reusable",
     "name": "Insulated Reusable Bag",
     "type": "standard",
-    "description": "The classic silver-lined cooler bag, eight gallons deep, with the TJ's Pasadena storefront silhouette printed across the front. Released in rolling seasonal colorways since the mid-2010s; listed on traderjoes.com under both 'Insulated Reusable Bag' and 'Large Reusable Insulated Bag.'",
+    "description": "Trader Joe’s 8-gallon zip-top cooler bag with the 1967 Pasadena storefront printed along the bottom. Sold in a new limited colorway every season since at least 2020, at $7.99 to $8.99.",
     "design": {
       "subtitle": "The Storefront Cooler",
-      "blurb": "Trader Joe’s 8-gallon silver-lined cooler, sized for a serious frozen-aisle haul. Polypropylene body with a foil-lined interior, a full zipper across the top, and reinforced cotton-strap handles cut long enough to sling over a shoulder. The front carries the Pasadena storefront silhouette in dark navy: the Trader Joe’s Market signpost, the marquee, palm trees, and a tiny \"1st Trader Joe’s Pasadena CA August 1967\" caption tucked into the lower left. The base color shifts with every release. Recent colorways include lavender, emerald, teal, yellow, pink with yellow trim, dusty blue, and olive green, retailing around $7.99. Trader Joe’s lists it on their site under both \"Insulated Reusable Bag\" and \"Large Reusable Insulated Bag\" interchangeably (same SKU, same bag)."
+      "blurb": "Trader Joe’s 8-gallon cooler bag, about 18 by 13 inches, sized for a serious frozen-aisle haul. A padded body with a zippered lid, an inside pocket for keys, and long reinforced straps that fit over a shoulder. The bottom of the bag carries a silhouette of the first Trader Joe’s: the Market signpost, the marquee, palm trees, a VW van and a tiny \"1st Trader Joe’s, Pasadena, CA, August 1967\" caption in the lower left. Only the colors change. The earliest colors found are royal blue (by December 2020), orange (by July 2021), and red and purple (by May 2022). The dated run starts with the magenta Brazil Nut bag (spring 2023), then teal (summer 2023), yellow (fall 2023), emerald (winter 2023–24) and lavender (spring 2024) at $7.99, peach (May 2025), olive green (fall 2025) and dusty blue (December 2025), then Purple Rain (April 2026), lime green (August 2026) and tangerine (November 2026) at $8.99. Trader Joe’s lists it as both \"Insulated Reusable Bag\" and \"Large Reusable Insulated Bag.\""
     },
     "source": "https://www.traderjoes.com/home/products/pdp/lavender-reusable-insulated-bag-076244",
-    "year": 2015,
+    "year": 2020,
     "materials": [
       "insulated"
     ],
     "variants": [
       {
-        "id": "classic",
-        "name": "Classic",
+        "id": "royal-blue",
+        "name": "Royal Blue",
+        "group": "2020",
+        "year": 2020,
+        "description": "The oldest color found. By December 2020 a reseller was listing two of these large blue bags and noting that Trader Joe’s no longer sold the color, so it likely dates from 2020 or earlier; price and item number not found. Bright royal blue body with paler blue handles and a navy storefront print.",
+        "source": "https://poshmark.com/listing/2-large-Trader-Joes-insulated-bags-5fd307e43bad6d189021d6a0",
+        "colorways": [
+          {
+            "id": "royal-blue",
+            "name": "Royal Blue",
+            "photo": "bags/standard-bags/insulated-reusable/royal-blue.png",
+            "photoSource": "https://poshmark.com/listing/Trader-Joes-Insulated-Cooler-Bag-Blue-Pasadena-California-1st-Store-8-Gallon-6a6bf76d2c7ec684e1980f04"
+          }
+        ]
+      },
+      {
+        "id": "orange",
+        "name": "Orange",
+        "group": "2021",
+        "year": 2021,
+        "description": "On resale sites new with tags by July 31, 2021. The hang tag reads “Large Reusable Insulated Bag … Holds up to 8 gallons” and carries SKU 68631; price not found. Bright orange with a black storefront print. A 2024 listing called it a color “sold last year,” so it may have been restocked in 2023.",
+        "source": "https://poshmark.com/listing/Trader-Joes-bag-Insulated-Shopping-Bag-Large-NWT-6105b1cb3bad6d9ac3efdcc3",
+        "colorways": [
+          {
+            "id": "orange",
+            "name": "Orange",
+            "photo": "bags/standard-bags/insulated-reusable/orange.png",
+            "photoSource": "https://poshmark.com/listing/Trader-Joes-Insulated-Tote-Bag-ORANGE-8-Gallon-Reusable-Cooler-NWOT-6812b45085c0160feee80561"
+          }
+        ]
+      },
+      {
+        "id": "red",
+        "name": "Red",
+        "group": "2022",
+        "year": 2022,
+        "description": "On resale sites new with tags by May 16, 2022, when one seller wrote that the bags had been “really hard to get ahold of lately.” The hang tag says it holds up to 8 gallons and carries SKU 96966; price not found. Red body with a black storefront print. It sold alongside the purple, and a 2024 listing called it a color “sold in stores last year,” which suggests a 2023 restock.",
+        "source": "https://poshmark.com/listing/Insulated-Trader-Joes-Bag-red-6282ceb1941f17655de3a5f6",
+        "colorways": [
+          {
+            "id": "red",
+            "name": "Red",
+            "photo": "bags/standard-bags/insulated-reusable/red.png",
+            "photoSource": "https://poshmark.com/listing/Insulated-Trader-Joes-Bag-red-6282ceb1941f17655de3a5f6"
+          }
+        ]
+      },
+      {
+        "id": "purple",
+        "name": "Purple",
+        "group": "2022",
+        "year": 2022,
+        "description": "On resale sites new with tags by May 24, 2022. Listings that June describe it as the large 8-gallon bag, and one includes a photo of it on a Trader Joe’s shelf. In October 2022 it was still being sold as a pair with the red one; price not found. Deep magenta-purple with a black storefront print. A darker, redder shade than the later lavender (2024) and Purple Rain (2026).",
+        "source": "https://poshmark.com/listing/NWT-Trader-Joes-Large-Reusable-Insulated-Grocery-Cooler-Bag-Tote-Purple-628d1cade0b7c71c3ca5b07f",
+        "colorways": [
+          {
+            "id": "purple",
+            "name": "Purple",
+            "photo": "bags/standard-bags/insulated-reusable/purple.png",
+            "photoSource": "https://poshmark.com/listing/Trader-Joes-Reusable-Insulated-Cooler-Bag-REDPURPLE-634027aafed51f8530630356"
+          }
+        ]
+      },
+      {
+        "id": "pink-yellow",
+        "name": "Pink/Yellow",
+        "group": "2023",
+        "year": 2023,
+        "description": "Out by mid-May 2023 (the first resale listings went up May 21, 2023), item 075916; price at release not confirmed. Trader Joe’s called it the Brazil Nut bag: a magenta outside and a golden-yellow lining, borrowed from the packaging of its Brazil Nut body care line. Black storefront print.",
+        "source": "https://www.traderjoes.com/home/products/pdp/large-reusable-insulated-bag-pinkyellow-075916",
+        "colorways": [
+          {
+            "id": "pink-yellow",
+            "name": "Pink/Yellow",
+            "photo": "bags/standard-bags/insulated-reusable/pink-yellow.png",
+            "photoSource": "https://www.traderjoes.com/home/products/pdp/large-reusable-insulated-bag-pinkyellow-075916"
+          }
+        ]
+      },
+      {
+        "id": "teal",
+        "name": "Teal",
+        "group": "2023",
+        "year": 2023,
+        "description": "First seen in late June 2023 (resale listings from June 22, 2023), then back on shelves around April 2024, which is when Trader Joe’s product page for it (item 076247) appears to have been written. Deep blue-green body, navy storefront print, pale mint lining.",
+        "source": "https://www.traderjoes.com/home/products/pdp/large-reusable-insulated-bag-teal-076247",
+        "colorways": [
+          {
+            "id": "teal",
+            "name": "Teal",
+            "photo": "bags/standard-bags/insulated-reusable/teal.png",
+            "photoSource": "https://www.traderjoes.com/home/products/pdp/large-reusable-insulated-bag-teal-076247"
+          }
+        ]
+      },
+      {
+        "id": "yellow",
+        "name": "Yellow",
+        "group": "2023",
+        "year": 2023,
+        "description": "Trader Joe’s introduced it \"just in time for the end of summer,\" probably late summer or early fall 2023 (the earliest resale listing found is October 30, 2023), item 076248. Sunny yellow with a black storefront print. A second wave of new-with-tag listings in May 2024 suggests a restock.",
+        "source": "https://www.traderjoes.com/home/products/pdp/large-insulated-bag-yellow-076248",
+        "colorways": [
+          {
+            "id": "yellow",
+            "name": "Yellow",
+            "photo": "bags/standard-bags/insulated-reusable/yellow.png",
+            "photoSource": "https://www.traderjoes.com/home/products/pdp/large-insulated-bag-yellow-076248"
+          }
+        ]
+      },
+      {
+        "id": "emerald",
+        "name": "Emerald",
+        "group": "2024",
+        "year": 2024,
+        "description": "A r/traderjoes moderator teased an emerald bag \"for winter\" when the yellow one landed, and new-with-tag listings start January 12, 2024, item 076249. Jewel-green body, black print, lime-yellow lining. A big batch of new listings in October 2024 suggests it came back that fall.",
+        "source": "https://www.traderjoes.com/home/products/pdp/emerald-insulated-reusable-bag-076249",
+        "colorways": [
+          {
+            "id": "emerald",
+            "name": "Emerald",
+            "photo": "bags/standard-bags/insulated-reusable/emerald.png",
+            "photoSource": "https://www.traderjoes.com/home/products/pdp/emerald-insulated-reusable-bag-076249"
+          }
+        ]
+      },
+      {
+        "id": "lavender",
+        "name": "Lavender",
+        "group": "2024",
+        "year": 2024,
+        "description": "In stores by March 21, 2024 at $7.99, item 076244. The press called it periwinkle; Trader Joe’s calls it Lavender. Pale lilac body, black print, white lining. More new listings in April 2025 hint at a spring 2025 restock.",
+        "source": "https://www.traderjoes.com/home/products/pdp/lavender-reusable-insulated-bag-076244",
         "colorways": [
           {
             "id": "lavender",
             "name": "Lavender",
             "photo": "bags/standard-bags/insulated-reusable/lavender.png",
             "photoSource": "https://www.traderjoes.com/home/products/pdp/lavender-reusable-insulated-bag-076244"
-          },
+          }
+        ]
+      },
+      {
+        "id": "peach",
+        "name": "Peach",
+        "group": "2025",
+        "year": 2025,
+        "description": "Arrived May 6, 2025 at $7.99 (hang tag SKU 79541). Blush peach body with a rose-coral storefront print and a lighter peach lining.",
+        "source": "https://spoonuniversity.com/news/trader-joes-peach-insulated-bags/",
+        "colorways": [
           {
-            "id": "emerald",
-            "name": "Emerald",
-            "photo": "bags/standard-bags/insulated-reusable/emerald.png",
-            "photoSource": "https://www.traderjoes.com/home/products/pdp/emerald-insulated-reusable-bag-076249"
-          },
-          {
-            "id": "teal",
-            "name": "Teal",
-            "photo": "bags/standard-bags/insulated-reusable/teal.png",
-            "photoSource": "https://www.traderjoes.com/home/products/pdp/large-reusable-insulated-bag-teal-076247"
-          },
-          {
-            "id": "yellow",
-            "name": "Yellow",
-            "photo": "bags/standard-bags/insulated-reusable/yellow.png",
-            "photoSource": "https://www.traderjoes.com/home/products/pdp/large-insulated-bag-yellow-076248"
-          },
-          {
-            "id": "pink-yellow",
-            "name": "Pink/Yellow",
-            "photo": "bags/standard-bags/insulated-reusable/pink-yellow.png",
-            "photoSource": "https://www.traderjoes.com/home/products/pdp/large-reusable-insulated-bag-pinkyellow-075916"
-          },
-          {
-            "id": "dusty-blue",
-            "name": "Dusty Blue",
-            "photo": "bags/standard-bags/insulated-reusable/dusty-blue.png",
-            "photoSource": "https://www.traderjoes.com/home/products/pdp/dusty-blue-large-insulated-bag-079538"
-          },
+            "id": "peach",
+            "name": "Peach",
+            "photo": "bags/standard-bags/insulated-reusable/peach.png",
+            "photoSource": "https://poshmark.com/listing/NWT-Trader-Joes-Peach-LARGE-Insulated-Cooler-Bag-Summer-Spring-Beach-681cba8d9b21586349b6203e"
+          }
+        ]
+      },
+      {
+        "id": "olive-green",
+        "name": "Olive Green",
+        "group": "2025",
+        "year": 2025,
+        "description": "Rumored by fan accounts in mid-September 2025 and on shelves by October 1, 2025, when \"new drop\" listings appeared, item 079542; probably $8.99. Muted olive body with a darker olive print, one of the softer shades the bag moved to in 2025.",
+        "source": "https://www.traderjoes.com/home/products/pdp/olive-green-large-reusable-insulated-bag-079542",
+        "colorways": [
           {
             "id": "olive-green",
             "name": "Olive Green",
@@ -1481,17 +1609,132 @@
             "photoSource": "https://www.traderjoes.com/home/products/pdp/olive-green-large-reusable-insulated-bag-079542"
           }
         ]
+      },
+      {
+        "id": "dusty-blue",
+        "name": "Dusty Blue",
+        "group": "2025",
+        "year": 2025,
+        "description": "On shelves by December 17, 2025 at $8.99, item 079538. A soft, slightly teal dusty blue with a darker blue-gray print and matching lining.",
+        "source": "https://www.traderjoes.com/home/products/pdp/dusty-blue-large-insulated-bag-079538",
+        "colorways": [
+          {
+            "id": "dusty-blue",
+            "name": "Dusty Blue",
+            "photo": "bags/standard-bags/insulated-reusable/dusty-blue.png",
+            "photoSource": "https://www.traderjoes.com/home/products/pdp/dusty-blue-large-insulated-bag-079538"
+          }
+        ]
+      },
+      {
+        "id": "purple-rain",
+        "name": "Purple Rain",
+        "group": "2026",
+        "year": 2026,
+        "description": "Hit shelves starting April 13, 2026 at $8.99, item 079539 (catalog name \"Bag 8 Gal Insulated Purple Rain\"). Pastel lavender body with a navy-indigo print, a different shade from the 2024 Lavender.",
+        "source": "https://www.aol.com/articles/tjs-just-dropped-prettiest-purple-171106000.html",
+        "colorways": [
+          {
+            "id": "purple-rain",
+            "name": "Purple Rain",
+            "photo": "bags/standard-bags/insulated-reusable/purple-rain.png",
+            "photoSource": "https://poshmark.com/listing/Trader-Joes-Large-Reusable-Insulated-Bag-Purple-Rain-69de80cba95105f792908399"
+          }
+        ]
+      },
+      {
+        "id": "lime-green",
+        "name": "Lime Green",
+        "group": "2026",
+        "year": 2026,
+        "description": "On shelves in early August 2026 at $8.99, item 084504, sold for a limited time through October. Vivid lime green with a blue zipper and an aquamarine lining.",
+        "source": "https://www.traderjoes.com/home/products/pdp/reusable-insulated-bag-lime-green-084504",
+        "colorways": [
+          {
+            "id": "lime-green",
+            "name": "Lime Green",
+            "photo": "bags/standard-bags/insulated-reusable/lime-green.png",
+            "photoSource": "https://poshmark.com/listing/Trader-Joes-Large-Insulated-Reusable-Tote-Bag-8-Gallon-Lime-Green-Aqua-Blue-NWT-6b21507cb9f4ea923fe5d477"
+          }
+        ]
+      },
+      {
+        "id": "tangerine",
+        "name": "Tangerine",
+        "group": "2026",
+        "year": 2026,
+        "description": "In stores November through December 2026 at $8.99, item 084962. Tangerine orange with a leaf-green zipper and lining.",
+        "source": "https://www.traderjoes.com/home/products/pdp/tangerine-large-reusable-insulated-bag-084962",
+        "colorways": [
+          {
+            "id": "tangerine",
+            "name": "Tangerine",
+            "photo": "bags/standard-bags/insulated-reusable/tangerine.png",
+            "photoSource": "https://poshmark.com/listing/NWT-Trader-Joes-Large-Tangerine-Clementine-Insulated-Cooler-Bag-6b07578351d13a1e5541a8d3"
+          }
+        ]
+      }
+    ],
+    "history": "The storefront cooler is older than its current run of named colors. Resale listings show a royal blue version by December 2020, when the seller already described it as a color Trader Joe’s no longer sold. Orange follows by July 2021 (SKU 68631), then red (SKU 96966) and purple, both new with tags by May 2022, all with the same Pasadena storefront print and an “8 gallons” hang tag. Trader Joe’s own product copy lists red, orange and purple among the earlier colors, and an older review put the price at $6.99. Resellers in 2024 described the orange and red as sold “last year,” so both may have come back in 2023. The bag may go back further than 2020, but no dated photo of it from before then turned up.\n\nFrom 2023 the bag became a seasonal collectible. Trader Joe’s started giving each color its own product page, beginning with the magenta-and-yellow Brazil Nut bag in May 2023, which matched the packaging of its Brazil Nut body care. Teal, yellow and emerald followed through 2023, and the lavender in March 2024 (sold as periwinkle in the press, $7.99) drew the first wave of national coverage. Some colors came back for a second run: teal in spring 2024, and emerald in fall 2024.\n\nSince 2025 a new color has landed every few months, usually without notice, and fan accounts on Instagram and r/traderjoes often leak them first. The price rose from $7.99 (peach, May 2025) to $8.99 by fall 2025, and the palette moved to softer shades: peach, olive, dusty blue and Purple Rain, before brighter lime green and tangerine in the second half of 2026. Most colors sell out within weeks and resell for three to five times the shelf price.",
+    "references": [
+      {
+        "label": "Trader Joe’s: Large Reusable Insulated Bag, Pink/Yellow (Brazil Nut), item 075916",
+        "url": "https://www.traderjoes.com/home/products/pdp/large-reusable-insulated-bag-pinkyellow-075916"
+      },
+      {
+        "label": "Trader Joe’s: Large Reusable Insulated Bag, Teal (lists earlier colors), item 076247",
+        "url": "https://www.traderjoes.com/home/products/pdp/large-reusable-insulated-bag-teal-076247"
+      },
+      {
+        "label": "Poshmark: two large blue storefront bags, “they don’t sell these colors anymore,” listed December 10, 2020",
+        "url": "https://poshmark.com/listing/2-large-Trader-Joes-insulated-bags-5fd307e43bad6d189021d6a0"
+      },
+      {
+        "label": "Poshmark: orange storefront bag, 8-gallon tag, SKU 68631, listed July 31, 2021",
+        "url": "https://poshmark.com/listing/Trader-Joes-bag-Insulated-Shopping-Bag-Large-NWT-6105b1cb3bad6d9ac3efdcc3"
+      },
+      {
+        "label": "Poshmark: red storefront bag, 8-gallon tag, SKU 96966, listed May 16, 2022",
+        "url": "https://poshmark.com/listing/Insulated-Trader-Joes-Bag-red-6282ceb1941f17655de3a5f6"
+      },
+      {
+        "label": "The Kitchn: TJ’s famous $8 bag in periwinkle, March 23, 2024",
+        "url": "https://www.thekitchn.com/trader-joes-periwinkle-insulated-bag-23649529"
+      },
+      {
+        "label": "Spoon University: peach insulated bag arrives May 6 (2025), $7.99",
+        "url": "https://spoonuniversity.com/news/trader-joes-peach-insulated-bags/"
+      },
+      {
+        "label": "The Takeout: dusty blue bag, $8.99, December 23, 2025",
+        "url": "https://www.thetakeout.com/2059661/trader-joes-cooler-bag-customers-buy-new-color/"
+      },
+      {
+        "label": "Tasting Table: dusty blue reselling at 3x, December 30, 2025",
+        "url": "https://tastingtable.com/2064337/trader-joes-bag-reselling-ebay"
+      },
+      {
+        "label": "Woman's World via AOL: Purple Rain from April 13, $8.99, April 16, 2026",
+        "url": "https://www.aol.com/articles/tjs-just-dropped-prettiest-purple-171106000.html"
+      },
+      {
+        "label": "The Takeout: lime green, $8.99, through October, August 6, 2026",
+        "url": "https://www.thetakeout.com/2231893/trader-joes-insulated-tote-bag-lime-green/"
+      },
+      {
+        "label": "Trader Joe’s: Tangerine Large Reusable Insulated Bag, November to December 2026, item 084962",
+        "url": "https://www.traderjoes.com/home/products/pdp/tangerine-large-reusable-insulated-bag-084962"
       }
     ]
   },
   {
     "id": "large-insulated",
-    "name": "Large Reusable Insulated Bag",
+    "name": "Red & Black Insulated Tote",
     "type": "standard",
-    "description": "Bigger sibling of the standard insulated bag — fits a Thanksgiving-sized haul.",
+    "description": "Trader Joe’s black insulated tote with red handles and a red logo, about 7 gallons. Sold since at least 2018 and redesigned in 2026.",
     "design": {
       "subtitle": "The Big Cooler",
-      "blurb": "The bigger sibling in the insulated lineup, sized for a Thanksgiving-scale frozen haul. Black polypropylene body with bright red cotton-strap handles, red base banding, and a small red Trader Joe’s logo centered on the front. No graphic print, just clean color-block, which makes it the workhorse of the insulated family rather than the seasonal-print version. Foil-lined interior, full zipper across the top, reinforced handles long enough to shoulder. Deeper than the standard Insulated Reusable Bag, with a wider footprint that holds tall items upright (a turkey, a few half-gallon cartons of ice cream, an honest week of frozen pizzas).",
+      "blurb": "The everyday insulated tote that sat beside the seasonal storefront coolers for years. Black body with bright red handles, red base banding and a small red Trader Joe’s logo flanked by palm trees on the front. No storefront scene, just clean color-blocking. It zips shut across the top and holds about 7 gallons, a little less than the 8-gallon storefront cooler, with longer handles that sit comfortably on a shoulder. Hang tags call it Trader Joe’s Insulated Reusable Shopping Bag, with a closed-cell foam core and a wipe-clean lining.",
       "angleCaptions": {
         "front": "Black body, red handles and red base banding, small red Trader Joe’s logo center-front",
         "back": "Same color blocking continues around, no graphic on the reverse",
@@ -1499,7 +1742,7 @@
       }
     },
     "source": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/",
-    "year": 2021,
+    "year": 2018,
     "materials": [
       "insulated"
     ],
@@ -1512,16 +1755,31 @@
       "front": "https://poshmark.com/listing/6a01f9593481f395f47d85ff",
       "back": "https://poshmark.com/listing/6a01f9593481f395f47d85ff",
       "bottom": "https://poshmark.com/listing/6a01f9593481f395f47d85ff"
-    }
+    },
+    "history": "This black-and-red tote is a different bag from the 8-gallon storefront cooler, even though it sometimes gets sold as the \"large\" or \"XL\" insulated bag. Resale listings call it the XL 7-gallon tote as early as September 2018, and its hang tag lists a closed-cell polyethylene foam core and a lead-safe, wipe-clean lining.\n\nIt dropped off shelves for a while and came back in July 2026 in a redesigned version: a bigger red logo, no palm trees, more black and less red, and a smaller 5.3-gallon size, at $6.99 (item 083610). Some longtime fans said they would keep the original. The photos here show the original palm-tree version.",
+    "references": [
+      {
+        "label": "Poshmark: XL 7 Gallon Black Red Tote Bag, listed September 20, 2018",
+        "url": "https://poshmark.com/listing/Trader-Joes-XL-7-Gallon-Black-Red-Tote-Bag-5ba4227342633f1555def7c6"
+      },
+      {
+        "label": "The Takeout: classic red & black tote gets a makeover, July 15, 2026",
+        "url": "https://www.thetakeout.com/2215984/trader-joes-red-black-tote-bag-makeover-fan-complaints/"
+      },
+      {
+        "label": "Trader Joe’s: Red & black Reusable Insulated Tote Bag (2026 redesign), $6.99, item 083610",
+        "url": "https://www.traderjoes.com/home/products/pdp/red-black-reusable-insulated-tote-bag-083610"
+      }
+    ]
   },
   {
     "id": "mini-insulated",
     "name": "Mini Insulated Tote",
     "type": "standard",
-    "description": "Lunch-sized insulated cooler tote, run through frequent seasonal colorway capsules. The Summer 2026 release (May 20, 2026) features a hand-drawn Trader Joe's storefront silhouette across the front with palm trees and vintage VW vans on the side panels.",
+    "description": "Lunch-sized insulated cooler tote, about 1.5 gallons, released in paired seasonal colorways since June 2024. A hand-drawn Trader Joe’s storefront silhouette runs across the front, with palm trees and vintage VW vans on the side panels.",
     "design": {
       "subtitle": "A Cooler in Miniature",
-      "blurb": "A lunch-sized insulated cooler tote, just bigger than a sandwich and a drink. Trader Joe’s runs this silhouette through frequent seasonal colorway capsules. Past releases include paired colorways like peach and blue, lavender and pink, red and emerald for the holidays, and teal and magenta. The Summer 2026 capsule, released May 20, 2026, shifted into solid colorways patterned with a hand-drawn Trader Joe’s storefront silhouette across the front and palm trees plus vintage VW vans rolling down the side panels. The release came in green, blue, purple, and orange at $3.99 each. Nylon body with a foil-lined interior and short cotton-strap handles, sized for a cooler trip but small enough to fit on a backpack hook.",
+      "blurb": "A lunch-sized insulated cooler tote, just bigger than a sandwich and a drink. Trader Joe’s first sold it in June 2024 as a teal-and-magenta pair at $3.99, and it has come back in paired colorways ever since: red and emerald for the 2024 holidays, lavender and pink in February 2025, and peach and blue in August 2025. Every one carries the same hand-drawn Trader Joe’s storefront silhouette across the front, with palm trees and vintage VW vans rolling down the side panels. The May 20, 2026 Summer collection went bigger, with six at once: hot blue-and-green stripes, pastel red-and-pink stripes, lime green with a blue zipper, sunny orange with a green zipper, ice blue with a pink zipper, and floral violet with a pink zipper. Nylon body with a foil-lined interior and short handles, sized for a cooler trip but small enough to fit on a backpack hook.",
       "angleCaptions": {
         "front": "The Trader Joe’s storefront silhouette across the front, palm trees framing the sign",
         "back": "The neighborhood from the other side, more palms and a Trader Joe’s Market awning",
@@ -1536,69 +1794,308 @@
     ],
     "variants": [
       {
+        "id": "teal",
+        "name": "Teal",
+        "group": "June 2024",
+        "year": 2024,
+        "referencePhotos": [
+          "bags/standard-bags/mini-insulated/teal_front.png",
+          "bags/standard-bags/mini-insulated/teal_right.png",
+          "bags/standard-bags/mini-insulated/teal_bottom.png"
+        ],
+        "description": "First released June 4, 2024 as a pair with magenta, $3.99 (item 078337). The hand-drawn storefront and palm trees across the front, a vintage VW van on the side panel.",
+        "source": "https://poshmark.com/listing/Viral-Trader-Joes-Mini-Insulated-Bag-6661e43d206847571431ea72",
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Viral-Trader-Joes-Mini-Insulated-Bag-6661e43d206847571431ea72",
+          "right": "https://poshmark.com/listing/Viral-Trader-Joes-Mini-Insulated-Bag-6661e43d206847571431ea72",
+          "bottom": "https://poshmark.com/listing/Trader-Joes-Mini-Insulated-Bag-6666169df9927c9746948819"
+        },
+        "angleCaptions": {
+          "bottom": "A black base, with the teal side gussets folding in at each end"
+        }
+      },
+      {
+        "id": "magenta",
+        "name": "Magenta",
+        "group": "June 2024",
+        "year": 2024,
+        "referencePhotos": [
+          "bags/standard-bags/mini-insulated/magenta_front.png",
+          "bags/standard-bags/mini-insulated/magenta_right.png",
+          "bags/standard-bags/mini-insulated/magenta_left.png",
+          "bags/standard-bags/mini-insulated/magenta_bottom.png"
+        ],
+        "source": "https://poshmark.com/listing/Trader-Joes-Mini-Insulated-Tote-Bag-Limited-Edition-Magenta-Color-Lunch-Box-6af58e3ee912b3dce4e0fb85",
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes-Mini-Insulated-Tote-Bag-Limited-Edition-Magenta-Color-Lunch-Box-6af58e3ee912b3dce4e0fb85",
+          "right": "https://poshmark.com/listing/Trader-Joes-Mini-Insulated-Tote-Bag-Limited-Edition-Magenta-Color-Lunch-Box-6af58e3ee912b3dce4e0fb85",
+          "left": "https://poshmark.com/listing/Trader-Joes-Mini-Insulated-Tote-Bag-Limited-Edition-Magenta-Color-Lunch-Box-6af58e3ee912b3dce4e0fb85",
+          "bottom": "https://poshmark.com/listing/Trader-Joes-Mini-Insulated-Tote-Bag-in-Bright-Magenta-669819045af6e61252df7ef6"
+        },
+        "description": "First released June 4, 2024 as a pair with teal, $3.99 (item 078337; the hang tag reads SKU 78337). Bright magenta body with the storefront print in black, a yellow lining, and a vintage VW van on the side panels.",
+        "angleCaptions": {
+          "bottom": "A black base, with the magenta side gussets folding in at each end"
+        }
+      },
+      {
+        "id": "green",
+        "name": "Emerald",
+        "year": 2024,
+        "description": "Holiday pair with red, released October 16, 2024 at $3.99 (item 078917; the hang tag reads SKU 78917). Emerald body with the storefront print in black.",
+        "referencePhotos": [
+          "bags/standard-bags/mini-insulated/green_front.png",
+          "bags/standard-bags/mini-insulated/green_right.png",
+          "bags/standard-bags/mini-insulated/green_left.png",
+          "bags/standard-bags/mini-insulated/green_bottom.png"
+        ],
+        "group": "Holiday 2024",
+        "angleCaptions": {
+          "bottom": "A black base, with the emerald side gussets folding in at each end"
+        }
+      },
+      {
+        "id": "red",
+        "name": "Red",
+        "description": "Holiday pair with emerald, released October 16, 2024 at $3.99 (item 078917). Bright red body with the storefront print in black, palm trees and a vintage VW van on the side panels.",
+        "referencePhotos": [
+          "bags/standard-bags/mini-insulated/red_front.png",
+          "bags/standard-bags/mini-insulated/red_back.png",
+          "bags/standard-bags/mini-insulated/red_right.png",
+          "bags/standard-bags/mini-insulated/red_bottom.png"
+        ],
+        "group": "Holiday 2024",
+        "year": 2024,
+        "referencePhotoSources": {
+          "bottom": "https://poshmark.com/listing/Trader-Joes-mini-insulated-bag-674bc01b9d05c4b4af3e2759"
+        },
+        "angleCaptions": {
+          "bottom": "A black base, with the red side gussets folding in at each end"
+        }
+      },
+      {
+        "id": "purple",
+        "name": "Lavender",
+        "year": 2025,
+        "description": "Spring pair with pink, released February 4, 2025 at $3.99 (item 080244; the hang tag in this photo reads SKU 80244). Lavender body with the storefront print.",
+        "referencePhotos": [
+          "bags/standard-bags/mini-insulated/purple_front.png",
+          "bags/standard-bags/mini-insulated/purple_right.png",
+          "bags/standard-bags/mini-insulated/purple_bottom.png"
+        ],
+        "group": "Spring 2025",
+        "referencePhotoSources": {
+          "bottom": "https://poshmark.com/listing/NWT-Trader-Joes-Purple-Mini-Insulated-Cooler-Bag-680ca2a0850012994da0a977"
+        },
+        "angleCaptions": {
+          "bottom": "A black base, with the lavender side gussets folding in at each end"
+        }
+      },
+      {
+        "id": "pink",
+        "name": "Pink",
+        "description": "Spring pair with lavender, released February 4, 2025 at $3.99 (item 080244). Bright pink body with the storefront print.",
+        "referencePhotos": [
+          "bags/standard-bags/mini-insulated/pink_front.png",
+          "bags/standard-bags/mini-insulated/pink_right.png",
+          "bags/standard-bags/mini-insulated/pink_bottom.png"
+        ],
+        "group": "Spring 2025",
+        "year": 2025,
+        "referencePhotoSources": {
+          "bottom": "https://poshmark.com/listing/Trader-Joes-Mini-Insulated-Bag-Pink-Limited-Edition-Lunch-Tote-New-With-Tags-6b14aceb34fc5f5ec07f3f9a"
+        },
+        "angleCaptions": {
+          "bottom": "A berry-pink base, darker than the body, with the pink side gussets folding in at each end"
+        }
+      },
+      {
         "id": "skyblue",
-        "name": "Sky Blue",
-        "year": 2026,
-        "description": "Summer 2026 release. Sky blue body with the storefront-silhouette print and lime-green zipper trim.",
+        "name": "Blue",
+        "year": 2025,
+        "description": "Summer pair with peach, released August 12, 2025 at $3.99 (item 081833). Light blue body with the storefront print and a lime-green zipper.",
         "referencePhotos": [
           "bags/standard-bags/mini-insulated/skyblue_front.png",
           "bags/standard-bags/mini-insulated/skyblue_back.png",
           "bags/standard-bags/mini-insulated/skyblue_left.png",
           "bags/standard-bags/mini-insulated/skyblue_right.png",
           "bags/standard-bags/mini-insulated/skyblue_bottom.png"
-        ]
-      },
-      {
-        "id": "green",
-        "name": "Green",
-        "year": 2026,
-        "description": "Summer 2026 release. Green body with the storefront-silhouette print.",
-        "referencePhotos": [
-          "bags/standard-bags/mini-insulated/green_front.png",
-          "bags/standard-bags/mini-insulated/green_right.png"
-        ]
-      },
-      {
-        "id": "purple",
-        "name": "Purple",
-        "year": 2026,
-        "description": "Summer 2026 release. Purple body with the storefront-silhouette print.",
-        "referencePhotos": [
-          "bags/standard-bags/mini-insulated/purple_front.png",
-          "bags/standard-bags/mini-insulated/purple_right.png"
-        ]
-      },
-      {
-        "id": "pink",
-        "name": "Pink",
-        "description": "An earlier paired-colorway capsule (often released alongside lavender). Bright pink body with the storefront-silhouette print.",
-        "referencePhotos": [
-          "bags/standard-bags/mini-insulated/pink_front.png",
-          "bags/standard-bags/mini-insulated/pink_right.png"
-        ]
+        ],
+        "group": "Summer 2025",
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes-Insulated-Mini-Tote-Bag-Teal-Blue-Lunch-Bag-Cooler-Aqua-New-6b252b93b9f4eaa733fb1b27",
+          "bottom": "https://poshmark.com/listing/TRADER-JOES-MINI-INSULATED-BAG-BLUE-NEW-LUNCH-BAG-68debfe2b09b7c656f65057f"
+        },
+        "source": "https://poshmark.com/listing/Trader-Joes-Insulated-Mini-Tote-Bag-Teal-Blue-Lunch-Bag-Cooler-Aqua-New-6b252b93b9f4eaa733fb1b27",
+        "angleCaptions": {
+          "bottom": "A deep blue base, darker than the light blue body, with the side gussets folding in at each end"
+        }
       },
       {
         "id": "coral",
-        "name": "Coral",
-        "description": "Dusty rose / coral colorway with the storefront-silhouette print. Likely paired with another color in a seasonal capsule.",
+        "name": "Peach",
+        "description": "The peach half of the August 12, 2025 peach-and-blue pair (item 081833): a peach body with salmon handles and a salmon-orange lid, matched to Trader Joe’s own 81833 photo.",
         "referencePhotos": [
           "bags/standard-bags/mini-insulated/coral_front.png",
           "bags/standard-bags/mini-insulated/coral_right.png",
           "bags/standard-bags/mini-insulated/coral_bottom.png"
-        ]
+        ],
+        "group": "Summer 2025",
+        "year": 2025,
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes-Peach-Mini-Insulated-Bag-6b1f3c7f8925d326beb285dc",
+          "right": "https://poshmark.com/listing/NWT-Trader-Joes-Mini-Insulated-Bag-Peach-Limited-Edition-6932faf39f19e28037cf95b7",
+          "bottom": "https://poshmark.com/listing/Trader-Joes-Mini-Insulated-Tote-Bag-15-Gal-Limited-PEACH-PINK-Cooler-Rare-NEW-69f0f8a321bd42b07465d835"
+        },
+        "source": "https://poshmark.com/listing/Trader-Joes-Peach-Mini-Insulated-Bag-6b1f3c7f8925d326beb285dc",
+        "angleCaptions": {
+          "bottom": "A crimson base, much darker than the peach body, with the peach side gussets folding in at each end"
+        }
       },
       {
-        "id": "red",
-        "name": "Red",
-        "description": "Holiday 'Red and Emerald' capsule pairing. Bright red body with the storefront-silhouette print in black, palm trees and a vintage VW van on the side panels.",
+        "id": "orange",
+        "name": "Sunny Orange",
+        "group": "Summer 2026",
+        "year": 2026,
         "referencePhotos": [
-          "bags/standard-bags/mini-insulated/red_front.png",
-          "bags/standard-bags/mini-insulated/red_back.png",
-          "bags/standard-bags/mini-insulated/red_right.png"
-        ]
+          "bags/standard-bags/mini-insulated/orange_front.png",
+          "bags/standard-bags/mini-insulated/orange_right.png",
+          "bags/standard-bags/mini-insulated/orange_bottom.png"
+        ],
+        "description": "Sunny orange with a green zipper. May 20, 2026 Summer collection, $3.99 (item 084503).",
+        "source": "https://poshmark.com/listing/Trader-Joes2026-ORANGE-CRUSH-Mini-Insulated-Cooler-Tote-Bag-6af23611e625d22f72ea52e3",
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes2026-ORANGE-CRUSH-Mini-Insulated-Cooler-Tote-Bag-6af23611e625d22f72ea52e3",
+          "right": "https://poshmark.com/listing/Trader-Joes2026-ORANGE-CRUSH-Mini-Insulated-Cooler-Tote-Bag-6af23611e625d22f72ea52e3",
+          "bottom": "https://poshmark.com/listing/Trader-Joes-Mini-Insulated-Tote-Bag-Sunny-Orange-with-Green-Zipper-6b171ee5571a7e93bb43f7e2"
+        },
+        "angleCaptions": {
+          "bottom": "A red-orange base, with the orange side gussets folding in at each end"
+        }
+      },
+      {
+        "id": "red-pink-stripe",
+        "name": "Red & Pink Stripe",
+        "group": "Summer 2026",
+        "year": 2026,
+        "referencePhotos": [
+          "bags/standard-bags/mini-insulated/red-pink-stripe_front.png",
+          "bags/standard-bags/mini-insulated/red-pink-stripe_right.png",
+          "bags/standard-bags/mini-insulated/red-pink-stripe_bottom.png"
+        ],
+        "description": "Pastel red-and-pink stripes. May 20, 2026 Summer collection, $3.99 (item 084503).",
+        "source": "https://poshmark.com/listing/TRADER-JOES-STRIPED-mini-insulated-bag-brand-new-6b03930bf00c556b5752d5b8",
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/TRADER-JOES-STRIPED-mini-insulated-bag-brand-new-6b03930bf00c556b5752d5b8",
+          "right": "https://poshmark.com/listing/Trader-Joes-Mini-Cooler-Bag-6b10b8d5ad242adc3b406fb7",
+          "bottom": "https://poshmark.com/listing/Trader-Joes-Strawberry-Striped-Mini-Insulated-Bag-6a108f03fe4c68e33a6ff8f6"
+        },
+        "angleCaptions": {
+          "front": "Pastel red-and-pink stripes all the way around, with the Trader Joe’s wordmark in a circle on the front",
+          "right": "The stripes carry onto the side panel",
+          "bottom": "The red-and-pink stripes carry across the base, running lengthwise"
+        }
+      },
+      {
+        "id": "blue-green-stripe",
+        "name": "Blue & Green Stripe",
+        "group": "Summer 2026",
+        "year": 2026,
+        "referencePhotos": [
+          "bags/standard-bags/mini-insulated/blue-green-stripe_front.png",
+          "bags/standard-bags/mini-insulated/blue-green-stripe_back.png",
+          "bags/standard-bags/mini-insulated/blue-green-stripe_right.png",
+          "bags/standard-bags/mini-insulated/blue-green-stripe_bottom.png"
+        ],
+        "description": "Hot blue-and-green stripes. May 20, 2026 Summer collection, $3.99 (item 084503).",
+        "source": "https://poshmark.com/listing/Trader-Joes-BlueGreen-Striped-Mini-Insulated-Bag-LIMITED-EDITION-2026-6ad7c56629572dfdbecd14b5",
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes-BlueGreen-Striped-Mini-Insulated-Bag-LIMITED-EDITION-2026-6ad7c56629572dfdbecd14b5",
+          "back": "https://poshmark.com/listing/Trader-Joes-2026-Blue-Striped-Mini-Insulated-Lunch-Tote-Bag-NWT-6b1eb8c87b1a8279f6b8e9be",
+          "right": "https://poshmark.com/listing/Trader-Joes-2026-Blue-Striped-Mini-Insulated-Lunch-Tote-Bag-NWT-6b1eb8c87b1a8279f6b8e9be",
+          "bottom": "https://poshmark.com/listing/Trader-Joes-Blue-Green-Striped-Insulated-Tote-6a127e6544ad4daf5f1ed0df"
+        },
+        "angleCaptions": {
+          "front": "Hot blue-and-green stripes all the way around, with the Trader Joe’s wordmark in a circle on the front",
+          "right": "The stripes carry onto the side panel",
+          "back": "The back keeps the same blue-and-green stripes",
+          "bottom": "The blue-and-green stripes carry across the base, running lengthwise"
+        }
+      },
+      {
+        "id": "lime",
+        "name": "Lime Green",
+        "group": "Summer 2026",
+        "year": 2026,
+        "referencePhotos": [
+          "bags/standard-bags/mini-insulated/lime_front.png",
+          "bags/standard-bags/mini-insulated/lime_right.png",
+          "bags/standard-bags/mini-insulated/lime_bottom.png"
+        ],
+        "description": "Lime green with a blue zipper and the storefront print. May 20, 2026 Summer collection, $3.99 (item 084503).",
+        "source": "https://poshmark.com/listing/Trader-JoeS-Mini-Insulated-Bag-Green-Blue-6b1a10f6b5522398cbbe7d78",
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-JoeS-Mini-Insulated-Bag-Green-Blue-6b1a10f6b5522398cbbe7d78",
+          "right": "https://poshmark.com/listing/Trader-Joes-2026-Green-Mini-Insulated-Lunch-Tote-Bag-NWT-6af7313bf086ed8e11d5a1e9",
+          "bottom": "https://poshmark.com/listing/Trader-Joes-Lime-Green-Mini-insulated-Tote-Bag-NWT-6a3b5a26f8ede7625d0dea2b"
+        },
+        "angleCaptions": {
+          "bottom": "A deep green base, with the lime side gussets folding in at each end"
+        }
+      },
+      {
+        "id": "ice-blue",
+        "name": "Ice Blue",
+        "group": "Summer 2026",
+        "year": 2026,
+        "referencePhotos": [
+          "bags/standard-bags/mini-insulated/ice-blue_front.png",
+          "bags/standard-bags/mini-insulated/ice-blue_right.png",
+          "bags/standard-bags/mini-insulated/ice-blue_bottom.png"
+        ],
+        "description": "Ice blue with a pink zipper and the storefront print. May 20, 2026 Summer collection, $3.99 (item 084503).",
+        "source": "https://poshmark.com/listing/Trader-Joes2026-OCEAN-BLUE-Mini-Insulated-Cooler-Tote-Bag-6ae8a63f70333fa5ec8d4d2e",
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes2026-OCEAN-BLUE-Mini-Insulated-Cooler-Tote-Bag-6ae8a63f70333fa5ec8d4d2e",
+          "right": "https://poshmark.com/listing/Trader-Joes2026-OCEAN-BLUE-Mini-Insulated-Cooler-Tote-Bag-6ae8a63f70333fa5ec8d4d2e",
+          "bottom": "https://poshmark.com/listing/Trader-Joes-Mini-Insulated-Bagsummer-2026-collection-Blue-with-pink-zipper-6a3594231986c28744fcd75d"
+        },
+        "angleCaptions": {
+          "bottom": "An indigo base, with the ice-blue side gussets folding in at each end"
+        }
+      },
+      {
+        "id": "floral-violet",
+        "name": "Floral Violet",
+        "group": "Summer 2026",
+        "year": 2026,
+        "referencePhotos": [
+          "bags/standard-bags/mini-insulated/floral-violet_front.png",
+          "bags/standard-bags/mini-insulated/floral-violet_right.png",
+          "bags/standard-bags/mini-insulated/floral-violet_bottom.png"
+        ],
+        "description": "Floral violet with a pink zipper. May 20, 2026 Summer collection, $3.99 (item 084503).",
+        "source": "https://poshmark.com/listing/Trader-Joes2026-LAVENDER-HAZE-Mini-Insulated-Cooler-Tote-Bag-6af23589c6a0b3daa678f796",
+        "referencePhotoSources": {
+          "front": "https://poshmark.com/listing/Trader-Joes2026-LAVENDER-HAZE-Mini-Insulated-Cooler-Tote-Bag-6af23589c6a0b3daa678f796",
+          "right": "https://poshmark.com/listing/Trader-Joes2026-LAVENDER-HAZE-Mini-Insulated-Cooler-Tote-Bag-6af23589c6a0b3daa678f796",
+          "bottom": "https://poshmark.com/listing/Trader-Joes-mini-insulated-bag-New-with-tag-Purple-Pink-Orange-Coral-6a0db72449e17bc70adb3a87"
+        },
+        "angleCaptions": {
+          "bottom": "A raspberry-red base, with the violet side gussets folding in at each end"
+        }
       }
     ],
-    "year": 2024
+    "year": 2024,
+    "references": [
+      {
+        "label": "Trader Joe’s: Mini Insulated Tote, Teal & Magenta (item 078337), June 2024",
+        "url": "https://www.traderjoes.com/home/products/pdp/mini-insulated-tote-bag-teal-magenta-078337"
+      },
+      {
+        "label": "Trader Joe’s: Mini Insulated Tote, Summer collection (item 084503), May 2026",
+        "url": "https://www.traderjoes.com/home/products/pdp/mini-insulated-tote-summer-collection-084503"
+      }
+    ]
   },
   {
     "id": "mini-canvas",
