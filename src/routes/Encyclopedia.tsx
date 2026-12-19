@@ -622,35 +622,66 @@ function ViewToggle({
   view: EncyclopediaView
   onChange: (v: EncyclopediaView) => void
 }) {
-  const baseBtn =
-    'font-[var(--tj-body)] tracking-[0.25em] text-[0.7rem] uppercase font-semibold px-4 py-2 transition-colors'
-  const active = 'bg-[var(--tj-ink)] text-[var(--tj-cream)]'
-  const inactive = 'hover:bg-[var(--tj-ink)]/10'
+  // "View as" + icons + a sliding highlight, so it reads as a layout switch at a glance.
+  const options = [
+    { v: 'gallery' as const, label: 'Gallery', hint: 'Bag photos in a grid', icon: <GridIcon /> },
+    { v: 'dictionary' as const, label: 'Dictionary', hint: 'A-to-Z list with descriptions', icon: <ListIcon /> },
+  ]
   return (
-    <div className="flex items-center justify-center mb-10">
+    <div className="flex flex-col items-center gap-2 mb-10">
+      <p className="font-[var(--tj-body)] tracking-[0.3em] text-[0.6rem] uppercase font-semibold opacity-60">View as a</p>
       <div
         role="tablist"
-        aria-label="Encyclopedia view"
-        className="inline-flex items-stretch border-2 border-[var(--tj-ink)] divide-x-2 divide-[var(--tj-ink)]"
+        aria-label="View the encyclopedia as"
+        className="relative inline-grid grid-cols-2 border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)]"
       >
-        <button
-          role="tab"
-          aria-selected={view === 'gallery'}
-          onClick={() => onChange('gallery')}
-          className={`${baseBtn} ${view === 'gallery' ? active : inactive}`}
-        >
-          Gallery
-        </button>
-        <button
-          role="tab"
-          aria-selected={view === 'dictionary'}
-          onClick={() => onChange('dictionary')}
-          className={`${baseBtn} ${view === 'dictionary' ? active : inactive}`}
-        >
-          Dictionary
-        </button>
+        <span
+          aria-hidden
+          className="absolute inset-y-0 left-0 w-1/2 bg-[var(--tj-ink)] transition-transform duration-300 ease-[cubic-bezier(.3,1.2,.5,1)]"
+          style={{ transform: view === 'dictionary' ? 'translateX(100%)' : undefined }}
+        />
+        {options.map(({ v, label, hint, icon }) => {
+          const on = view === v
+          return (
+            <button
+              key={v}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              title={hint}
+              onClick={() => onChange(v)}
+              className={`relative z-10 flex items-center justify-center gap-2.5 px-5 py-2.5 font-[var(--tj-body)] tracking-[0.22em] text-[0.72rem] uppercase font-semibold transition-colors duration-200 ${
+                on ? 'text-[var(--tj-cream)] cursor-default' : 'text-[var(--tj-ink)] hover:bg-[var(--tj-ink)]/10 cursor-pointer'
+              }`}
+            >
+              {icon}
+              {label}
+            </button>
+          )
+        })}
       </div>
     </div>
+  )
+}
+
+function GridIcon() {
+  return (
+    <svg aria-hidden width="14" height="14" viewBox="0 0 12 12" fill="currentColor">
+      <rect x="0.5" y="0.5" width="4.5" height="4.5" />
+      <rect x="7" y="0.5" width="4.5" height="4.5" />
+      <rect x="0.5" y="7" width="4.5" height="4.5" />
+      <rect x="7" y="7" width="4.5" height="4.5" />
+    </svg>
+  )
+}
+
+function ListIcon() {
+  return (
+    <svg aria-hidden width="14" height="14" viewBox="0 0 12 12" fill="currentColor">
+      <rect x="0" y="1" width="12" height="1.6" />
+      <rect x="0" y="5.2" width="12" height="1.6" />
+      <rect x="0" y="9.4" width="8" height="1.6" />
+    </svg>
   )
 }
 
