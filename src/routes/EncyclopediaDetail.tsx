@@ -19,6 +19,7 @@ import { AboutText, AngleCaption, Credit, FOCUS, FingerIcon, HistoryText, LABEL,
 import { AngleStrip, PhotoFrame } from './encyclopedia/bag/PhotoFrame'
 import { ColorArrows, VersionShelf } from './encyclopedia/bag/VersionShelf'
 import { EndBar, GUTTERED, MarginNav, useInView } from './encyclopedia/bag/BagNav'
+import { SeeAllSheet, photoCount } from './encyclopedia/bag/SeeAllSheet'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -107,6 +108,9 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
   const stickyTop = useCenteredTop(photoCol)
   const endBar = useRef<HTMLElement>(null)
   const barInView = useInView(endBar)
+  const sheet = useRef<HTMLDialogElement>(null)
+  const seeAllBtn = useRef<HTMLButtonElement>(null)
+  const showSeeAll = !model.single || (item?.angles.length ?? 0) > 1
 
   const facts: [string, string][] = []
   if (entry.type === 'state' && entry.region) facts.push(['State', entry.state ?? ''])
@@ -155,6 +159,17 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
             {item && <AngleCaption item={item} angle={angle} className="mt-3 text-center max-w-md" />}
             <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
               {item && <Credit item={item} angle={angle} />}
+              {showSeeAll && (
+                <button
+                  ref={seeAllBtn}
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => sheet.current?.showModal()}
+                  className={`${LABEL} min-h-11 px-2 underline underline-offset-4 decoration-[var(--tj-ink)]/40 hover:text-[var(--tj-red)] ${FOCUS}`}
+                >
+                  See all {photoCount(model)} photos
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -207,6 +222,20 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
 
       <EndBar nb={nb} ref={endBar} />
       <MarginNav nb={nb} visible={!barInView} />
+
+      {showSeeAll && item && (
+        <SeeAllSheet
+          ref={sheet}
+          model={model}
+          selected={item}
+          angle={angle}
+          onPick={(v, a) => {
+            select(v, a)
+            sheet.current?.close()
+          }}
+          onClosed={() => seeAllBtn.current?.focus()}
+        />
+      )}
     </div>
   )
 }
