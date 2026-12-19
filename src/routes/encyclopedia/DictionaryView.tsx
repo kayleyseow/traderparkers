@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { BagType, PantryBag, EncyclopediaBag } from '../../types'
 import { US_LOCALES } from '../../usLocales'
@@ -110,12 +110,15 @@ export default function DictionaryView({
   ownedByEncyclopediaId,
   viewSwitch,
   onScrubberItems,
+  statesIntro,
 }: {
   bags: EncyclopediaBag[]
   ownedByEncyclopediaId: Map<string, PantryBag>
   viewSwitch?: ViewSwitch
   /** When given, the parent draws the side index (so it survives view switches); we just report our items. */
   onScrubberItems?: (items: ScrubberItem[]) => void
+  /** Shown under the States & Cities heading, before the letter A (the map). */
+  statesIntro?: ReactNode
 }) {
   /* Group state bags by state code, then by first letter of state name. */
   const stateBagsByCode = useMemo(() => {
@@ -229,6 +232,7 @@ export default function DictionaryView({
               ornament={sectionOrnament(STATES_SECTION.ornamentFile, STATES_SECTION.ornamentClass)}
               first
             />
+            {statesIntro}
             {[...localesByLetter.entries()].map(([letter, locales], idx) => (
               <div key={letter}>
                 <LetterHeading letter={letter} first={idx === 0} />

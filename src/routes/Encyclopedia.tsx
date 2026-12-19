@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { CITY_POINTS } from '../UsMap'
+import UsMap, { CITY_POINTS } from '../UsMap'
 import { Link } from 'react-router'
-import type { BagType, EncyclopediaBag, PantryBag } from '../types'
+import type { BagType, EncyclopediaBag, PantryBag, Store } from '../types'
 import { US_LOCALES } from '../usLocales'
 import {
   ANGLE_ORDER,
@@ -25,7 +25,10 @@ import {
 import { useTitle } from '../useTitle'
 
 const BASE = import.meta.env.BASE_URL
+const NO_BAGS: PantryBag[] = []
 const NOOP = () => {}
+export const MAP_SECTION_ID = 'coast-to-coast'
+const NO_STORES = new Map<string, Store>()
 
 type EncyclopediaView = 'gallery' | 'dictionary'
 const VIEW_STORAGE_KEY = 'encyclopedia-view'
@@ -178,6 +181,8 @@ export default function Encyclopedia() {
     return items
   }, [encyclopedia, byState, byType])
 
+  const encyclopediaById = useMemo(() => new Map((encyclopedia ?? []).map((b) => [b.id, b])), [encyclopedia])
+
   // Switching views keeps your place: remember the bag nearest the top of the
   // screen and bring the same bag back into view in the other layout.
   const keepPlaceRef = useRef<string | null>(null)
@@ -226,6 +231,48 @@ export default function Encyclopedia() {
     return () => window.removeEventListener('scroll', check)
   }, [encyclopedia])
 
+  // Map footnotes: scroll to the bag's card (gallery) or row (dictionary).
+  const jumpToBag = (id: string) => {
+    const el = document.getElementById(`bag-${id}`)
+    if (!el) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+  }
+
+  // The map lives under the States & Cities heading in both views, with Lady
+  // Liberty in the margin pointing at it.
+  const mapBlock = encyclopedia ? (
+    <div className="relative mt-8">
+            <aside
+              aria-hidden
+              className="group/liberty hidden 2xl:block absolute -left-[17rem] top-1/2 -translate-y-1/2 w-[16rem] select-none"
+            >
+              <img
+                src={`${BASE}decor/spots/people/lady-liberty.svg`}
+                alt=""
+                className="w-full h-auto opacity-50 group-hover/liberty:opacity-100 transition-opacity duration-300"
+              />
+              <div className="mt-2 flex items-center gap-1.5 justify-start opacity-0 group-hover/liberty:opacity-100 transition-opacity duration-500">
+                <span className="h-px w-0 group-hover/liberty:w-4 bg-[var(--tj-ink)]/60 shrink-0 transition-[width] duration-500" />
+                <span className="font-[var(--tj-body)] italic tracking-[0.06em] text-[0.7rem] whitespace-nowrap opacity-80">
+                  Life, liberty, and the pursuit of bags.
+                </span>
+              </div>
+            </aside>
+      <UsMap
+        catalog
+        stickers
+        title="Coast to Coast"
+        bags={NO_BAGS}
+        stores={NO_STORES}
+        encyclopediaById={encyclopediaById}
+        onPickBag={jumpToBag}
+        sectionId={MAP_SECTION_ID}
+        bordered={false}
+      />
+    </div>
+  ) : null
+
   return (
     <main
       id="encyclopedia"
@@ -236,22 +283,6 @@ export default function Encyclopedia() {
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Wide-screen marginalia. Hidden below 2xl; on wider viewports they hang
             off the content column into the empty page margins. */}
-        <aside
-          aria-hidden
-          className="group/liberty hidden 2xl:block absolute -left-[17rem] top-[600px] w-[16rem] select-none"
-        >
-          <img
-            src={`${BASE}decor/spots/people/lady-liberty.svg`}
-            alt=""
-            className="w-full h-auto opacity-50 group-hover/liberty:opacity-100 transition-opacity duration-300"
-          />
-          <div className="mt-2 flex items-center gap-1.5 justify-start opacity-0 group-hover/liberty:opacity-100 transition-opacity duration-500">
-            <span className="h-px w-0 group-hover/liberty:w-4 bg-[var(--tj-ink)]/60 shrink-0 transition-[width] duration-500" />
-            <span className="font-[var(--tj-body)] italic tracking-[0.06em] text-[0.7rem] whitespace-nowrap opacity-80">
-              Life, liberty, and the pursuit of bags.
-            </span>
-          </div>
-        </aside>
 
         {/* Gallery-only marginalia: Victorian-figure spot illustrations
             sprinkled down the page. Each fades up on hover with a caption. */}
@@ -366,6 +397,7 @@ export default function Encyclopedia() {
                 bags={encyclopedia}
                 ownedByEncyclopediaId={ownedByEncyclopediaId}
                 onScrubberItems={NOOP}
+                statesIntro={mapBlock}
               />
             ) : (
               <div className="relative md:pr-20">
@@ -383,6 +415,7 @@ export default function Encyclopedia() {
                         ornament={sectionOrnament(STATES_SECTION.ornamentFile, STATES_SECTION.ornamentClass)}
                         first
                       />
+                      {mapBlock}
                       <ul className={GALLERY_GRID}>
                         {stateBags.map((bag) => (
                           <li key={bag.id} id={`bag-${bag.id}`} className="scroll-mt-24">

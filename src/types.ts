@@ -53,6 +53,9 @@ export type EncyclopediaBag = {
    */
   year?: number | string
 
+  /** Older design no longer sold, replaced by a newer bag for the same place. */
+  retired?: boolean
+
   /**
    * Short hand-written summary used as the SEO `<meta name="description">`
    * for routes that render this bag. NOT shown on the encyclopedia pages
@@ -103,6 +106,10 @@ export type EncyclopediaBag = {
   referencePhotos?: string[]
 
   /** Where the reference photo came from — credit / link back. */
+  /** Researched backstory (when it was sold, where it was made), shown under the design blurb. Paragraphs split on blank lines. */
+  history?: string
+  /** Dated sightings, articles and other history behind the bag (shown as "History"). */
+  references?: { label: string; url: string }[]
   source?: string
 
   /**
@@ -146,6 +153,13 @@ export type EncyclopediaVariant = {
   name: string
   /** Release year for this specific variant, when known. */
   year?: number
+  /**
+   * Shelf group label for variants sold together as a set, e.g. "2024 · Holiday".
+   * Consecutive variants with the same group share one labeled shelf.
+   */
+  group?: string
+  /** Per-side captions for this edition, when its art differs from the entry's (falls back to design.angleCaptions). */
+  angleCaptions?: Partial<Record<'front' | 'back' | 'left' | 'right' | 'bottom', string>>
   /** Short blurb just for this variant. */
   description?: string
   /** Same shape as the entry-level field. */

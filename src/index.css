@@ -278,3 +278,14 @@ li[id^="note-"]:target > a {
   font-weight: 600;
   opacity: 0.6;
 }
+
+/* Encyclopedia map: every-store dots fade in when switched on. */
+@keyframes us-map-stores-in { from { opacity: 0; } to { opacity: 1; } }
+.us-map-stores-in { animation: us-map-stores-in 400ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .us-map-stores-in { animation: none; } }
+
+/* Encyclopedia map stickers behave like buttons: lift on hover, press down on click. */
+.us-map-sticker-btn { transition: transform 120ms ease-out, filter 120ms ease-out; }
+.us-map-sticker-btn:hover, .us-map-sticker-btn:focus-visible { transform: scale(1.12) translateY(-1px); }
+.us-map-sticker-btn:active, .us-map-sticker-btn.is-pressed { transform: scale(0.9) translateY(1.5px); filter: brightness(0.9); transition-duration: 60ms; }
+@media (prefers-reduced-motion: reduce) { .us-map-sticker-btn { transition: none; } }
