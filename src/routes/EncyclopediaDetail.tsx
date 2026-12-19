@@ -18,6 +18,7 @@ import {
 import { AboutText, AngleCaption, Credit, FOCUS, FingerIcon, HistoryText, LABEL, NUDGE_L, NoteCallout, SourcesList } from './encyclopedia/bag/ui'
 import { AngleStrip, PhotoFrame } from './encyclopedia/bag/PhotoFrame'
 import { ColorArrows, VersionShelf } from './encyclopedia/bag/VersionShelf'
+import { EndBar, GUTTERED, MarginNav, useInView } from './encyclopedia/bag/BagNav'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -104,6 +105,8 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
   const { item, angle, select, setAngle, stepAngle } = useSelection(model)
   const photoCol = useRef<HTMLDivElement>(null)
   const stickyTop = useCenteredTop(photoCol)
+  const endBar = useRef<HTMLElement>(null)
+  const barInView = useInView(endBar)
 
   const facts: [string, string][] = []
   if (entry.type === 'state' && entry.region) facts.push(['State', entry.state ?? ''])
@@ -118,7 +121,7 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
   if (entry.retired) facts.push(['Status', 'Retired'])
 
   return (
-    <div className="relative z-10 max-w-6xl mx-auto px-4 md:px-8 pt-6 pb-16">
+    <div className={`relative z-10 max-w-6xl ${GUTTERED} mx-auto px-4 md:px-8 pt-6 pb-16`}>
       <div className="[&>nav]:mb-4 md:[&>nav]:mb-5">
         <TopNav />
       </div>
@@ -202,36 +205,8 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
         </div>
       </div>
 
-      {(nb.prev || nb.next) && (
-        <nav className="mt-14 pt-6 border-t border-[var(--tj-ink)]/30 grid grid-cols-2 gap-4 items-start">
-          <div>
-            {nb.prev && (
-              <Link to={`/encyclopedia/${nb.prev.id}`} className="block group">
-                <p className="font-[var(--tj-body)] tracking-[0.25em] text-[0.6rem] uppercase font-semibold opacity-60 mb-1 flex items-center gap-1.5">
-                  <FingerIcon dir="left" />
-                  Previous
-                </p>
-                <p className="text-2xl md:text-3xl group-hover:text-[var(--tj-red)] transition-colors leading-tight" style={{ fontFamily: 'var(--tj-script)' }}>
-                  {nb.prev.region ?? nb.prev.name}
-                </p>
-              </Link>
-            )}
-          </div>
-          <div className="text-right">
-            {nb.next && (
-              <Link to={`/encyclopedia/${nb.next.id}`} className="block group">
-                <p className="font-[var(--tj-body)] tracking-[0.25em] text-[0.6rem] uppercase font-semibold opacity-60 mb-1 flex items-center justify-end gap-1.5">
-                  Next
-                  <FingerIcon dir="right" />
-                </p>
-                <p className="text-2xl md:text-3xl group-hover:text-[var(--tj-red)] transition-colors leading-tight" style={{ fontFamily: 'var(--tj-script)' }}>
-                  {nb.next.region ?? nb.next.name}
-                </p>
-              </Link>
-            )}
-          </div>
-        </nav>
-      )}
+      <EndBar nb={nb} ref={endBar} />
+      <MarginNav nb={nb} visible={!barInView} />
     </div>
   )
 }
