@@ -1216,6 +1216,17 @@ function StripePattern({
   )
 }
 
+// City bags' cities on the 975x610 Albers USA canvas (same projection as
+// scripts/build-store-points.mjs: geoAlbersUsa().scale(1300).translate([487.5, 305])).
+export const CITY_POINTS: Record<string, [number, number]> = {
+  'or-portland': [79.5, 90.1],
+  'il-chicago': [638.2, 226.1],
+  'pa-philadelphia': [854.2, 237.1],
+  'ma-boston': [908.7, 167.1],
+  'tn-nashville': [665.1, 355.1],
+  'ga-atlanta': [715, 405.1],
+}
+
 // No bag (yet): warm faded gray with the same thin ink outline as every state.
 const NOBAG = { fill: '#8c8574', outline: 'var(--tj-ink)', outlineWidth: 0.8, outlineOpacity: 0.85 }
 

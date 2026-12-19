@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { CITY_POINTS } from '../UsMap'
 import { Link } from 'react-router'
 import type { BagType, EncyclopediaBag, PantryBag } from '../types'
 import { US_LOCALES } from '../usLocales'
@@ -128,6 +129,9 @@ export default function Encyclopedia() {
   )
   const hasDistrict = byState.has('DC')
   const totalKnownBags = encyclopedia?.length ?? 0
+  const specialCount = encyclopedia?.filter((b) => b.type === 'special').length ?? 0
+  // Bags named for a single city (Chicago, Boston, Portland, ...), the ones ringed on the map.
+  const cityCount = (encyclopedia ?? []).filter((b) => b.id in CITY_POINTS).length
 
   const galleryScrubberItems = useMemo<ScrubberItem[]>(() => {
     if (!encyclopedia) return []
@@ -260,7 +264,7 @@ export default function Encyclopedia() {
           <p className="text-center italic opacity-50 py-20">Sorting the encyclopedia…</p>
         ) : (
           <>
-            <div className="flex items-center justify-center flex-wrap gap-x-4 md:gap-x-6 gap-y-3 mb-6 font-[var(--tj-body)] tracking-[0.25em] text-[0.7rem] uppercase font-semibold">
+            <div className="flex items-center justify-center flex-wrap gap-x-5 md:gap-x-8 gap-y-4 mb-8 font-[var(--tj-body)] tracking-[0.25em] text-[0.8rem] uppercase font-semibold">
               <span>
                 <StatNumeral>{totalKnownBags}</StatNumeral>
                 bags known
@@ -277,7 +281,21 @@ export default function Encyclopedia() {
                   </>
                 )}
               </span>
+              <StatStar />
+              <span>
+                <StatNumeral>{cityCount}</StatNumeral>
+                city bags
+              </span>
+              <StatStar />
+              <span>
+                <StatNumeral>{specialCount}</StatNumeral>
+                special editions
+              </span>
             </div>
+
+            {/* Heavy rule: everything below is the collection itself. */}
+            <div aria-hidden className="h-[3px] bg-[var(--tj-ink)] mb-8" />
+
 
             <ViewToggle view={view} onChange={setView} />
 
@@ -589,7 +607,7 @@ function StatNumeral({
 }) {
   return (
     <strong
-      className={`text-2xl tracking-normal text-[var(--tj-red)] align-middle ${className}`}
+      className={`text-4xl tracking-normal text-[var(--tj-red)] align-middle ${className}`}
       style={{ fontFamily: 'var(--tj-script)' }}
     >
       {children}
