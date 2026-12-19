@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router'
 import type { BagType, PantryBag, EncyclopediaBag } from '../../types'
 import { US_LOCALES } from '../../usLocales'
@@ -67,14 +67,55 @@ function sectionOrnament(
   )
 }
 
+/**
+ * The dictionary's side-index stops, computed straight from the bags so the parent
+ * can show them the instant someone switches views (before this view has mounted).
+ */
+export function dictionaryScrubberItems(bags: EncyclopediaBag[]): ScrubberItem[] {
+  const codes = new Set(bags.filter((b) => b.type === 'state' && b.stateCode).map((b) => b.stateCode!))
+  const letters: string[] = []
+  for (const locale of US_LOCALES) {
+    if (!codes.has(locale.code)) continue
+    const letter = locale.name.charAt(0).toUpperCase()
+    if (!letters.includes(letter)) letters.push(letter)
+  }
+  const items: ScrubberItem[] = []
+  if (letters.length) {
+    items.push({ id: STATES_SECTION.id, label: STATES_SECTION.scrubberLabel ?? STATES_SECTION.label, kind: 'section' })
+    for (const l of letters) items.push({ id: `letter-${l.toLowerCase()}`, label: l, kind: 'letter' })
+  }
+  for (const { type, id, label, scrubberLabel } of NON_LOCATION_SECTIONS) {
+    const list = bags.filter((b) => b.type === type)
+    if (!list.length) continue
+    items.push({ id, label: scrubberLabel ?? label, kind: 'section' })
+    if (type === 'special') {
+      const matched = new Set<string>()
+      for (const g of SPECIAL_MATERIAL_GROUPS) {
+        const gb = list.filter((b) => b.materials?.[0] === g.material)
+        if (!gb.length) continue
+        gb.forEach((b) => matched.add(b.id))
+        items.push({ id: g.id, label: g.scrubberLabel, kind: 'letter' })
+      }
+      if (list.some((b) => !matched.has(b.id))) {
+        items.push({ id: SPECIAL_OTHER_GROUP.id, label: SPECIAL_OTHER_GROUP.scrubberLabel, kind: 'letter' })
+      }
+    }
+  }
+  items.push({ id: SUGGEST_SECTION.id, label: SUGGEST_SECTION.scrubberLabel ?? SUGGEST_SECTION.label, kind: 'section' })
+  return items
+}
+
 export default function DictionaryView({
   bags,
   ownedByEncyclopediaId,
   viewSwitch,
+  onScrubberItems,
 }: {
   bags: EncyclopediaBag[]
   ownedByEncyclopediaId: Map<string, PantryBag>
   viewSwitch?: ViewSwitch
+  /** When given, the parent draws the side index (so it survives view switches); we just report our items. */
+  onScrubberItems?: (items: ScrubberItem[]) => void
 }) {
   /* Group state bags by state code, then by first letter of state name. */
   const stateBagsByCode = useMemo(() => {
@@ -168,9 +209,13 @@ export default function DictionaryView({
     return items
   }, [localesByLetter, bagsByType, specialGroups])
 
+  useEffect(() => {
+    onScrubberItems?.(scrubberItems)
+  }, [onScrubberItems, scrubberItems])
+
   return (
     <div className="relative">
-      <AlphabetScrubber items={scrubberItems} viewSwitch={viewSwitch} />
+      {!onScrubberItems && <AlphabetScrubber items={scrubberItems} viewSwitch={viewSwitch} />}
 
       <div className="md:pr-20">
         {/* ── States ── */}

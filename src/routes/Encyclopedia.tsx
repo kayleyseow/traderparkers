@@ -12,7 +12,7 @@ import {
 import TopNav from '../TopNav'
 import Footer from '../Footer'
 import SuggestForm from './encyclopedia/SuggestForm'
-import DictionaryView from './encyclopedia/DictionaryView'
+import DictionaryView, { dictionaryScrubberItems } from './encyclopedia/DictionaryView'
 import SectionHeader from './encyclopedia/SectionHeader'
 import AlphabetScrubber, { type ScrubberItem } from './encyclopedia/AlphabetScrubber'
 import {
@@ -25,6 +25,7 @@ import {
 import { useTitle } from '../useTitle'
 
 const BASE = import.meta.env.BASE_URL
+const NOOP = () => {}
 
 type EncyclopediaView = 'gallery' | 'dictionary'
 const VIEW_STORAGE_KEY = 'encyclopedia-view'
@@ -177,6 +178,41 @@ export default function Encyclopedia() {
     return items
   }, [encyclopedia, byState, byType])
 
+  // Switching views keeps your place: remember the bag nearest the top of the
+  // screen and bring the same bag back into view in the other layout.
+  const keepPlaceRef = useRef<string | null>(null)
+  // Cross-fade between views: fade the list out, swap and move (unseen) to the same
+  // bag, then fade the other view in, so the switch never flashes or long-scrolls.
+  const [viewFading, setViewFading] = useState(false)
+  // The side index follows the view you picked right away (the list itself cross-fades after).
+  const [navView, setNavView] = useState<EncyclopediaView>(view)
+  useEffect(() => setNavView(view), [view])
+  const dictScrubberItems = useMemo(
+    () => (encyclopedia ? dictionaryScrubberItems(encyclopedia) : []),
+    [encyclopedia],
+  )
+  const switchView = (v: EncyclopediaView) => {
+    if (v === view || viewFading) return
+    const bags = [...document.querySelectorAll<HTMLElement>('[id^="bag-"]')]
+    const top = bags.find((el) => el.getBoundingClientRect().top >= 40)
+    keepPlaceRef.current = top && top.getBoundingClientRect().top < window.innerHeight ? top.id : null
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setView(v)
+      return
+    }
+    setNavView(v)
+    setViewFading(true)
+    window.setTimeout(() => setView(v), 200)
+  }
+  useEffect(() => {
+    const id = keepPlaceRef.current
+    keepPlaceRef.current = null
+    requestAnimationFrame(() => {
+      if (id) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior })
+      requestAnimationFrame(() => setViewFading(false))
+    })
+  }, [view])
+
   // Phones have no side index, so a small switch pins to the bottom once the big one scrolls away.
   const toggleRef = useRef<HTMLDivElement>(null)
   const [toggleGone, setToggleGone] = useState(false)
@@ -311,19 +347,27 @@ export default function Encyclopedia() {
 
 
             <div ref={toggleRef}>
-              <ViewToggle view={view} onChange={setView} />
+              <ViewToggle view={view} onChange={switchView} />
             </div>
-            {toggleGone && <PhoneViewPill view={view} onChange={setView} />}
+            {toggleGone && <PhoneViewPill view={view} onChange={switchView} />}
 
+            {/* One side index for both views, outside the fade, so it never leaves the screen. */}
+            <AlphabetScrubber
+              items={navView === 'dictionary' && dictScrubberItems.length ? dictScrubberItems : galleryScrubberItems}
+              viewSwitch={{ view: navView, onChange: switchView }}
+            />
+            <div
+              className="transition-opacity duration-200 ease-out"
+              style={viewFading ? { opacity: 0 } : undefined}
+            >
             {view === 'dictionary' ? (
               <DictionaryView
                 bags={encyclopedia}
                 ownedByEncyclopediaId={ownedByEncyclopediaId}
-                viewSwitch={{ view, onChange: setView }}
+                onScrubberItems={NOOP}
               />
             ) : (
               <div className="relative md:pr-20">
-                <AlphabetScrubber items={galleryScrubberItems} viewSwitch={{ view, onChange: setView }} />
                 {(() => {
                   const stateBags = US_LOCALES.filter((locale) => byState.has(locale.code))
                     .flatMap((locale) => byState.get(locale.code)!)
@@ -340,7 +384,7 @@ export default function Encyclopedia() {
                       />
                       <ul className={GALLERY_GRID}>
                         {stateBags.map((bag) => (
-                          <li key={bag.id}>
+                          <li key={bag.id} id={`bag-${bag.id}`} className="scroll-mt-24">
                             <GalleryCard bag={bag} ownedBag={ownedByEncyclopediaId.get(bag.id)} />
                           </li>
                         ))}
@@ -382,6 +426,7 @@ export default function Encyclopedia() {
                 })}
               </div>
             )}
+            </div>
 
             <figure className="my-16 flex flex-col items-center" aria-hidden>
               <img
@@ -525,7 +570,7 @@ function SpecialSection({
           <MaterialSubheading id={group.id} label={group.label} count={groupBags.length} first={idx === 0} />
           <ul className={GALLERY_GRID}>
             {groupBags.map((bag) => (
-              <li key={bag.id}>
+              <li key={bag.id} id={`bag-${bag.id}`} className="scroll-mt-24">
                 <GalleryCard bag={bag} ownedBag={ownedByEncyclopediaId.get(bag.id)} />
               </li>
             ))}
@@ -542,7 +587,7 @@ function SpecialSection({
           />
           <ul className={GALLERY_GRID}>
             {grouped.leftover.map((bag) => (
-              <li key={bag.id}>
+              <li key={bag.id} id={`bag-${bag.id}`} className="scroll-mt-24">
                 <GalleryCard bag={bag} ownedBag={ownedByEncyclopediaId.get(bag.id)} />
               </li>
             ))}
@@ -597,7 +642,7 @@ function TypeSection({
       <SectionHeader id={id} label={label} count={bags.length} blurb={blurb} first={first} ornament={ornament} />
       <ul className={GALLERY_GRID}>
         {bags.map((bag) => (
-          <li key={bag.id}>
+          <li key={bag.id} id={`bag-${bag.id}`} className="scroll-mt-24">
             <GalleryCard bag={bag} ownedBag={ownedByEncyclopediaId.get(bag.id)} />
           </li>
         ))}
