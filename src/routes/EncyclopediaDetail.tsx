@@ -4,7 +4,9 @@ import type { EncyclopediaBag, PantryBag } from '../types'
 import TopNav from '../TopNav'
 import Footer from '../Footer'
 import { useTitle } from '../useTitle'
+import type { Angle } from '../bagPhotos'
 import {
+  type Item,
   type Model,
   type Neighbors,
   buildModel,
@@ -104,6 +106,7 @@ const FRAME_SIZING = 'max-w-[min(260px,calc((100svh-13rem)*var(--ar)))] md:max-w
 function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBag: PantryBag | undefined }) {
   const { entry } = model
   const { item, angle, select, setAngle, stepAngle } = useSelection(model)
+  useIdleTour(model, item, select)
   const photoCol = useRef<HTMLDivElement>(null)
   const stickyTop = useCenteredTop(photoCol)
   const endBar = useRef<HTMLElement>(null)
@@ -238,6 +241,52 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
       )}
     </div>
   )
+}
+
+const IDLE_MS = 4000
+const STEP_MS = 2500
+
+/**
+ * While nobody is touching the page, slowly flip through the bag's versions.
+ * Pointer movement, scrolling or a touch pauses it; it resumes after IDLE_MS of quiet.
+ * A click or key press ends it for the rest of the visit to this bag.
+ */
+function useIdleTour(model: Model, item: Item | undefined, select: (i: Item, a?: Angle) => void) {
+  const itemRef = useRef(item)
+  itemRef.current = item
+  const selectRef = useRef(select)
+  selectRef.current = select
+  useEffect(() => {
+    if (model.items.length < 2) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let last = Date.now()
+    let lastStep = 0
+    let done = false
+    const touch = () => {
+      last = Date.now()
+    }
+    const end = () => {
+      done = true
+    }
+    const quiet = ['pointermove', 'wheel', 'scroll', 'touchstart'] as const
+    const firm = ['pointerdown', 'keydown'] as const
+    quiet.forEach((e) => window.addEventListener(e, touch, { passive: true }))
+    firm.forEach((e) => window.addEventListener(e, end, { passive: true }))
+    const timer = window.setInterval(() => {
+      const now = Date.now()
+      if (done || document.visibilityState !== 'visible') return
+      if (now - last < IDLE_MS || now - lastStep < STEP_MS) return
+      const items = model.items
+      const next = items[(items.indexOf(itemRef.current!) + 1) % items.length]
+      lastStep = now
+      selectRef.current(next, next.angles.includes('front') ? 'front' : next.angles[0])
+    }, 250)
+    return () => {
+      window.clearInterval(timer)
+      quiet.forEach((e) => window.removeEventListener(e, touch))
+      firm.forEach((e) => window.removeEventListener(e, end))
+    }
+  }, [model])
 }
 
 /** Sticky `top` that holds the photo column vertically centered in the window while scrolling. */

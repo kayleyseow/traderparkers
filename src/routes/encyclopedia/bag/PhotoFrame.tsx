@@ -33,6 +33,13 @@ export function PhotoFrame({
   }
   const aspect = FRAME_ASPECT[model.entry.type] ?? 4 / 5
   const src = angle ? item.photos[angle] : undefined
+  // Cross-fade: the outgoing photo stays on top while it fades away and the new one fades in.
+  const [shown, setShown] = useState(src)
+  const [ghost, setGhost] = useState<string | undefined>()
+  if (src !== shown) {
+    setGhost(shown)
+    setShown(src)
+  }
   const multi = item.angles.length > 1
   const pos = angle ? item.angles.indexOf(angle) + 1 : 0
   const n = item.angles.length
@@ -74,13 +81,24 @@ export function PhotoFrame({
           style={{ cursor: 'crosshair' }}
           src={photoUrl(src)}
           alt={alt}
-          className={`relative z-0 w-full h-full object-contain p-6 md:p-8 ${multi ? 'px-14! [@media(hover:none)]:px-6!' : ''}`}
+          className={`relative z-0 w-full h-full object-contain p-6 md:p-8 ${multi ? 'px-14! [@media(hover:none)]:px-6!' : ''} motion-safe:animate-[bag-photo-in_480ms_ease-in-out]`}
           draggable={false}
         />
       ) : (
         <div className="relative z-10 w-full h-full flex items-center justify-center px-6 text-center italic opacity-60 text-sm">
           No reference photo on file yet.
         </div>
+      )}
+      {ghost && ghost !== src && (
+        <img
+          key={`ghost-${ghost}`}
+          src={photoUrl(ghost)}
+          alt=""
+          aria-hidden
+          draggable={false}
+          onAnimationEnd={() => setGhost(undefined)}
+          className={`pointer-events-none absolute inset-0 z-[1] w-full h-full object-contain p-6 md:p-8 ${multi ? 'px-14! [@media(hover:none)]:px-6!' : ''} animate-[bag-photo-out_480ms_ease-in-out_forwards] motion-reduce:hidden`}
+        />
       )}
       {multi && angle && (
         <span className={`${LABEL} absolute z-10 left-3 top-3 bg-[var(--tj-cream)] border border-[var(--tj-ink)] px-2 py-1 text-[0.58rem]`}>

@@ -330,3 +330,7 @@ g.us-map-flash { animation: us-map-flash-sticker 3.2s ease-out; transform-box: f
   g.us-map-flash { animation: none; filter: drop-shadow(0 0 6px rgb(243, 205, 96)); }
   .us-map-flash-region { animation: none; opacity: 0; }
 }
+
+/* Bag page photo cross-fade */
+@keyframes bag-photo-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bag-photo-out { from { opacity: 1; } to { opacity: 0; } }
