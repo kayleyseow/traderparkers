@@ -394,11 +394,13 @@ export default function Encyclopedia() {
                     district
                   </>
                 )}
-              </span>
-              <StatStar />
-              <span>
-                <StatNumeral>{cityCount}</StatNumeral>
-                city bags
+                {cityCount > 0 && (
+                  <>
+                    {' + '}
+                    <StatNumeral className="mx-2">{cityCount}</StatNumeral>
+                    {cityCount === 1 ? 'city' : 'cities'}
+                  </>
+                )}
               </span>
               <StatStar />
               <span>
