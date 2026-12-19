@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import UsMap, { CITY_POINTS } from '../UsMap'
+import SeeOnMap from './encyclopedia/SeeOnMap'
 import { Link } from 'react-router'
 import type { BagType, EncyclopediaBag, PantryBag, Store } from '../types'
 import { US_LOCALES } from '../usLocales'
@@ -234,12 +235,39 @@ export default function Encyclopedia() {
     return () => window.removeEventListener('scroll', check)
   }, [encyclopedia])
 
-  // Map footnotes: scroll to the bag's card (gallery) or row (dictionary).
+  // The reverse trip: scroll up to the map and light that bag's sticker and state.
+  const [mapFlash, setMapFlash] = useState<{ id: string; n: number }>()
+  const seeOnMap = (id: string) => {
+    const section = document.getElementById('us-map-heading')?.closest('section')
+    if (!section) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Blink only once the scroll has landed, so the first blinks aren't missed mid-scroll.
+    let fired = false
+    const fire = () => {
+      if (fired) return
+      fired = true
+      window.removeEventListener('scrollend', fire)
+      setMapFlash((f) => ({ id, n: (f?.n ?? 0) + 1 }))
+    }
+    window.addEventListener('scrollend', fire, { once: true })
+    section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    // Fallbacks: browsers without scrollend, or when the map is already in place and nothing scrolls.
+    window.setTimeout(fire, reduce ? 0 : 1400)
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (Math.abs(section.getBoundingClientRect().top) < 2) fire()
+    }))
+  }
+
+  // Map footnotes: scroll to the bag's card (gallery) or row (dictionary) and flash it.
   const jumpToBag = (id: string) => {
     const el = document.getElementById(`bag-${id}`)
     if (!el) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+    el.classList.remove('bag-flash')
+    void el.offsetWidth
+    el.classList.add('bag-flash')
+    window.setTimeout(() => el.classList.remove('bag-flash'), 3400)
   }
 
   // The map lives under the States & Cities heading in both views, with Lady
@@ -270,6 +298,7 @@ export default function Encyclopedia() {
         stores={NO_STORES}
         encyclopediaById={encyclopediaById}
         onPickBag={jumpToBag}
+        flash={mapFlash}
         sectionId={MAP_SECTION_ID}
         bordered={false}
         banner
@@ -400,6 +429,7 @@ export default function Encyclopedia() {
               <DictionaryView
                 bags={encyclopedia}
                 ownedByEncyclopediaId={ownedByEncyclopediaId}
+                onSeeOnMap={seeOnMap}
                 onScrubberItems={NOOP}
                 statesIntro={mapBlock}
               />
@@ -423,8 +453,14 @@ export default function Encyclopedia() {
                       <MaterialSubheading id={STATE_BAGS_ID} label="Bags" count={stateBags.length} />
                       <ul className={GALLERY_GRID}>
                         {stateBags.map((bag) => (
-                          <li key={bag.id} id={`bag-${bag.id}`} className="scroll-mt-24">
+                          <li key={bag.id} id={`bag-${bag.id}`} className="relative scroll-mt-24">
                             <GalleryCard bag={bag} ownedBag={ownedByEncyclopediaId.get(bag.id)} />
+                            <SeeOnMap
+                              variant="compass"
+                              name={bag.region ?? bag.name}
+                              onClick={() => seeOnMap(bag.id)}
+                              className="absolute right-2 bottom-2 z-10"
+                            />
                           </li>
                         ))}
                       </ul>

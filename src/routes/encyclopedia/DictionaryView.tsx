@@ -4,6 +4,7 @@ import type { BagType, PantryBag, EncyclopediaBag } from '../../types'
 import { US_LOCALES } from '../../usLocales'
 import { MATERIAL_LABEL } from '../../materials'
 import SectionHeader from './SectionHeader'
+import SeeOnMap from './SeeOnMap'
 import AlphabetScrubber, { type ScrubberItem, type ViewSwitch } from './AlphabetScrubber'
 import {
   NON_LOCATION_SECTIONS,
@@ -109,12 +110,14 @@ export function dictionaryScrubberItems(bags: EncyclopediaBag[], withMap: boolea
 export default function DictionaryView({
   bags,
   ownedByEncyclopediaId,
+  onSeeOnMap,
   viewSwitch,
   onScrubberItems,
   statesIntro,
 }: {
   bags: EncyclopediaBag[]
   ownedByEncyclopediaId: Map<string, PantryBag>
+  onSeeOnMap?: (id: string) => void
   viewSwitch?: ViewSwitch
   /** When given, the parent draws the side index (so it survives view switches); we just report our items. */
   onScrubberItems?: (items: ScrubberItem[]) => void
@@ -245,6 +248,7 @@ export default function DictionaryView({
                       key={bag.id}
                       bag={bag}
                       ownedBag={ownedByEncyclopediaId.get(bag.id)}
+                      onSeeOnMap={onSeeOnMap}
                     />
                   )),
                 )}
@@ -364,20 +368,24 @@ function MaterialSubheading({ id, label, first = false }: { id: string; label: s
 function DictionaryEntry({
   bag,
   ownedBag,
+  onSeeOnMap,
 }: {
   bag: EncyclopediaBag
   ownedBag: PantryBag | undefined
+  onSeeOnMap?: (id: string) => void
 }) {
   const design = bag.design ?? {}
   const displayName = (bag.region ?? bag.name).toUpperCase()
-  const eyebrowBits = [bag.stateCode, bag.year ? String(bag.year) : null].filter(Boolean) as string[]
+  // With the map link on, the state code is drawn as that link (over a same-sized spacer).
+  const codeIsLink = Boolean(onSeeOnMap && bag.stateCode)
+  const eyebrowBits = [codeIsLink ? null : bag.stateCode, bag.year ? String(bag.year) : null].filter(Boolean) as string[]
   const margin = DICTIONARY_MARGINS[bag.id]
 
-  return (
+  const link = (
     <Link
       to={`/encyclopedia/${bag.id}`}
       id={`bag-${bag.id}`}
-      className="group relative block py-3 border-b border-[var(--tj-ink)]/15 hover:bg-[var(--tj-ink)]/[0.04] transition-colors scroll-mt-24"
+      className={`group relative block py-3 border-b border-[var(--tj-ink)]/15 hover:bg-[var(--tj-ink)]/[0.04] transition-colors scroll-mt-24`}
     >
       {margin && <DictionaryMargin {...margin} />}
       <div className="flex items-baseline gap-4">
@@ -393,6 +401,11 @@ function DictionaryEntry({
           )}
         </div>
         <div className="shrink-0 text-right font-[var(--tj-body)] tracking-[0.22em] text-[0.6rem] uppercase opacity-55 leading-tight">
+          {codeIsLink && (
+            <div aria-hidden className="invisible">
+              {bag.stateCode} ↑
+            </div>
+          )}
           {eyebrowBits.map((bit, i) => (
             <div key={i}>{bit}</div>
           ))}
@@ -409,6 +422,19 @@ function DictionaryEntry({
         </div>
       </div>
     </Link>
+  )
+  if (!onSeeOnMap || !bag.stateCode) return link
+  return (
+    <div className="relative">
+      {link}
+      <SeeOnMap
+        variant="code"
+        code={bag.stateCode}
+        name={bag.region ?? bag.name}
+        onClick={() => onSeeOnMap(bag.id)}
+        className="absolute right-0 top-3"
+      />
+    </div>
   )
 }
 

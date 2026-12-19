@@ -90,6 +90,7 @@ export default function UsMap({
   cityRings = false,
   stickerToggle = false,
   onPickBag,
+  flash,
   sectionId,
   bordered = true,
   banner = false,
@@ -114,6 +115,8 @@ export default function UsMap({
   stickerToggle?: boolean
   /** Footnote mode: clicking a state or its sticker jumps to that bag elsewhere on the page; no hover cards. */
   onPickBag?: (entryId: string) => void
+  /** Light up a bag's sticker(s) and its state; bump `n` to replay for the same bag. */
+  flash?: { id: string; n: number }
   /** Anchor id for the map section (e.g. for the Encyclopedia's side index). */
   sectionId?: string
   /** Heavy rule under the map; off when the map sits inside a larger section. */
@@ -122,6 +125,19 @@ export default function UsMap({
   banner?: boolean
 }) {
   const navigate = useNavigate()
+  useEffect(() => {
+    if (!flash) return
+    const root = wrapRef.current
+    if (!root) return
+    const els = [...root.querySelectorAll(`[data-bag="${flash.id}"]`)]
+    els.forEach((el) => {
+      el.classList.remove('us-map-flash')
+      void (el as SVGElement).getBoundingClientRect()
+      el.classList.add('us-map-flash')
+    })
+    const t = window.setTimeout(() => els.forEach((el) => el.classList.remove('us-map-flash')), 3800)
+    return () => window.clearTimeout(t)
+      }, [flash?.n])
   const [map, setMap] = useState<MapData | null>(null)
   const [active, setActive] = useState<Active | null>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -210,6 +226,11 @@ export default function UsMap({
     }
     return byRegion
   }, [bags, encyclopediaById])
+
+  // The state whose bag was asked for glows yellow on top of the map for a moment.
+  const flashRegion = flash
+    ? map?.regions.find((r) => bagsByRegion.get(r.id)?.some((b) => b.entry.id === flash.id))
+    : undefined
 
   // Catalog mode counts bags; colour variants of the same bag count once.
   const designCount = (id: string) => bagsByRegion.get(id)?.length ?? 0
@@ -1084,6 +1105,17 @@ export default function UsMap({
           )
         })}
         <path d={map.nation} fill="none" className="stroke-[var(--tj-ink)] pointer-events-none" strokeWidth={1.2 / scale / zoom} strokeLinejoin="round" />
+        {flashRegion && flash && (
+          <path
+            key={`flash-${flash.n}`}
+            d={flashRegion.id === 'DC' && dc ? starPath(dc.centroid[0], dc.centroid[1], inset ? 6 : 4) : flashRegion.d}
+            className="us-map-flash-region pointer-events-none"
+            fill="rgb(243, 205, 96)"
+            stroke="var(--tj-ink)"
+            strokeWidth={2 / scale / zoom}
+            strokeLinejoin="round"
+          />
+        )}
         {activeRegion && activeRegion.d && activeRegion.id !== 'DC' && (
           <>
             <clipPath id={clipId}>

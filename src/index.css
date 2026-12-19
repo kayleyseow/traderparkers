@@ -284,8 +284,49 @@ li[id^="note-"]:target > a {
 .us-map-stores-in { animation: us-map-stores-in 400ms ease-out both; }
 @media (prefers-reduced-motion: reduce) { .us-map-stores-in { animation: none; } }
 
+/* Encyclopedia map footnotes: the card or row you jumped to lights up in the
+   About page's kraft yellow, bolder and held longer since it's a whole card. */
+@keyframes bag-flash {
+  0%, 45% {
+    background-color: rgba(240, 206, 112, 0.6);
+    box-shadow: 0 0 0 10px rgb(243, 205, 96), 0 0 44px 18px rgba(243, 205, 96, 0.9);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 10px rgba(243, 205, 96, 0), 0 0 44px 18px rgba(243, 205, 96, 0);
+  }
+}
+.bag-flash { animation: bag-flash 3.2s ease-out; border-radius: 3px; position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .bag-flash { animation: none; box-shadow: 0 0 0 10px rgb(243, 205, 96); }
+}
+
 /* Encyclopedia map stickers behave like buttons: lift on hover, press down on click. */
 .us-map-sticker-btn { transition: transform 120ms ease-out, filter 120ms ease-out; }
 .us-map-sticker-btn:hover, .us-map-sticker-btn:focus-visible { transform: scale(1.12) translateY(-1px); }
 .us-map-sticker-btn:active, .us-map-sticker-btn.is-pressed { transform: scale(0.9) translateY(1.5px); filter: brightness(0.9); transition-duration: 60ms; }
 @media (prefers-reduced-motion: reduce) { .us-map-sticker-btn { transition: none; } }
+
+/* "See on the map": the bag's sticker bounces with a yellow glow and its state lights up. */
+/* The sticker bounces once with a glow; the state blinks three times, then holds lit and fades. */
+@keyframes us-map-flash-sticker {
+  0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(243, 205, 96, 0)); }
+  12% { transform: scale(1.45); filter: drop-shadow(0 0 6px rgb(243, 205, 96)) drop-shadow(0 0 3px rgb(243, 205, 96)); }
+  30%, 60% { transform: scale(1.25); filter: drop-shadow(0 0 6px rgb(243, 205, 96)) drop-shadow(0 0 3px rgb(243, 205, 96)); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(243, 205, 96, 0)); }
+}
+@keyframes us-map-flash-region {
+  0% { opacity: 0; }
+  4%, 12% { opacity: 0.95; }
+  16%, 20% { opacity: 0; }
+  24%, 32% { opacity: 0.95; }
+  36%, 40% { opacity: 0; }
+  44%, 72% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+g.us-map-flash { animation: us-map-flash-sticker 3.2s ease-out; transform-box: fill-box; transform-origin: center; }
+.us-map-flash-region { animation: us-map-flash-region 3.6s linear both; }
+@media (prefers-reduced-motion: reduce) {
+  g.us-map-flash { animation: none; filter: drop-shadow(0 0 6px rgb(243, 205, 96)); }
+  .us-map-flash-region { animation: none; opacity: 0; }
+}
