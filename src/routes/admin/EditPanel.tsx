@@ -32,7 +32,7 @@ export default function EditPanel({ password }: Props) {
   const [loadError, setLoadError] = useState<string | null>(null)
 
   useEffect(() => {
-    let cancelled = false
+    let canceled = false
     Promise.all([
       fetch(`${BASE}data/pantry.json`, { cache: 'no-cache' }).then((r) => r.json() as Promise<PantryBag[]>),
       fetch(`${BASE}data/encyclopedia.json`, { cache: 'no-cache' }).then((r) => r.json() as Promise<EncyclopediaBag[]>),
@@ -42,7 +42,7 @@ export default function EditPanel({ password }: Props) {
         .catch(() => null),
     ])
       .then(([pantry, encyclopedia, storeList, vis]) => {
-        if (cancelled) return
+        if (canceled) return
         setData({
           pantry,
           encyclopedia,
@@ -51,11 +51,11 @@ export default function EditPanel({ password }: Props) {
         })
       })
       .catch((err) => {
-        if (cancelled) return
+        if (canceled) return
         setLoadError((err as Error).message)
       })
     return () => {
-      cancelled = true
+      canceled = true
     }
   }, [])
 

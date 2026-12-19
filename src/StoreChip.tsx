@@ -29,12 +29,12 @@ export default function StoreChip({ storeNumber, store: pre, className = '' }: P
 
   useEffect(() => {
     if (store) return
-    let cancelled = false
+    let canceled = false
     loadStores().then((map) => {
-      if (!cancelled) setStore(map.get(storeNumber) ?? null)
+      if (!canceled) setStore(map.get(storeNumber) ?? null)
     })
     return () => {
-      cancelled = true
+      canceled = true
     }
   }, [storeNumber, store])
 

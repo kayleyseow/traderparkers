@@ -42,7 +42,7 @@ export default function BagForm({ password }: Props) {
       })
     // Hide categories Parker has toggled off in Settings. The picker feeds
     // her Pantry, so it honors her visibility prefs. The public Encyclopedia
-    // ignores them — every TJ bag stays catalogued there.
+    // ignores them — every TJ bag stays cataloged there.
     fetch(`${BASE}data/visibility.json`, { cache: 'no-cache' })
       .then((r) => (r.ok ? (r.json() as Promise<CategoryVisibility>) : null))
       .then((v) => {

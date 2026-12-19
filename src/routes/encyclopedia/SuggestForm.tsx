@@ -360,9 +360,9 @@ function useTurnstile(siteKey: string | undefined) {
       document.head.appendChild(script)
     }
 
-    let cancelled = false
+    let canceled = false
     const interval = window.setInterval(() => {
-      if (cancelled) return
+      if (canceled) return
       if (!window.turnstile || !containerRef.current || widgetIdRef.current) return
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
@@ -374,7 +374,7 @@ function useTurnstile(siteKey: string | undefined) {
     }, 100)
 
     return () => {
-      cancelled = true
+      canceled = true
       window.clearInterval(interval)
       if (widgetIdRef.current && window.turnstile) {
         try {

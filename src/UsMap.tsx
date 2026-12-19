@@ -232,7 +232,7 @@ export default function UsMap({
     ? map?.regions.find((r) => bagsByRegion.get(r.id)?.some((b) => b.entry.id === flash.id))
     : undefined
 
-  // Catalog mode counts bags; colour variants of the same bag count once.
+  // Catalog mode counts bags; color variants of the same bag count once.
   const designCount = (id: string) => bagsByRegion.get(id)?.length ?? 0
   const maxDesigns = Math.max(0, ...[...bagsByRegion.values()].map((l) => l.length))
   const regionLabel = (id: string) => (catalog ? catalogLabel(designCount(id)) : labelFor(statusOf(id)))
@@ -261,7 +261,7 @@ export default function UsMap({
     return () => io.disconnect()
   }, [map, started])
 
-  // Stickers sweep west to east; on the catalog map they start once the colours are in.
+  // Stickers sweep west to east; on the catalog map they start once the colors are in.
   useEffect(() => {
     if (started) PLAYED_INTROS.add(introKey)
   }, [started, introKey])
@@ -280,7 +280,7 @@ export default function UsMap({
     if (skipIntro) return undefined
     if (reduceMotion) return undefined
     if (!started) return { opacity: 0 }
-    // Catalog map: every state's colour appears at once; the stickers sweep in after.
+    // Catalog map: every state's color appears at once; the stickers sweep in after.
     if (catalog) return { animation: `us-map-in ${FADE_MS}ms ease-out both` }
     const delay = WAVE[statusOf(region.id)] * WAVE_GAP_MS + (region.centroid[0] / (map?.width ?? 975)) * SWEEP_MS
     return { animation: `us-map-in ${FADE_MS}ms ease-out ${Math.round(delay)}ms both` }
@@ -466,7 +466,7 @@ export default function UsMap({
   }
 
   // Trackpad pinch (ctrl+wheel) zooms the map instead of the page; iOS
-  // gesture events are cancelled so a pinch on the map doesn't zoom Safari.
+  // gesture events are canceled so a pinch on the map doesn't zoom Safari.
   useEffect(() => {
     const el = svgRef.current
     if (!el || !canZoom) return
