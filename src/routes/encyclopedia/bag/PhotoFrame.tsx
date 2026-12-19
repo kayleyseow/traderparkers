@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { photoUrl, type Angle } from '../../../bagPhotos'
 import { FRAME_ASPECT, type Item, type Model, angleLabel } from './model'
 import { FOCUS, LABEL, PanelGrain } from './ui'
@@ -18,6 +18,19 @@ export function PhotoFrame({
   className?: string
 }) {
   const touchX = useRef<number | null>(null)
+  const imgRef = useRef<HTMLImageElement>(null)
+  const [loupe, setLoupe] = useState<Loupe | null>(null)
+  const [zoomOn, setZoomOn] = useState(readZoomPref)
+  const toggleZoom = () => {
+    const next = !zoomOn
+    setZoomOn(next)
+    if (!next) setLoupe(null)
+    try {
+      localStorage.setItem(ZOOM_KEY, next ? '1' : '0')
+    } catch {
+      /* storage blocked: the toggle still works for this visit */
+    }
+  }
   const aspect = FRAME_ASPECT[model.entry.type] ?? 4 / 5
   const src = angle ? item.photos[angle] : undefined
   const multi = item.angles.length > 1
@@ -55,6 +68,10 @@ export function PhotoFrame({
       {src ? (
         <img
           key={src}
+          ref={imgRef}
+          onMouseMove={(e) => setLoupe(zoomOn && imgRef.current ? loupeAt(imgRef.current, e.clientX, e.clientY) : null)}
+          onMouseLeave={() => setLoupe(null)}
+          style={{ cursor: 'crosshair' }}
           src={photoUrl(src)}
           alt={alt}
           className={`relative z-0 w-full h-full object-contain p-6 md:p-8 ${multi ? 'px-14! [@media(hover:none)]:px-6!' : ''}`}
@@ -70,6 +87,43 @@ export function PhotoFrame({
           {angleLabel(item, angle)} · {pos}/{n}
         </span>
       )}
+      {src && (
+        <button
+          type="button"
+          role="switch"
+          aria-checked={zoomOn}
+          aria-label="Zoom loupe"
+          title={zoomOn ? 'Zoom on (click to turn off)' : 'Zoom off (click to turn on)'}
+          onClick={toggleZoom}
+          className={`absolute z-20 right-3 top-3 h-12 w-12 rounded-full flex items-center justify-center border-2 border-[var(--tj-ink)] transition-[background-color,box-shadow,transform] [@media(hover:none)]:hidden ${FOCUS} ${
+            zoomOn
+              ? 'bg-[var(--tj-cream)] shadow-[2px_2px_0_var(--tj-ink)] hover:-translate-x-px hover:-translate-y-px hover:shadow-[3px_3px_0_var(--tj-ink)]'
+              : 'bg-[var(--tj-cream-dark)] border-[var(--tj-ink)]/40 hover:border-[var(--tj-ink)]'
+          }`}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden className={`h-7 w-7 text-[var(--tj-ink)] transition-opacity ${zoomOn ? '' : 'opacity-40'}`} fill="none" stroke="currentColor" strokeLinecap="round">
+            <circle cx="10" cy="10" r="6.25" strokeWidth="2.25" />
+            <path d="M14.75 14.75 L20.5 20.5" strokeWidth="3" />
+            {zoomOn && <path d="M10 7.25v5.5M7.25 10h5.5" strokeWidth="1.75" />}
+          </svg>
+          {!zoomOn && <span aria-hidden className="absolute h-1 w-9 bg-[var(--tj-red)] -rotate-45 rounded-full" />}
+        </button>
+      )}
+      {loupe && src && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute z-30 rounded-full border-2 border-[var(--tj-ink)] bg-[var(--tj-cream-dark)] bg-no-repeat shadow-[3px_3px_0_var(--tj-ink)] [@media(hover:none)]:hidden"
+          style={{
+            width: LOUPE_PX,
+            height: LOUPE_PX,
+            left: loupe.x - LOUPE_PX / 2,
+            top: loupe.y - LOUPE_PX / 2,
+            backgroundImage: `url(${photoUrl(src)})`,
+            backgroundSize: `${loupe.w * LOUPE_ZOOM}px ${loupe.h * LOUPE_ZOOM}px`,
+            backgroundPosition: `${LOUPE_PX / 2 - loupe.u * loupe.w * LOUPE_ZOOM}px ${LOUPE_PX / 2 - loupe.v * loupe.h * LOUPE_ZOOM}px`,
+          }}
+        />
+      )}
       {multi && angle && (
         <>
           <ViewArrow dir={-1} label={`Previous view: ${angleLabel(item, item.angles[(pos - 2 + n) % n])}`} onClick={() => onStep(-1)} />
@@ -78,6 +132,65 @@ export function PhotoFrame({
       )}
     </div>
   )
+}
+
+const ZOOM_KEY = 'bag-zoom'
+function readZoomPref() {
+  try {
+    return localStorage.getItem(ZOOM_KEY) !== '0'
+  } catch {
+    return true
+  }
+}
+
+const LOUPE_PX = 180
+const LOUPE_ZOOM = 2.5
+/** x/y: cursor in frame coords; u/v: cursor as a fraction of the drawn photo; w/h: drawn photo size. */
+type Loupe = { x: number; y: number; u: number; v: number; w: number; h: number }
+
+const alphaCache = new WeakMap<HTMLImageElement, { data: Uint8ClampedArray; w: number; h: number } | null>()
+
+/** True when (u, v) lands on an opaque pixel, so the loupe skips the see-through background around a cutout. */
+function onBag(img: HTMLImageElement, u: number, v: number) {
+  let a = alphaCache.get(img)
+  if (a === undefined) {
+    const w = 160
+    const h = Math.max(1, Math.round((160 * img.naturalHeight) / img.naturalWidth))
+    const c = document.createElement('canvas')
+    c.width = w
+    c.height = h
+    const ctx = c.getContext('2d', { willReadFrequently: true })
+    try {
+      ctx!.drawImage(img, 0, 0, w, h)
+      a = { data: ctx!.getImageData(0, 0, w, h).data, w, h }
+    } catch {
+      a = null // can't read the pixels (cross-origin), so allow the whole photo
+    }
+    alphaCache.set(img, a)
+  }
+  if (!a) return true
+  const x = Math.min(a.w - 1, Math.floor(u * a.w))
+  const y = Math.min(a.h - 1, Math.floor(v * a.h))
+  return a.data[(y * a.w + x) * 4 + 3] > 40
+}
+
+/** Where the cursor sits on the photo as drawn by object-contain inside the img's padding, or null when it's off the bag. */
+function loupeAt(img: HTMLImageElement, cx: number, cy: number): Loupe | null {
+  const r = img.getBoundingClientRect()
+  const cs = getComputedStyle(img)
+  const pl = parseFloat(cs.paddingLeft)
+  const pt = parseFloat(cs.paddingTop)
+  const bw = r.width - pl - parseFloat(cs.paddingRight)
+  const bh = r.height - pt - parseFloat(cs.paddingBottom)
+  if (!img.naturalWidth || bw <= 0 || bh <= 0) return null
+  const scale = Math.min(bw / img.naturalWidth, bh / img.naturalHeight)
+  const w = img.naturalWidth * scale
+  const h = img.naturalHeight * scale
+  const u = (cx - (r.left + pl + (bw - w) / 2)) / w
+  const v = (cy - (r.top + pt + (bh - h) / 2)) / h
+  if (u < 0 || u > 1 || v < 0 || v > 1 || !onBag(img, u, v)) return null
+  const frame = img.parentElement!.getBoundingClientRect()
+  return { x: cx - frame.left, y: cy - frame.top, u, v, w, h }
 }
 
 function ViewArrow({ dir, label, onClick }: { dir: 1 | -1; label: string; onClick: () => void }) {
