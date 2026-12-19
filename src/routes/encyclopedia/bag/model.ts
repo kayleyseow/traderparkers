@@ -344,3 +344,6 @@ export function countLabel(model: Model) {
   if (n < 2) return undefined
   return `${n} ${model.noun === 'Color' ? 'colors' : 'editions'}`
 }
+
+/** One frame shape per bag type, so the frame stays put while browsing. State and special bags run tall; standard bags are closer to 4:5. */
+export const FRAME_ASPECT: Record<string, number> = { state: 3 / 4, special: 3 / 4, standard: 4 / 5 }

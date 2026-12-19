@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import type { EncyclopediaBag, PantryBag } from '../types'
 import TopNav from '../TopNav'
@@ -95,9 +95,14 @@ export default function EncyclopediaDetail() {
 
 /* ──────────────────────── VIEW ──────────────────────── */
 
+// The frame's width is capped by the window height so the whole photo (and what sits under it) always fits on screen.
+const FRAME_SIZING = 'max-w-[min(260px,calc((100svh-13rem)*var(--ar)))] md:max-w-[min(520px,calc((100vh-26.5rem)*var(--ar)))]'
+
 function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBag: PantryBag | undefined }) {
   const { entry } = model
   const { item, angle } = useSelection(model)
+  const photoCol = useRef<HTMLDivElement>(null)
+  const stickyTop = useCenteredTop(photoCol)
 
   const facts: [string, string][] = []
   if (entry.type === 'state' && entry.region) facts.push(['State', entry.state ?? ''])
@@ -140,8 +145,8 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
       <div className="mt-3 md:mt-6 grid md:grid-cols-12 gap-x-12 gap-y-6">
         {/* Left: the photo */}
         <div className="md:col-span-7">
-          <div className="flex flex-col items-center">
-            {item && <PhotoFrame model={model} item={item} angle={angle} />}
+          <div ref={photoCol} style={{ top: stickyTop }} className="md:sticky flex flex-col items-center">
+            {item && <PhotoFrame model={model} item={item} angle={angle} className={FRAME_SIZING} />}
             {item && <AngleCaption item={item} angle={angle} className="mt-3 text-center max-w-md" />}
             <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
               {item && <Credit item={item} angle={angle} />}
@@ -209,6 +214,21 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
       )}
     </div>
   )
+}
+
+/** Sticky `top` that holds the photo column vertically centered in the window while scrolling. */
+function useCenteredTop(ref: React.RefObject<HTMLElement | null>) {
+  const [top, setTop] = useState('1.5rem')
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const update = () => setTop(`max(1.5rem, calc(50vh - ${el.offsetHeight / 2}px))`)
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    update()
+    return () => ro.disconnect()
+  }, [ref])
+  return top
 }
 
 /* ──────────────────────── PIECES ──────────────────────── */
