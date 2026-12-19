@@ -17,6 +17,7 @@ import {
 } from './encyclopedia/bag/model'
 import { AboutText, AngleCaption, Credit, FOCUS, FingerIcon, HistoryText, LABEL, NUDGE_L, NoteCallout, SourcesList } from './encyclopedia/bag/ui'
 import { AngleStrip, PhotoFrame } from './encyclopedia/bag/PhotoFrame'
+import { ColorArrows, VersionShelf } from './encyclopedia/bag/VersionShelf'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -100,7 +101,7 @@ const FRAME_SIZING = 'max-w-[min(260px,calc((100svh-13rem)*var(--ar)))] md:max-w
 
 function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBag: PantryBag | undefined }) {
   const { entry } = model
-  const { item, angle, setAngle, stepAngle } = useSelection(model)
+  const { item, angle, select, setAngle, stepAngle } = useSelection(model)
   const photoCol = useRef<HTMLDivElement>(null)
   const stickyTop = useCenteredTop(photoCol)
 
@@ -157,6 +158,24 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
 
         {/* Right: the record */}
         <div className="md:col-span-5 flex flex-col gap-7">
+          {!model.single && item && (
+            <section aria-label={`Choose ${model.noun === 'Color' ? 'a color' : 'an edition'}`}>
+              <div className="flex items-center justify-between gap-4 mb-3">
+                <p className="font-[var(--tj-body)] text-sm" aria-live="polite">
+                  <span className="opacity-60">{model.noun}:</span> <span className="font-semibold">{item.name}</span>
+                  {item.group && item.group !== item.name && <span className="opacity-60"> · {item.group}</span>}
+                </p>
+                <ColorArrows model={model} item={item} onPick={(i) => select(i)} />
+              </div>
+              <VersionShelf model={model} selected={item} onSelect={(i) => select(i)} />
+              {item.description && (
+                <p className="mt-4 text-sm leading-relaxed bg-[var(--tj-cream-dark)]/60 border-l-4 border-[var(--tj-red)] pl-3 pr-2 py-2">
+                  {item.description}
+                </p>
+              )}
+            </section>
+          )}
+
           <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-sm border-y border-[var(--tj-ink)]/30 py-3">
             {facts.map(([k, v]) => (
               <div key={k} className="contents">
