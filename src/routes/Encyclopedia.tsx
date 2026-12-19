@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { CITY_POINTS } from '../UsMap'
 import { Link } from 'react-router'
 import type { BagType, EncyclopediaBag, PantryBag } from '../types'
@@ -258,14 +258,15 @@ export default function Encyclopedia() {
         {view === 'gallery' && (
           <>
             {/* Poly subgroup (largest, first inside Special Editions) */}
-            <GalleryFigure file="spots/people/lady-with-bird-color.svg" caption="Sweet bag-nothings." side="right" top="top-[5200px]" size="lg" />
+            <GalleryFigure file="spots/people/lady-with-bird-color.svg" caption="Sweet bag-nothings." side="right" anchor="special-polypropylene" offset={4} size="lg" />
             {/* Jute subgroup */}
-            <GalleryFigure file="spots/people/girl-with-chrysanthemums.svg" caption="Caught the bag-quet." side="left" top="top-[6800px]" size="xl" />
+            <GalleryFigure file="spots/people/girl-with-chrysanthemums.svg" caption="Caught the bag-quet." side="left" anchor="special-jute" offset={-380} size="xl" />
             {/* Canvas subgroup */}
             <GalleryFigure
               file="spots/people/letter-lady-color.svg"
               side="right"
-              top="top-[7500px]"
+              anchor="special-jute"
+              offset={320}
               caption={
                 <span className="block text-right leading-snug">
                   Dearest canvas,
@@ -279,7 +280,7 @@ export default function Encyclopedia() {
               }
             />
             {/* Standard Bags section */}
-            <GalleryFigure file="spots/people/little-girl-petticoat-fan-color.svg" caption="Fan-cy bag." side="left" top="top-[8500px]" />
+            <GalleryFigure file="spots/people/little-girl-petticoat-fan-color.svg" caption="Fan-cy bag." side="left" anchor="special-canvas" offset={493} />
           </>
         )}
 
@@ -483,15 +484,38 @@ function GalleryFigure({
   file,
   caption,
   side,
-  top,
+  anchor,
+  offset = 0,
   size = 'md',
 }: {
   file: string
   caption: React.ReactNode
   side: 'left' | 'right'
-  top: string
+  /** Element id the figure is pinned beside (e.g. a subheading), so it stays put as the page grows. */
+  anchor: string
+  /** Pixels below (or above, if negative) the anchor's top edge. */
+  offset?: number
   size?: 'md' | 'lg' | 'xl'
 }) {
+  const ref = useRef<HTMLElement>(null)
+  const [top, setTop] = useState<number | null>(null)
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = ref.current
+      const target = document.getElementById(anchor)
+      const box = el?.offsetParent as HTMLElement | null
+      if (!el || !target || !box) return
+      setTop(target.getBoundingClientRect().top - box.getBoundingClientRect().top + offset)
+    }
+    place()
+    const ro = new ResizeObserver(place)
+    ro.observe(document.body)
+    window.addEventListener('resize', place)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', place)
+    }
+  }, [anchor, offset])
   const widthClass = size === 'xl' ? 'w-80' : size === 'lg' ? 'w-60' : 'w-44'
   const offsetClass =
     size === 'xl'
@@ -502,8 +526,10 @@ function GalleryFigure({
   const justifyClass = side === 'left' ? 'justify-start' : 'justify-end flex-row-reverse'
   return (
     <aside
+      ref={ref}
       aria-hidden
-      className={`group/figure hidden lg:block absolute ${offsetClass} ${top} ${widthClass} select-none`}
+      className={`group/figure hidden lg:block absolute ${offsetClass} ${widthClass} select-none`}
+      style={{ top: top ?? 0, visibility: top === null ? 'hidden' : undefined }}
     >
       <img
         src={`${BASE}decor/${file}`}
