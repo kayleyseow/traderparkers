@@ -16,7 +16,7 @@ import {
   yearSpan,
 } from './encyclopedia/bag/model'
 import { AboutText, AngleCaption, Credit, FOCUS, FingerIcon, HistoryText, LABEL, NUDGE_L, NoteCallout, SourcesList } from './encyclopedia/bag/ui'
-import { PhotoFrame } from './encyclopedia/bag/PhotoFrame'
+import { AngleStrip, PhotoFrame } from './encyclopedia/bag/PhotoFrame'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -100,7 +100,7 @@ const FRAME_SIZING = 'max-w-[min(260px,calc((100svh-13rem)*var(--ar)))] md:max-w
 
 function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBag: PantryBag | undefined }) {
   const { entry } = model
-  const { item, angle } = useSelection(model)
+  const { item, angle, setAngle, stepAngle } = useSelection(model)
   const photoCol = useRef<HTMLDivElement>(null)
   const stickyTop = useCenteredTop(photoCol)
 
@@ -146,7 +146,8 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
         {/* Left: the photo */}
         <div className="md:col-span-7">
           <div ref={photoCol} style={{ top: stickyTop }} className="md:sticky flex flex-col items-center">
-            {item && <PhotoFrame model={model} item={item} angle={angle} className={FRAME_SIZING} />}
+            {item && <PhotoFrame model={model} item={item} angle={angle} onStep={stepAngle} className={FRAME_SIZING} />}
+            {item && <AngleStrip item={item} angle={angle} onPick={setAngle} />}
             {item && <AngleCaption item={item} angle={angle} className="mt-3 text-center max-w-md" />}
             <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
               {item && <Credit item={item} angle={angle} />}
