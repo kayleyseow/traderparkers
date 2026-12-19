@@ -39,9 +39,8 @@ export default function EncyclopediaDetail() {
   const seoDescription =
     titleEntry?.description ?? truncateForMeta(titleEntry?.design?.blurb)
   const canonicalUrl = id ? `https://kayleyseow.github.io/traderparkers/encyclopedia/${id}` : undefined
-  const ogImage = titleEntry?.referencePhotos?.[0]
-    ? `https://kayleyseow.github.io/traderparkers/${titleEntry.referencePhotos[0]}`
-    : undefined
+  const ogPhoto = (titleEntry?.referencePhotos ?? titleEntry?.variants?.[0]?.referencePhotos)?.[0]
+  const ogImage = ogPhoto ? `https://kayleyseow.github.io/traderparkers/${ogPhoto}` : undefined
   const displayName = titleEntry?.region ?? titleEntry?.name ?? 'Bag'
 
   useTitle({
@@ -62,7 +61,7 @@ export default function EncyclopediaDetail() {
           '@type': 'Product',
           name: displayName,
           description: seoDescription,
-          image: titleEntry.referencePhotos?.map(
+          image: (titleEntry.referencePhotos ?? titleEntry.variants?.[0]?.referencePhotos)?.map(
             (p) => `https://kayleyseow.github.io/traderparkers/${p}`,
           ),
           brand: { '@type': 'Brand', name: "Trader Joe's" },

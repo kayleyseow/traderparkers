@@ -57,9 +57,10 @@ let bagCount = 0
 for (const entry of enc) {
   const displayName = entry.region ?? entry.name
   const description = entry.description ?? truncateForMeta(entry.design?.blurb)
-  const firstPhoto = entry.referencePhotos?.[0]
+  const photos = entry.referencePhotos ?? entry.variants?.[0]?.referencePhotos
+  const firstPhoto = photos?.[0]
   const ogImage = firstPhoto ? `${SITE_ORIGIN}/${firstPhoto}` : undefined
-  const allImages = entry.referencePhotos?.map((p) => `${SITE_ORIGIN}/${p}`)
+  const allImages = photos?.map((p) => `${SITE_ORIGIN}/${p}`)
 
   writeRoute(`encyclopedia/${entry.id}`, {
     title: displayName,
