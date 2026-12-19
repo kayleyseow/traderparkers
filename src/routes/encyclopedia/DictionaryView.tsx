@@ -71,7 +71,7 @@ function sectionOrnament(
  * The dictionary's side-index stops, computed straight from the bags so the parent
  * can show them the instant someone switches views (before this view has mounted).
  */
-export function dictionaryScrubberItems(bags: EncyclopediaBag[]): ScrubberItem[] {
+export function dictionaryScrubberItems(bags: EncyclopediaBag[], withMap: boolean): ScrubberItem[] {
   const codes = new Set(bags.filter((b) => b.type === 'state' && b.stateCode).map((b) => b.stateCode!))
   const letters: string[] = []
   for (const locale of US_LOCALES) {
@@ -82,6 +82,7 @@ export function dictionaryScrubberItems(bags: EncyclopediaBag[]): ScrubberItem[]
   const items: ScrubberItem[] = []
   if (letters.length) {
     items.push({ id: STATES_SECTION.id, label: STATES_SECTION.scrubberLabel ?? STATES_SECTION.label, kind: 'section' })
+    if (withMap) items.push({ id: 'coast-to-coast', label: 'Map', kind: 'letter' })
     for (const l of letters) items.push({ id: `letter-${l.toLowerCase()}`, label: l, kind: 'letter' })
   }
   for (const { type, id, label, scrubberLabel } of NON_LOCATION_SECTIONS) {
@@ -176,6 +177,7 @@ export default function DictionaryView({
   )
 
   /* Build the linear list of scrubber stops in document order. */
+  const hasStatesIntro = Boolean(statesIntro)
   const scrubberItems = useMemo<ScrubberItem[]>(() => {
     const items: ScrubberItem[] = []
     if (localesByLetter.size > 0) {
@@ -184,6 +186,7 @@ export default function DictionaryView({
         label: STATES_SECTION.scrubberLabel ?? STATES_SECTION.label,
         kind: 'section',
       })
+      if (hasStatesIntro) items.push({ id: 'coast-to-coast', label: 'Map', kind: 'letter' })
       for (const letter of localesByLetter.keys()) {
         items.push({ id: `letter-${letter.toLowerCase()}`, label: letter, kind: 'letter' })
       }
@@ -210,7 +213,7 @@ export default function DictionaryView({
       kind: 'section',
     })
     return items
-  }, [localesByLetter, bagsByType, specialGroups])
+  }, [localesByLetter, bagsByType, specialGroups, hasStatesIntro])
 
   useEffect(() => {
     onScrubberItems?.(scrubberItems)

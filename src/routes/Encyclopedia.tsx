@@ -28,6 +28,7 @@ const BASE = import.meta.env.BASE_URL
 const NO_BAGS: PantryBag[] = []
 const NOOP = () => {}
 export const MAP_SECTION_ID = 'coast-to-coast'
+const STATE_BAGS_ID = 'state-bags'
 const NO_STORES = new Map<string, Store>()
 
 type EncyclopediaView = 'gallery' | 'dictionary'
@@ -146,6 +147,8 @@ export default function Encyclopedia() {
         label: STATES_SECTION.scrubberLabel ?? STATES_SECTION.label,
         kind: 'section',
       })
+      items.push({ id: MAP_SECTION_ID, label: 'Map', kind: 'letter' })
+      items.push({ id: STATE_BAGS_ID, label: 'Bags', kind: 'letter' })
     }
     for (const sec of NON_LOCATION_SECTIONS) {
       const list = byType.get(sec.type)
@@ -193,7 +196,7 @@ export default function Encyclopedia() {
   const [navView, setNavView] = useState<EncyclopediaView>(view)
   useEffect(() => setNavView(view), [view])
   const dictScrubberItems = useMemo(
-    () => (encyclopedia ? dictionaryScrubberItems(encyclopedia) : []),
+    () => (encyclopedia ? dictionaryScrubberItems(encyclopedia, true) : []),
     [encyclopedia],
   )
   const switchView = (v: EncyclopediaView) => {
@@ -417,6 +420,7 @@ export default function Encyclopedia() {
                         first
                       />
                       {mapBlock}
+                      <MaterialSubheading id={STATE_BAGS_ID} label="Bags" count={stateBags.length} />
                       <ul className={GALLERY_GRID}>
                         {stateBags.map((bag) => (
                           <li key={bag.id} id={`bag-${bag.id}`} className="scroll-mt-24">
@@ -662,12 +666,15 @@ function MaterialSubheading({
   id,
   label,
   count,
+  countLabel,
   first = false,
 }: {
   id: string
   label: string
   count: number
   first?: boolean
+  /** Optional word after the count, e.g. "states & DC". */
+  countLabel?: string
 }) {
   return (
     <h3
@@ -675,7 +682,10 @@ function MaterialSubheading({
       className={`font-[var(--tj-body)] font-bold tracking-[0.3em] text-sm uppercase ${first ? 'mt-2' : 'mt-10'} mb-4 pb-2 border-b border-[var(--tj-ink)]/30 scroll-mt-24`}
     >
       {label}
-      <span className="ml-2 font-normal opacity-50">· {count}</span>
+      <span className="ml-2 font-normal opacity-50">
+        · {count}
+        {countLabel ? ` ${countLabel}` : ''}
+      </span>
     </h3>
   )
 }
