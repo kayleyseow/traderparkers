@@ -269,6 +269,7 @@ export default function Encyclopedia() {
         onPickBag={jumpToBag}
         sectionId={MAP_SECTION_ID}
         bordered={false}
+        banner
       />
     </div>
   ) : null
