@@ -4,7 +4,7 @@ import type { BagType, PantryBag, EncyclopediaBag } from '../../types'
 import { US_LOCALES } from '../../usLocales'
 import { MATERIAL_LABEL } from '../../materials'
 import SectionHeader from './SectionHeader'
-import AlphabetScrubber, { type ScrubberItem } from './AlphabetScrubber'
+import AlphabetScrubber, { type ScrubberItem, type ViewSwitch } from './AlphabetScrubber'
 import {
   NON_LOCATION_SECTIONS,
   SPECIAL_MATERIAL_GROUPS,
@@ -70,9 +70,11 @@ function sectionOrnament(
 export default function DictionaryView({
   bags,
   ownedByEncyclopediaId,
+  viewSwitch,
 }: {
   bags: EncyclopediaBag[]
   ownedByEncyclopediaId: Map<string, PantryBag>
+  viewSwitch?: ViewSwitch
 }) {
   /* Group state bags by state code, then by first letter of state name. */
   const stateBagsByCode = useMemo(() => {
@@ -168,7 +170,7 @@ export default function DictionaryView({
 
   return (
     <div className="relative">
-      <AlphabetScrubber items={scrubberItems} />
+      <AlphabetScrubber items={scrubberItems} viewSwitch={viewSwitch} />
 
       <div className="md:pr-20">
         {/* ── States ── */}

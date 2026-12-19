@@ -177,6 +177,19 @@ export default function Encyclopedia() {
     return items
   }, [encyclopedia, byState, byType])
 
+  // Phones have no side index, so a small switch pins to the bottom once the big one scrolls away.
+  const toggleRef = useRef<HTMLDivElement>(null)
+  const [toggleGone, setToggleGone] = useState(false)
+  useEffect(() => {
+    const check = () => {
+      const el = toggleRef.current
+      setToggleGone(Boolean(el && el.getBoundingClientRect().bottom < 0))
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    return () => window.removeEventListener('scroll', check)
+  }, [encyclopedia])
+
   return (
     <main
       id="encyclopedia"
@@ -297,16 +310,20 @@ export default function Encyclopedia() {
             <div aria-hidden className="h-[3px] bg-[var(--tj-ink)] mb-8" />
 
 
-            <ViewToggle view={view} onChange={setView} />
+            <div ref={toggleRef}>
+              <ViewToggle view={view} onChange={setView} />
+            </div>
+            {toggleGone && <PhoneViewPill view={view} onChange={setView} />}
 
             {view === 'dictionary' ? (
               <DictionaryView
                 bags={encyclopedia}
                 ownedByEncyclopediaId={ownedByEncyclopediaId}
+                viewSwitch={{ view, onChange: setView }}
               />
             ) : (
               <div className="relative md:pr-20">
-                <AlphabetScrubber items={galleryScrubberItems} />
+                <AlphabetScrubber items={galleryScrubberItems} viewSwitch={{ view, onChange: setView }} />
                 {(() => {
                   const stateBags = US_LOCALES.filter((locale) => byState.has(locale.code))
                     .flatMap((locale) => byState.get(locale.code)!)
@@ -612,6 +629,41 @@ function StatNumeral({
     >
       {children}
     </strong>
+  )
+}
+
+function PhoneViewPill({ view, onChange }: { view: EncyclopediaView; onChange: (v: EncyclopediaView) => void }) {
+  return (
+    <div className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center">
+      <div
+        role="tablist"
+        aria-label="Encyclopedia view"
+        className="inline-flex items-stretch border-2 border-[var(--tj-ink)] divide-x-2 divide-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)]"
+      >
+        {(['gallery', 'dictionary'] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            role="tab"
+            aria-selected={view === v}
+            onClick={() => onChange(v)}
+            className={`font-[var(--tj-body)] tracking-[0.22em] text-[0.6rem] uppercase font-semibold px-3 py-2 ${
+              view === v ? 'bg-[var(--tj-ink)] text-[var(--tj-cream)]' : ''
+            }`}
+          >
+            {v === 'gallery' ? 'Gallery' : 'Dictionary'}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        aria-label="Back to top"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        className="ml-2 h-[2.15rem] w-[2.15rem] inline-flex items-center justify-center border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] text-base leading-none active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+      >
+        ↑
+      </button>
+    </div>
   )
 }
 
