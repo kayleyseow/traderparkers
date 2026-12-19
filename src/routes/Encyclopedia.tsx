@@ -808,6 +808,30 @@ function ListIcon() {
   )
 }
 
+// Face-only crops of state bag photos (handles shaved off) for the gallery cards;
+// built by scripts/build-face-crops.mjs. Each bag's own page keeps the full photo.
+let faceCrops: Record<string, string> = {}
+const faceCropsReady = fetch(`${BASE}data/face-crops.json`, { cache: 'no-cache' })
+  .then((r) => (r.ok ? r.json() : {}))
+  .then((m: Record<string, string>) => (faceCrops = m))
+  .catch(() => faceCrops)
+
+function useFaceCrops() {
+  const [, bump] = useState(0)
+  useEffect(() => {
+    let live = true
+    faceCropsReady.then(() => live && bump((n) => n + 1))
+    return () => {
+      live = false
+    }
+  }, [])
+  return {
+    src: (p: string) => photoUrl(faceCrops[p] ?? p),
+    // Face crops sit inside an even border of card background so the bag reads as an object, not a swatch.
+    fit: (_p: string) => 'object-contain p-3',
+  }
+}
+
 function GalleryCard({
   bag,
   ownedBag,
@@ -827,8 +851,12 @@ function GalleryCard({
   const isSpecialPoly =
     bag.type === 'special' && (bag.materials?.includes('polypropylene') ?? false)
   const effectiveZoom = bag.cardZoom ?? (isSpecialPoly ? 1.1 : 1)
+  const cardPhoto = useFaceCrops()
+  // Face crops already fill the card; the zoom only exists to trim padding off full photos.
   const zoomStyle =
-    effectiveZoom !== 1 ? { transform: `scale(${effectiveZoom})` } : undefined
+    effectiveZoom !== 1 && !(front && faceCrops[front])
+      ? { transform: `scale(${effectiveZoom})` }
+      : undefined
 
   const photoCycle = useMemo<string[]>(() => {
     if (variantCount === 0) return []
@@ -894,12 +922,12 @@ function GalleryCard({
             photoCycle.map((p, i) => (
               <img
                 key={p}
-                src={photoUrl(p)}
+                src={cardPhoto.src(p)}
                 alt={i === 0 ? bag.region ?? bag.name : ''}
                 aria-hidden={i === 0 ? undefined : true}
                 loading="lazy"
                 style={zoomStyle}
-                className={`absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-300 ${
+                className={`absolute inset-0 w-full h-full ${cardPhoto.fit(p)} transition-opacity duration-300 ${
                   i === cycleIndex ? 'opacity-100' : 'opacity-0'
                 }`}
               />
@@ -907,20 +935,20 @@ function GalleryCard({
           ) : (
             <>
               <img
-                src={photoUrl(front)}
+                src={cardPhoto.src(front)}
                 alt={bag.region ?? bag.name}
                 loading="lazy"
                 style={zoomStyle}
-                className={`absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-300 ${back ? 'group-hover:opacity-0' : ''}`}
+                className={`absolute inset-0 w-full h-full ${cardPhoto.fit(front)} transition-opacity duration-300 ${back ? 'group-hover:opacity-0' : ''}`}
               />
               {back && (
                 <img
-                  src={photoUrl(back)}
+                  src={cardPhoto.src(back)}
                   alt=""
                   aria-hidden
                   loading="lazy"
                   style={zoomStyle}
-                  className="absolute inset-0 w-full h-full object-contain p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  className={`absolute inset-0 w-full h-full ${cardPhoto.fit(back)} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
                 />
               )}
               {back && (
