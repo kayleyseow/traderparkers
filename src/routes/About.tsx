@@ -1017,6 +1017,33 @@ export default function About() {
                       <InlineLink href="https://sharp.pixelplumbing.com">
                         sharp
                       </InlineLink>
+                        , perspective straightening via{' '}
+                        <InlineLink href="https://opencv.org">OpenCV</InlineLink>
+                    </>
+                  }
+                />
+                <CreditRow
+                  title="Maps"
+                  detail={
+                    <>
+                      state shapes from{' '}
+                      <InlineLink href="https://github.com/topojson/us-atlas">
+                        us-atlas
+                      </InlineLink>
+                      , drawn with{' '}
+                      <InlineLink href="https://d3js.org/d3-geo">d3-geo</InlineLink>
+                      {' '}and{' '}
+                      <InlineLink href="https://github.com/topojson/topojson-client">
+                        topojson
+                      </InlineLink>
+                      ; the Coast to Coast banner traced with{' '}
+                      <InlineLink href="https://potrace.sourceforge.net">
+                        Potrace
+                      </InlineLink>{' '}
+                      and lettered with{' '}
+                      <InlineLink href="https://opentype.js.org">
+                        opentype.js
+                      </InlineLink>
                     </>
                   }
                 />
@@ -1032,7 +1059,7 @@ export default function About() {
             </SubSection>
             <SubSection label="The Archive">
             <p>
-              The archive holds 85 entries: 43 state bags, 29 specials, 13
+              The archive holds 90 entries: 43 state bags, 33 specials, 14
               standards. There is no single source for any of this. It
               started as a hunt for a bag in every state with a
               Trader Joe's, one painstaking search at a time,
@@ -1041,17 +1068,23 @@ export default function About() {
                 Trader Joe's Bag Swap Group's community checklist
               </FootnoteRef>
               {' '}(March 2023, 63 polypropylene bags),
-              with the special-edition releases stitched in by hand. 344 reference photos were dug up from{' '}
+              with the special-edition releases stitched in by hand. More than 500 reference photos were dug up from{' '}
               <InlineLink href="https://www.reddit.com/r/traderjoes">
                 Reddit
               </InlineLink>
               ,{' '}
               <InlineLink href="https://poshmark.com">Poshmark</InlineLink>
               ,{' '}
+                <InlineLink href="https://www.mercari.com">Mercari</InlineLink>
+              ,{' '}
               <InlineLink href="https://www.etsy.com">Etsy</InlineLink>,{' '}
               <InlineLink href="https://www.amazon.com">Amazon</InlineLink>
-              , and{' '}
+              ,{' '}
               <InlineLink href="https://www.ebay.com">eBay</InlineLink>
+              , and{' '}
+                <InlineLink href="https://www.greetingsfromthepast.com">
+                  Greetings From The Past
+                </InlineLink>
               , mostly one at a time. The 43 state bags came first, done
               by hand over one long night: find each listing, download
               the photos, knock out the background in Adobe Illustrator,
@@ -1072,6 +1105,15 @@ export default function About() {
               throughout was Claude, which could read each photo and
               describe what it saw, so writing every caption and blurb
               didn't end up taking twice as long.
+            </p>
+            <p>
+              The history sections and release dates are their own
+              detective work. A listing's date, a blog post that caught a
+              bag new on the shelf, a news roundup, an old capture on the{' '}
+              <InlineLink href="https://web.archive.org">Wayback Machine</InlineLink>
+              : each one gets checked against the photos before it makes
+              it onto a page, and every claim links back to where it came
+              from.
             </p>
             </SubSection>
             <SubSection
@@ -1103,6 +1145,18 @@ export default function About() {
               there is a lot going on in the shot; those photos get
               pulled aside and cleaned, cropped, and rotated by hand
               instead.
+            </p>
+            <p>
+              We must insist on nothing less than perfection for Trader
+              Parker. Bags photographed at an angle get flattened the way
+              a document scanner flattens a page: the four corners of the
+              printed face are pinned and pulled square with a single
+              perspective warp in one pass on{' '}
+              <InlineLink href="https://opencv.org">OpenCV</InlineLink>
+              . Every photo is then cropped tight with the same small
+              margin, the gallery cards get a standard face-only crop, and
+              each state bag is shrunk down into a sticker for the map,
+              for whimsy, delight, and joy.
             </p>
             <p>
               On top of that goes a vintage engraved frame from{' '}
@@ -1251,10 +1305,46 @@ export default function About() {
                     <InlineLink href="https://www.amazon.com">Amazon</InlineLink>
                     ,{' '}
                     <InlineLink href="https://www.ebay.com">eBay</InlineLink>
-                    , and{' '}
+                    ,{' '}
+                      <InlineLink href="https://www.greetingsfromthepast.com">
+                        Greetings From The Past
+                      </InlineLink>
+                    ,{' '}
                     <InlineLink href="https://www.reddit.com/r/traderjoes">
                       r/traderjoes
                     </InlineLink>
+                      , and Trader Joe's own product pages; every photo is
+                      credited on its bag's page
+                  </>
+                }
+              />
+              <CreditRow
+                title="Bag Histories"
+                detail={
+                  <>
+                    pieced together from dated listings, collector blogs,
+                    news coverage (Tasting Table, The Takeout, Chowhound,
+                    Southern Living and more), and the{' '}
+                    <InlineLink href="https://web.archive.org">
+                      Internet Archive
+                    </InlineLink>
+                    ; sources are linked under each bag
+                  </>
+                }
+              />
+              <CreditRow
+                title="Map"
+                detail={
+                  <>
+                    state shapes from{' '}
+                    <InlineLink href="https://github.com/topojson/us-atlas">
+                      us-atlas
+                    </InlineLink>{' '}
+                    (
+                    <InlineLink href="https://github.com/topojson/us-atlas?tab=ISC-1-ov-file">
+                      ISC
+                    </InlineLink>
+                    ), built from U.S. Census Bureau boundaries
                   </>
                 }
               />
