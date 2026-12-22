@@ -5,8 +5,13 @@
  * shaves the handles off the top so the printed face fills the card. The full
  * photos (handles included) stay as they are for each bag's own page.
  *
- * Writes public/bags/faces/<same path>.webp and public/data/face-crops.json
- * ({ "<photo path>": "<face path>" }). Re-run after replacing any state photo.
+ * Every other card photo (front, back, and the first carousel frame) gets a plain resized
+ * copy in public/bags/cards/ so the gallery never downloads a full-size PNG; carousel
+ * frames past the first stay full size and only load once a card is hovered.
+ *
+ * Writes public/bags/faces/<same path>.webp, public/bags/cards/<same path>.webp and
+ * public/data/face-crops.json ({ "<photo path>": "<card photo path>" }).
+ * Re-run after replacing any bag photo.
  *
  * Usage: node scripts/build-face-crops.mjs
  */
@@ -20,6 +25,9 @@ const PUB = resolve(ROOT, 'public')
 // Kayley keeps these two with their handles showing.
 const SKIP_IDS = new Set(['ri', 'ca-norcal'])
 const VIEWS = /\/(front|back)\.png$/
+// Cards render about 250px wide; this stays sharp at 2x.
+const CARD_WIDTH = 560
+const toCardWebp = (img) => img.resize({ width: CARD_WIDTH, withoutEnlargement: true }).webp({ quality: 82 })
 
 /** First row (from the top) where the bag is at least `frac` of its widest row, held for a few rows. */
 async function faceTop(file) {
@@ -71,9 +79,63 @@ for (const p of [...photos].sort()) {
   const m = 0
   const out = p.replace(/^bags\//, 'bags/faces/').replace(/\.png$/, '.webp')
   await mkdir(dirname(resolve(PUB, out)), { recursive: true })
-  await sharp(face.data).extend({ top: m, bottom: m, left: m, right: m, background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 90 }).toFile(resolve(PUB, out))
+  await toCardWebp(sharp(face.data).extend({ top: m, bottom: m, left: m, right: m, background: { r: 0, g: 0, b: 0, alpha: 0 } })).toFile(resolve(PUB, out))
   manifest[p] = out
   console.log(`${p}  shaved ${((cut / H) * 100).toFixed(1)}%`)
 }
+const faceCount = Object.keys(manifest).length
+
+/* Plain card-size copies for every other photo a gallery card shows at rest. */
+const ANGLES = ['front', 'back', 'left', 'right', 'bottom']
+const angleOf = (p) => {
+  const base = p.split('/').pop().replace(/\.[^./]+$/, '').toLowerCase()
+  return ANGLES.find((a) => base === a || base.endsWith('_' + a))
+}
+// Mirrors defaultReferencePhotos() + the card's front/back/first-carousel-frame picks in Encyclopedia.tsx.
+function cardPhotos(e) {
+  const v0 = e.variants?.[0]
+  const photos = e.referencePhotos?.length
+    ? e.referencePhotos
+    : v0?.colorways?.length
+      ? v0.colorways.map((c) => c.photo)
+      : v0?.referencePhotos?.length
+        ? v0.referencePhotos
+        : e.referencePhoto
+          ? [e.referencePhoto]
+          : []
+  const out = new Set()
+  const front = photos.find((p) => angleOf(p) === 'front') ?? photos[0]
+  const back = photos.find((p) => angleOf(p) === 'back')
+  if (front) out.add(front)
+  if (back) out.add(back)
+  const variants = e.variants ?? []
+  if (variants.some((v) => v.colorways?.length)) {
+    const first = variants.flatMap((v) => (v.colorways ?? []).map((c) => c.photo))[0]
+    if (first) out.add(first)
+  } else if (variants.length > 1) {
+    for (const a of ANGLES) {
+      const hit = variants.map((v) => (v.referencePhotos ?? []).find((p) => angleOf(p) === a)).find(Boolean)
+      if (hit) {
+        out.add(hit)
+        break
+      }
+    }
+  }
+  return out
+}
+
+await rm(resolve(PUB, 'bags/cards'), { recursive: true, force: true })
+let cardCount = 0
+for (const e of entries) {
+  for (const p of cardPhotos(e)) {
+    if (manifest[p] || /^https?:/.test(p) || !/\.(png|jpe?g|webp)$/i.test(p)) continue
+    const out = p.replace(/^bags\//, 'bags/cards/').replace(/\.[^./]+$/, '.webp')
+    await mkdir(dirname(resolve(PUB, out)), { recursive: true })
+    await toCardWebp(sharp(resolve(PUB, p))).toFile(resolve(PUB, out))
+    manifest[p] = out
+    cardCount++
+  }
+}
+
 await writeFile(resolve(PUB, 'data/face-crops.json'), JSON.stringify(manifest, null, 2) + '\n')
-console.log(`${Object.keys(manifest).length} face crops`)
+console.log(`${faceCount} face crops, ${cardCount} card photos`)

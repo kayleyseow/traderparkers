@@ -936,7 +936,7 @@ function GalleryCard({
   const cardPhoto = useFaceCrops()
   // Face crops already fill the card; the zoom only exists to trim padding off full photos.
   const zoomStyle =
-    effectiveZoom !== 1 && !(front && faceCrops[front])
+    effectiveZoom !== 1 && !(front && faceCrops[front]?.startsWith('bags/faces/'))
       ? { transform: `scale(${effectiveZoom})` }
       : undefined
 
@@ -958,6 +958,8 @@ function GalleryCard({
   }, [variants, variantCount])
   const isCycling = photoCycle.length > 1
   const [cycleIndex, setCycleIndex] = useState(0)
+  // Carousel frames past the first are full-size photos; only fetch them once the card is hovered.
+  const [cycleLoaded, setCycleLoaded] = useState(false)
   const intervalRef = useRef<number | null>(null)
 
   useEffect(
@@ -969,6 +971,7 @@ function GalleryCard({
 
   const startCycle = () => {
     if (!isCycling || intervalRef.current !== null) return
+    setCycleLoaded(true)
     intervalRef.current = window.setInterval(() => {
       setCycleIndex((i) => (i + 1) % photoCycle.length)
     }, 800)
@@ -1001,7 +1004,7 @@ function GalleryCard({
         )}
         {front ? (
           isCycling ? (
-            photoCycle.map((p, i) => (
+            photoCycle.map((p, i) => (i > 0 && !cycleLoaded ? null : (
               <img
                 key={p}
                 src={cardPhoto.src(p)}
@@ -1013,7 +1016,7 @@ function GalleryCard({
                   i === cycleIndex ? 'opacity-100' : 'opacity-0'
                 }`}
               />
-            ))
+            )))
           ) : (
             <>
               <img
