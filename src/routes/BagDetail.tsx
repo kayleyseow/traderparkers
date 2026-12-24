@@ -124,6 +124,9 @@ function BagView({
   // The side arrows also stay hidden while the arrows up top are still on screen.
   const topNav = useRef<HTMLElement>(null)
   const topInView = useInView(topNav)
+  // They show only after a moment with neither row on screen, and hide at once, so
+  // scrolling through the gap between the two rows doesn't flash them on and off.
+  const sideVisible = useSettledTrue(!barInView && !topInView, 500)
 
   // ← and → step to the later and earlier bag, unless typing or turning the photo.
   const navigate = useNavigate()
@@ -262,7 +265,7 @@ function BagView({
         </div>
 
         <EndBar nb={nb} ref={endBar} hrefFor={slugFor} labels={DIARY_LABELS} />
-        <MarginNav nb={nb} visible={!barInView && !topInView} hrefFor={slugFor} labels={DIARY_LABELS} />
+        <MarginNav nb={nb} visible={sideVisible} hrefFor={slugFor} labels={DIARY_LABELS} />
       </div>
 
       <Footer />
@@ -274,6 +277,17 @@ function BagView({
 
 // The frame's width is capped by the window height so the whole photo (and what sits under it) fits on screen.
 const FRAME_SIZING = 'max-w-[min(260px,calc((100svh-13rem)*var(--ar)))] md:max-w-[min(520px,calc((100vh-24rem)*var(--ar)))]'
+
+/** True only once `on` has held for `ms`; false straight away. */
+function useSettledTrue(on: boolean, ms: number) {
+  const [settled, setSettled] = useState(false)
+  useEffect(() => {
+    if (!on) return setSettled(false)
+    const t = window.setTimeout(() => setSettled(true), ms)
+    return () => window.clearTimeout(t)
+  }, [on, ms])
+  return on && settled
+}
 
 /** Diary pages show just these two sides of the bag. */
 const DIARY_ANGLES: Angle[] = ['front', 'back']
