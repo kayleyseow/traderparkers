@@ -135,6 +135,7 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
 
       <Link
         to="/encyclopedia"
+        state={{ restorePlace: true }}
         className={`${LABEL} group inline-flex items-center gap-2 min-h-11 -mt-2 opacity-65 hover:opacity-100 hover:text-[var(--tj-red)] transition-colors ${FOCUS}`}
       >
         <FingerIcon dir="left" className={`h-3 opacity-80 ${NUDGE_L}`} />

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import UsMap, { CITY_POINTS } from '../UsMap'
 import SeeOnMap from './encyclopedia/SeeOnMap'
-import { Link } from 'react-router'
+import { Link, useLocation, useNavigate, useNavigationType } from 'react-router'
 import type { BagType, EncyclopediaBag, PantryBag, Store } from '../types'
 import { US_LOCALES } from '../usLocales'
 import {
@@ -34,6 +34,28 @@ const NO_STORES = new Map<string, Store>()
 
 type EncyclopediaView = 'gallery' | 'dictionary'
 const VIEW_STORAGE_KEY = 'encyclopedia-view'
+const PLACE_STORAGE_KEY = 'encyclopedia-place'
+
+type SavedPlace = { view: EncyclopediaView; bagId: string; offset: number; scrollY: number; entryKey: string }
+
+function readSavedPlace(): SavedPlace | null {
+  try {
+    const raw = sessionStorage.getItem(PLACE_STORAGE_KEY)
+    return raw ? (JSON.parse(raw) as SavedPlace) : null
+  } catch {
+    return null
+  }
+}
+
+// A fresh page load also counts as a POP with the default key, so only trust POP after an in-app visit.
+let openedThisPageLoad = false
+
+function placeToRestore(viaBackLink: boolean, isPop: boolean, entryKey: string): SavedPlace | null {
+  const place = readSavedPlace()
+  if (!place) return null
+  if (viaBackLink) return place
+  return openedThisPageLoad && isPop && place.entryKey === entryKey ? place : null
+}
 
 export default function Encyclopedia() {
   useTitle({
@@ -59,11 +81,29 @@ export default function Encyclopedia() {
   })
   const [rawEncyclopedia, setRawEncyclopedia] = useState<EncyclopediaBag[] | null>(null)
   const [pantry, setPantry] = useState<PantryBag[]>([])
+  const location = useLocation()
+  const navigationType = useNavigationType()
+  const navigate = useNavigate()
+  // Coming back from a bag page (its back link, or the browser back button) returns to the bag you clicked.
+  const returningPlace = useRef<SavedPlace | null>(
+    typeof window === 'undefined'
+      ? null
+      : placeToRestore(
+          !!(location.state as { restorePlace?: boolean } | null)?.restorePlace,
+          navigationType === 'POP',
+          location.key,
+        ),
+  )
   const [view, setView] = useState<EncyclopediaView>(() => {
     if (typeof window === 'undefined') return 'gallery'
+    if (returningPlace.current) return returningPlace.current.view
     const stored = localStorage.getItem(VIEW_STORAGE_KEY)
     return stored === 'dictionary' ? 'dictionary' : 'gallery'
   })
+
+  useEffect(() => {
+    openedThisPageLoad = true
+  }, [])
 
   useEffect(() => {
     localStorage.setItem(VIEW_STORAGE_KEY, view)
@@ -80,6 +120,63 @@ export default function Encyclopedia() {
       document.getElementById(hash)?.scrollIntoView({ block: 'start' })
     })
   }, [rawEncyclopedia, view])
+
+  useEffect(() => {
+    const place = returningPlace.current
+    if (rawEncyclopedia === null || !place) return
+    // The browser keeps link state across reloads; drop it so a reload doesn't restore this spot again.
+    if ((location.state as { restorePlace?: boolean } | null)?.restorePlace) {
+      navigate({ pathname: location.pathname, search: location.search, hash: location.hash }, { replace: true, state: null })
+    }
+    const restore = () => {
+      const el = place.bagId ? document.getElementById(`bag-${place.bagId}`) : null
+      const top = el ? el.getBoundingClientRect().top + window.scrollY - place.offset : place.scrollY
+      window.scrollTo({ top, left: 0, behavior: 'instant' as ScrollBehavior })
+    }
+    // The layout above the bag keeps settling for a moment, so hold the bag in place until it does.
+    const until = performance.now() + 1000
+    let frame = 0
+    const cancel = () => cancelAnimationFrame(frame)
+    // Done for good once it settles or you scroll yourself; a re-run (the list reloading) starts it over.
+    const finish = () => {
+      cancel()
+      returningPlace.current = null
+    }
+    const hold = () => {
+      restore()
+      if (performance.now() < until) frame = requestAnimationFrame(hold)
+      else finish()
+    }
+    frame = requestAnimationFrame(hold)
+    const opts = { once: true, passive: true } as const
+    window.addEventListener('wheel', finish, opts)
+    window.addEventListener('touchstart', finish, opts)
+    window.addEventListener('keydown', finish, opts)
+    return () => {
+      cancel()
+      window.removeEventListener('wheel', finish)
+      window.removeEventListener('touchstart', finish)
+      window.removeEventListener('keydown', finish)
+    }
+  }, [rawEncyclopedia])
+
+  const rememberPlace = (e: React.MouseEvent) => {
+    const link = (e.target as HTMLElement).closest('a[href*="/encyclopedia/"]')
+    if (!link) return
+    const card = link.closest<HTMLElement>('[id^="bag-"]')
+    const place: SavedPlace = {
+      view,
+      bagId: card ? card.id.slice('bag-'.length) : '',
+      offset: card ? card.getBoundingClientRect().top : 0,
+      scrollY: window.scrollY,
+      entryKey: location.key,
+    }
+    try {
+      sessionStorage.setItem(PLACE_STORAGE_KEY, JSON.stringify(place))
+    } catch {
+      /* private mode: back just lands at the top */
+    }
+  }
 
   useEffect(() => {
     Promise.all([
@@ -309,6 +406,7 @@ export default function Encyclopedia() {
   return (
     <main
       id="encyclopedia"
+      onClickCapture={rememberPlace}
       className="relative min-h-screen bg-[var(--tj-cream)] text-[var(--tj-ink)] px-6 pt-6 md:pt-8 overflow-hidden"
     >
       <CrumpleOverlay />
