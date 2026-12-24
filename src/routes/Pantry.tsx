@@ -1108,12 +1108,18 @@ function BagCard({
           at the top sitting on a navy body. Mounted flat below the framed
           photo for a museum-installation feel. */}
       <div className="group mt-4 mx-auto max-w-[360px]">
-        <Link
-          to={`/bags/${bag.slug}`}
-          aria-label={`View detail for ${bag.name ?? bag.slug}`}
+        {/* A stretched link: the plaque is a plain box covered by an empty
+            link, and the store chip's row sits above the cover, so the chip
+            (its own link) isn't an <a> inside an <a>. */}
+        <div
           className="block relative border-4 border-double border-[var(--tj-cream)]/40 overflow-hidden shadow-[0_2px_0_rgba(42,31,20,0.20),0_8px_16px_-8px_rgba(42,31,20,0.35)] transition-[transform,border-color] duration-300 ease-out group-hover:border-[var(--tj-cream)]/90 active:scale-[0.98] active:duration-75"
           style={{ backgroundColor: plaqueBg }}
         >
+          <Link
+            to={`/bags/${bag.slug}`}
+            aria-label={`View detail for ${bag.name ?? bag.slug}`}
+            className="absolute inset-0 z-[1]"
+          />
           {/* Title cartouche — cream highlight band */}
           <div className="bg-[var(--tj-cream)] border-b-4 border-double border-[var(--tj-ink)]/30 px-3 py-2">
             <h3
@@ -1127,10 +1133,10 @@ function BagCard({
 
           {/* Body — navy with cream text */}
           <div className="text-[var(--tj-cream)] px-3.5 py-2.5 md:px-4 md:py-3">
-            <p className="font-[var(--tj-body)] tracking-[0.22em] text-[0.55rem] uppercase flex items-center justify-center gap-[0.5em] flex-wrap opacity-80">
+            <p className="relative z-[2] pointer-events-none font-[var(--tj-body)] tracking-[0.22em] text-[0.55rem] uppercase flex items-center justify-center gap-[0.5em] flex-wrap opacity-80">
               <span>{formatShortDate(bag.dateAcquired)}</span>
               <span aria-hidden className="text-[var(--tj-red)]/70 text-[0.7rem] leading-none">·</span>
-              <StoreChip storeNumber={bag.storeNumber} store={store} className="text-[var(--tj-ink)]" />
+              <StoreChip storeNumber={bag.storeNumber} store={store} className="pointer-events-auto text-[var(--tj-ink)]" />
             </p>
 
             {bag.memory && (
@@ -1149,7 +1155,7 @@ function BagCard({
               </>
             )}
           </div>
-        </Link>
+        </div>
       </div>
 
     </article>
