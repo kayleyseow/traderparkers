@@ -121,6 +121,9 @@ function BagView({
   }, [pantry])
   const endBar = useRef<HTMLElement>(null)
   const barInView = useInView(endBar)
+  // The side arrows also stay hidden while the arrows up top are still on screen.
+  const topNav = useRef<HTMLElement>(null)
+  const topInView = useInView(topNav)
 
   // ← and → step to the later and earlier bag, unless typing or turning the photo.
   const navigate = useNavigate()
@@ -164,7 +167,7 @@ function BagView({
           />
           Back to the Pantry
         </Link>
-        <TopBagNav nb={nb} hrefFor={slugFor} />
+        <TopBagNav nb={nb} hrefFor={slugFor} ref={topNav} />
         </div>
 
         {/* Journal layout: photo column on the left, Parker's-side story on the
@@ -259,7 +262,7 @@ function BagView({
         </div>
 
         <EndBar nb={nb} ref={endBar} hrefFor={slugFor} labels={DIARY_LABELS} />
-        <MarginNav nb={nb} visible={!barInView} hrefFor={slugFor} labels={DIARY_LABELS} />
+        <MarginNav nb={nb} visible={!barInView && !topInView} hrefFor={slugFor} labels={DIARY_LABELS} />
       </div>
 
       <Footer />
@@ -279,7 +282,7 @@ const DIARY_ANGLES: Angle[] = ['front', 'back']
 const DIARY_LABELS: NavLabels = { prev: 'Later bag', next: 'Earlier bag' }
 
 /** Later / earlier bag and "4 of 19", on the same line as "Back to the Pantry", so it shows without scrolling. */
-function TopBagNav({ nb, hrefFor }: { nb: Neighbors; hrefFor: (e: EncyclopediaBag) => string }) {
+function TopBagNav({ nb, hrefFor, ref }: { nb: Neighbors; hrefFor: (e: EncyclopediaBag) => string; ref?: React.Ref<HTMLElement> }) {
   if (!nb.here) return null
   const link = (dir: 'prev' | 'next') => {
     const e = dir === 'prev' ? nb.prev : nb.next
@@ -303,7 +306,7 @@ function TopBagNav({ nb, hrefFor }: { nb: Neighbors; hrefFor: (e: EncyclopediaBa
     )
   }
   return (
-    <nav aria-label="Browse Parker’s bags" className="flex items-center gap-4">
+    <nav ref={ref} aria-label="Browse Parker’s bags" className="flex items-center gap-4">
       {link('prev')}
       <span className={`${LABEL} text-[0.62rem]! opacity-55 whitespace-nowrap`}>
         {nb.here.index} of {nb.here.total}

@@ -66,7 +66,8 @@ function NeighborCard({ entry, dir, hrefFor, labels }: { entry?: EncyclopediaBag
 /** The page column leaves a 9rem gutter each side from lg up; these sit centered in it. */
 export const GUTTERED = 'lg:max-w-[min(72rem,calc(100vw-18rem))]'
 
-/** Prev / next bag pinned in the side margins; they hide while the end bar is on screen. */
+/** Prev / next bag pinned in the side margins; they hide while the end bar is on screen.
+ *  Both sides hang from their label row (not their middle), so they line up when one name wraps. */
 export function MarginNav({ nb, visible, hrefFor = encyclopediaHref, labels = DEFAULT_LABELS }: { nb: Neighbors; visible: boolean; hrefFor?: HrefFor; labels?: NavLabels }) {
   const hide = visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
   const side = (dir: 'prev' | 'next') => {
@@ -79,7 +80,7 @@ export function MarginNav({ nb, visible, hrefFor = encyclopediaHref, labels = DE
         dir={dir}
         hrefFor={hrefFor}
         labels={labels}
-        className={`group fixed top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center w-28 transition-[opacity,transform] duration-300 motion-reduce:transition-opacity ${hide} ${
+        className={`group fixed top-1/2 -translate-y-4 z-40 hidden lg:flex flex-col items-center w-28 transition-[opacity,transform] duration-300 motion-reduce:transition-opacity ${hide} ${
           visible ? '' : left ? 'motion-safe:-translate-x-3' : 'motion-safe:translate-x-3'
         } ${FOCUS}`}
       >
