@@ -56,15 +56,42 @@ export function NoteCallout({ entry }: { entry: EncyclopediaBag }) {
   )
 }
 
-function Prose({ title, text, target }: { title: string; text?: string; target?: number }) {
+const CITE_CLASS =
+  'font-[var(--tj-body)] tracking-[0.1em] text-[0.55rem] no-underline opacity-75 hover:text-[var(--tj-red)] hover:opacity-100 scroll-mt-24'
+
+/** Turns `[n]` markers in history text into superscript links to the matching source. */
+function withCitations(text: string, seen: Set<number>): React.ReactNode[] {
+  return text.split(/(\[\d+\])/).map((part, i) => {
+    const m = /^\[(\d+)\]$/.exec(part)
+    if (!m) return part
+    const n = Number(m[1])
+    const first = !seen.has(n)
+    seen.add(n)
+    return (
+      <sup key={i} className="ml-px">
+        <a id={first ? `cite-${n}` : undefined} href={`#source-${n}`} aria-label={`Source ${n}`} className={CITE_CLASS}>
+          [{n}]
+        </a>
+      </sup>
+    )
+  })
+}
+
+/** Source numbers the history actually cites. */
+export function citedSources(text?: string) {
+  return new Set([...(text ?? '').matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])))
+}
+
+function Prose({ title, text, target, cite = false }: { title: string; text?: string; target?: number; cite?: boolean }) {
   const paras = toParagraphs(text, target)
   if (!paras.length) return null
+  const seen = new Set<number>()
   return (
     <section>
       <h2 className={`${H2} mb-3`}>{title}</h2>
       {paras.map((p, i) => (
         <p key={i} className={`text-[0.95rem] leading-relaxed ${i ? 'mt-3' : ''}`}>
-          {p}
+          {cite ? withCitations(p, seen) : p}
         </p>
       ))}
     </section>
@@ -72,23 +99,33 @@ function Prose({ title, text, target }: { title: string; text?: string; target?:
 }
 
 export const AboutText = ({ entry }: { entry: EncyclopediaBag }) => <Prose title="About this design" text={entry.design?.blurb} />
-export const HistoryText = ({ entry }: { entry: EncyclopediaBag }) => <Prose title="History" text={entry.history} target={9999} />
+export const HistoryText = ({ entry }: { entry: EncyclopediaBag }) => <Prose title="History" text={entry.history} target={9999} cite />
 
 export function SourcesList({ entry }: { entry: EncyclopediaBag }) {
   const refs = entry.references ?? []
   if (!refs.length) return null
+  const cited = citedSources(entry.history)
   return (
     <section>
       <h2 className={`${H2} mb-3`}>Sources</h2>
       <ol className="text-xs leading-relaxed space-y-1.5 border-t border-[var(--tj-ink)]/25 pt-3">
-        {refs.map((r, i) => (
-          <li key={r.url + i} className="grid grid-cols-[1.75rem_1fr] gap-1">
-            <span className="tabular-nums opacity-55 text-right pr-1">{i + 1}.</span>
-            <a href={r.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 decoration-[var(--tj-ink)]/30 hover:text-[var(--tj-red)] break-words">
-              {r.label} <span className="opacity-60">↗</span>
-            </a>
-          </li>
-        ))}
+        {refs.map((r, i) => {
+          const n = i + 1
+          return (
+            <li key={r.url + i} id={`source-${n}`} className="grid grid-cols-[1.75rem_1fr] gap-1 scroll-mt-24 rounded-[0.2rem]">
+              {cited.has(n) ? (
+                <a href={`#cite-${n}`} aria-label={`Back to citation ${n}`} className="tabular-nums opacity-55 text-right pr-1 no-underline hover:text-[var(--tj-red)] hover:opacity-100">
+                  {n}.
+                </a>
+              ) : (
+                <span className="tabular-nums opacity-55 text-right pr-1">{n}.</span>
+              )}
+              <a href={r.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 decoration-[var(--tj-ink)]/30 hover:text-[var(--tj-red)] break-words">
+                {r.label} <span className="opacity-60">↗</span>
+              </a>
+            </li>
+          )
+        })}
       </ol>
     </section>
   )
