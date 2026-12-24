@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router'
-import type { EncyclopediaBag, PantryBag, Store } from '../types'
+import { Link, useNavigate, useParams } from 'react-router'
+import { type CategoryVisibility, DEFAULT_VISIBILITY, type EncyclopediaBag, type PantryBag, type Store } from '../types'
 import { ANGLE_ORDER, type Angle, inferAngleMap } from '../bagPhotos'
 import { type Item, type Model, type Neighbors, buildModel } from './encyclopedia/bag/model'
 import { AngleStrip, PhotoFrame } from './encyclopedia/bag/PhotoFrame'
 import { PhotoDots } from './encyclopedia/bag/PhotoDots'
-import { EndBar, GUTTERED, MarginNav, useInView } from './encyclopedia/bag/BagNav'
-import { AngleCaption, Credit, LABEL } from './encyclopedia/bag/ui'
+import { EndBar, GUTTERED, MarginNav, type NavLabels, useInView } from './encyclopedia/bag/BagNav'
+import { AngleCaption, Credit, FOCUS, FingerIcon, LABEL } from './encyclopedia/bag/ui'
 import TopNav from '../TopNav'
 import Footer from '../Footer'
 import MaterialChips from '../MaterialChips'
@@ -22,6 +22,7 @@ type LoadedData = {
   encyclopedia: EncyclopediaBag[]
   pantry: PantryBag[]
   stores: Map<string, Store>
+  visibility: CategoryVisibility
 }
 
 export default function BagDetail() {
@@ -33,15 +34,20 @@ export default function BagDetail() {
       fetch(`${BASE}data/encyclopedia.json`, { cache: 'no-cache' }).then((r) => r.json() as Promise<EncyclopediaBag[]>),
       fetch(`${BASE}data/pantry.json`, { cache: 'no-cache' }).then((r) => r.json() as Promise<PantryBag[]>),
       fetch(`${BASE}data/stores.json`, { cache: 'no-cache' }).then((r) => r.json() as Promise<Store[]>),
+      // Which kinds of bag the Pantry shows; the arrows step through the same ones.
+      fetch(`${BASE}data/visibility.json`, { cache: 'no-cache' })
+        .then((r) => (r.ok ? (r.json() as Promise<CategoryVisibility>) : null))
+        .catch(() => null),
     ])
-      .then(([encyclopedia, pantry, storeList]) => {
+      .then(([encyclopedia, pantry, storeList, visibility]) => {
         setData({
           encyclopedia,
           pantry,
           stores: new Map(storeList.map((s) => [s.storeNumber, s])),
+          visibility: { ...DEFAULT_VISIBILITY, ...(visibility ?? {}) },
         })
       })
-      .catch(() => setData({ encyclopedia: [], pantry: [], stores: new Map() }))
+      .catch(() => setData({ encyclopedia: [], pantry: [], stores: new Map(), visibility: DEFAULT_VISIBILITY }))
   }, [])
 
   const titleBag = data?.pantry.find((b) => b.slug === slug)
@@ -73,6 +79,7 @@ export default function BagDetail() {
       encyclopedia={data.encyclopedia}
       encyclopediaEntry={encyclopediaEntry}
       store={store}
+      visibility={data.visibility}
     />
   )
 }
@@ -85,14 +92,16 @@ function BagView({
   encyclopedia,
   encyclopediaEntry,
   store,
+  visibility,
 }: {
   bag: PantryBag
   pantry: PantryBag[]
   encyclopedia: EncyclopediaBag[]
   encyclopediaEntry: EncyclopediaBag | undefined
   store: Store | undefined
+  visibility: CategoryVisibility
 }) {
-  // The same photo frame as the Encyclopedia: every side of the bag, ‹ › and swipe to turn it.
+  // The same photo frame as the Encyclopedia, showing the front and back: ‹ › and swipe to turn it.
   // Parker's own photos win when she has uploaded them; until then, the catalog's.
   const usingReference = bag.photos.length === 0
   const model = useMemo(() => diaryModel(bag, encyclopediaEntry), [bag, encyclopediaEntry])
@@ -104,14 +113,31 @@ function BagView({
     setAngle(item.angles[(i + dir + item.angles.length) % item.angles.length])
   }
 
-  // Previous / next bag through the Pantry, in the order Parker got them.
-  const nb = useMemo(() => pantryNeighbors(pantry, encyclopedia, bag), [pantry, encyclopedia, bag])
+  // Later / earlier bag, in the Pantry's own order: newest first.
+  const nb = useMemo(() => pantryNeighbors(pantry, encyclopedia, bag, visibility), [pantry, encyclopedia, bag, visibility])
   const slugFor = useMemo(() => {
     const m = new Map(pantry.filter((b) => b.encyclopediaId).map((b) => [b.encyclopediaId!, b.slug]))
     return (e: EncyclopediaBag) => `/bags/${m.get(e.id) ?? ''}`
   }, [pantry])
   const endBar = useRef<HTMLElement>(null)
   const barInView = useInView(endBar)
+
+  // ← and → step to the later and earlier bag, unless typing or turning the photo.
+  const navigate = useNavigate()
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+      const t = e.target as HTMLElement | null
+      if (t?.closest('input, textarea, select, [contenteditable="true"], [role="group"], [role="slider"]')) return
+      const to = e.key === 'ArrowLeft' ? nb.prev : nb.next
+      if (!to) return
+      e.preventDefault()
+      navigate(slugFor(to))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [nb, slugFor, navigate])
 
   const displayName = encyclopediaEntry?.region ?? encyclopediaEntry?.name ?? bag.name ?? bag.slug
 
@@ -125,9 +151,10 @@ function BagView({
         {/* Back to pantry — kraft microcopy, quiet but obvious. Sits above the
             two-column layout so the journal page feels like a stop along a
             path, not a destination in itself. */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <Link
           to="/pantry"
-          className="inline-flex items-center gap-2 mt-6 font-[var(--tj-body)] tracking-[0.22em] text-[0.65rem] uppercase font-semibold opacity-65 hover:opacity-100 hover:text-[var(--tj-red)] transition-colors"
+          className="inline-flex items-center gap-2 font-[var(--tj-body)] tracking-[0.22em] text-[0.65rem] uppercase font-semibold opacity-65 hover:opacity-100 hover:text-[var(--tj-red)] transition-colors"
         >
           <img
             src={`${BASE}decor/icons/finger-point-left.svg`}
@@ -137,6 +164,8 @@ function BagView({
           />
           Back to the Pantry
         </Link>
+        <TopBagNav nb={nb} hrefFor={slugFor} />
+        </div>
 
         {/* Journal layout: photo column on the left, Parker's-side story on the
             right. Stacks on mobile. */}
@@ -229,8 +258,8 @@ function BagView({
           </section>
         </div>
 
-        <EndBar nb={nb} ref={endBar} hrefFor={slugFor} />
-        <MarginNav nb={nb} visible={!barInView} hrefFor={slugFor} />
+        <EndBar nb={nb} ref={endBar} hrefFor={slugFor} labels={DIARY_LABELS} />
+        <MarginNav nb={nb} visible={!barInView} hrefFor={slugFor} labels={DIARY_LABELS} />
       </div>
 
       <Footer />
@@ -243,6 +272,47 @@ function BagView({
 // The frame's width is capped by the window height so the whole photo (and what sits under it) fits on screen.
 const FRAME_SIZING = 'max-w-[min(260px,calc((100svh-13rem)*var(--ar)))] md:max-w-[min(520px,calc((100vh-24rem)*var(--ar)))]'
 
+/** Diary pages show just these two sides of the bag. */
+const DIARY_ANGLES: Angle[] = ['front', 'back']
+
+/** The pantry runs newest first, so the left arrow goes to a later bag and the right to an earlier one. */
+const DIARY_LABELS: NavLabels = { prev: 'Later bag', next: 'Earlier bag' }
+
+/** Later / earlier bag and "4 of 19", on the same line as "Back to the Pantry", so it shows without scrolling. */
+function TopBagNav({ nb, hrefFor }: { nb: Neighbors; hrefFor: (e: EncyclopediaBag) => string }) {
+  if (!nb.here) return null
+  const link = (dir: 'prev' | 'next') => {
+    const e = dir === 'prev' ? nb.prev : nb.next
+    const left = dir === 'prev'
+    const label = left ? DIARY_LABELS.prev : DIARY_LABELS.next
+    if (!e) return <span aria-hidden className={`${LABEL} text-[0.62rem]! opacity-25 inline-flex items-center gap-1.5 ${left ? '' : 'flex-row-reverse'}`}>
+      <FingerIcon dir={left ? 'left' : 'right'} className="h-3.5 shrink-0" />
+      {label}
+    </span>
+    return (
+      <Link
+        to={hrefFor(e)}
+        rel={dir}
+        aria-label={`${label}: ${e.region ?? e.name}`}
+        title={`${label}: ${e.region ?? e.name} (${left ? '←' : '→'} key)`}
+        className={`group inline-flex items-center gap-1.5 ${left ? '' : 'flex-row-reverse'} ${LABEL} text-[0.62rem]! text-[var(--tj-red)] hover:underline underline-offset-4 ${FOCUS}`}
+      >
+        <FingerIcon dir={left ? 'left' : 'right'} className="h-3.5 shrink-0" />
+        {label}
+      </Link>
+    )
+  }
+  return (
+    <nav aria-label="Browse Parker’s bags" className="flex items-center gap-4">
+      {link('prev')}
+      <span className={`${LABEL} text-[0.62rem]! opacity-55 whitespace-nowrap`}>
+        {nb.here.index} of {nb.here.total}
+      </span>
+      {link('next')}
+    </nav>
+  )
+}
+
 /** The Encyclopedia's photo model for this one bag, with Parker's photos in place of the catalog's when she has some. */
 function diaryModel(bag: PantryBag, entry: EncyclopediaBag | undefined): Model | undefined {
   const base = buildModel(entry ?? ({ id: bag.slug, name: bag.name ?? bag.slug, type: 'standard' } as EncyclopediaBag))
@@ -252,19 +322,26 @@ function diaryModel(bag: PantryBag, entry: EncyclopediaBag | undefined): Model |
   if (bag.photos.length) {
     const map = inferAngleMap(bag.photos)
     const photos: Partial<Record<Angle, string>> = Object.keys(map).length ? map : { front: bag.photos[0] }
-    const angles = ANGLE_ORDER.filter((a) => photos[a])
+    const angles = ANGLE_ORDER.filter((a) => photos[a] && DIARY_ANGLES.includes(a))
+    if (!angles.length) angles.push(ANGLE_ORDER.find((a) => photos[a]) ?? 'front')
     item = { ...first, photos, angles, thumb: photos[angles[0]] ?? '', sources: {}, fallbackSource: undefined, captions: entry?.design?.angleCaptions }
-  } else if (!item.angles.length) return undefined
+  } else {
+    // Front and back only; a bag with neither keeps whatever side it has.
+    const two = item.angles.filter((a) => DIARY_ANGLES.includes(a))
+    if (two.length) item = { ...item, angles: two }
+    else if (!item.angles.length) return undefined
+  }
   return { ...base, items: [item], groups: [{ key: '0:', items: [item] }], single: true }
 }
 
-/** Neighbors through the Pantry in the order Parker got the bags: "4 of 19 Bags". */
-function pantryNeighbors(pantry: PantryBag[], encyclopedia: EncyclopediaBag[], bag: PantryBag): Neighbors {
+/** Neighbors in the Pantry's default order (newest first, the kinds of bag it shows): "4 of 19 Bags". */
+function pantryNeighbors(pantry: PantryBag[], encyclopedia: EncyclopediaBag[], bag: PantryBag, visibility: CategoryVisibility): Neighbors {
   const byId = new Map(encyclopedia.map((e) => [e.id, e]))
   const list = pantry
     .map((b, i) => ({ b, i, e: b.encyclopediaId ? byId.get(b.encyclopediaId) : undefined }))
-    .filter((x): x is { b: PantryBag; i: number; e: EncyclopediaBag } => !!x.e)
-    .sort((x, y) => x.b.dateAcquired.localeCompare(y.b.dateAcquired) || x.i - y.i)
+    .filter((x): x is { b: PantryBag; i: number; e: EncyclopediaBag } => !!x.e && (visibility[x.e.type] || x.b.slug === bag.slug))
+    // Same sort as the Pantry's "newest": by date, ties left in the Pantry's own order.
+    .sort((x, y) => new Date(y.b.dateAcquired).getTime() - new Date(x.b.dateAcquired).getTime() || x.i - y.i)
   const k = list.findIndex((x) => x.b.slug === bag.slug)
   if (k < 0) return {}
   return {
