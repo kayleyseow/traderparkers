@@ -5,6 +5,7 @@
     "type": "state",
     "state": "Alabama",
     "stateCode": "AL",
+    "description": "Trader Joe's Alabama tote: pink and red camellias around \"Alabama the Beautiful\" on the front, a Muscle Shoals guitar on the back, a rocket, a banana pudding recipe and a dill pickle jar on the other panels.",
     "design": {
       "subtitle": "the Beautiful",
       "blurb": "A five-sided road trip across the state. The front is the camellia, Alabama’s state flower. The back is Muscle Shoals — the recording town that shaped American music. The side panels nod to Huntsville’s Saturn V and a hand-written banana pudding recipe, and the underside leans into Alabama’s love of a good fried pickle.",
@@ -27,7 +28,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2020
+    "year": 2020,
+    "history": "No release date, price or item number was found. The earliest dated Alabama listing found is a Poshmark bag from July 2024, sold new with tags as a six-gallon polypropylene bag.\n\nThe camellia and Muscle Shoals design was part of the 2026 Mystery Packs: from November 2026 resellers titled their listings \"2026 Mystery Reusable Bag, Alabama\" and \"Alabama The Beautiful / Muscle Shoals.\"",
+    "references": [
+      {
+        "label": "Poshmark: \"2026 Mystery Reusable Bag, Alabama,\" Nov 2026",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-2026-Mystery-Reusable-Bag-Alabama-6af09a935551aa5ec12f4595"
+      },
+      {
+        "label": "Poshmark: Alabama The Beautiful / Muscle Shoals tote, Nov 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Alabama-Reusable-Tote-Bag-Alabama-The-Beautiful-Muscle-Shoals-6aed73b213a64769ffd287cd"
+      }
+    ]
   },
   {
     "id": "az",
@@ -35,13 +47,14 @@
     "type": "state",
     "state": "Arizona",
     "stateCode": "AZ",
+    "description": "Trader Joe's Arizona tote: citrus and a hummingbird on the front, a hummingbird perched on a finger above red desert rock on the back, a balloon over a canyon, and the state flag on the underside.",
     "design": {
       "subtitle": "the Grand Canyon State",
-      "blurb": "A pan-Arizona panorama. The front blooms with citrus and a hummingbird; the back glows with a Sonoran sunset. The side panels run from a Mexican kitchen pantry to a hot-air balloon drifting over red-rock country — and the underside carries the state flag, copper star and all.",
+      "blurb": "A pan-Arizona panorama. The front blooms with citrus and a hummingbird; the back has a hummingbird perched on a fingertip above layered red rock, with a note on hummingbirds as bringers of love, good luck and joy. The side panels run from a Mexican kitchen pantry to a hot-air balloon drifting over red-rock country — and the underside carries the state flag, copper star and all.",
       "angleCaptions": {
         "front": "Sonoran citrus and a hummingbird — Arizona’s grove-and-garden side",
-        "back": "Golden hour in the desert — Sonoran sunset",
-        "left": "Refried pinto beans, jalapeño sauce, a Sonoran burrito",
+        "back": "A hummingbird on a fingertip over red desert rock",
+        "left": "Refried pinto beans, jalapeño sauce, and a hot dog in a sea of bacon, tomatoes and onions",
         "right": "Hot-air balloon over red rocks — Sedona country",
         "bottom": "The Arizona state flag — 13 copper rays and a star for the Copper State"
       }
@@ -64,7 +77,18 @@
       "left": "https://www.instagram.com/reel/DWIBFA1jox4/",
       "right": "https://www.instagram.com/reel/DWIBFA1jox4/",
       "bottom": "https://www.instagram.com/reel/DWIBFA1jox4/"
-    }
+    },
+    "history": "The newer of the two Arizona bags. No release date was found for it. By April 2025 a Poshmark seller was offering a set of an \"Older and New Version\" of the Arizona bag.\n\nIt was in the 2026 Mystery Packs, which sold for $2.99. A December 2026 unboxing on traderjoesgohan.com describes the citrus-and-hummingbird front on dark navy and the yellow back with red canyons and a hummingbird on a fingertip.",
+    "references": [
+      {
+        "label": "Poshmark: Arizona bag set, \"Older and New Version,\" Apr 2025",
+        "url": "https://poshmark.com/listing/Trader-Joes-Arizona-Bag-Set-of-Two-Versions-of-Reusable-Shopping-Bag-681027ead8024c6a087d3c17"
+      },
+      {
+        "label": "traderjoesgohan.com: 2026 Mystery Pack review (Japanese), Dec 2026",
+        "url": "https://traderjoesgohan.com/trader-joes-mystery-bag-pack-2026/"
+      }
+    ]
   },
   {
     "id": "az-sonoran-voyage",
@@ -98,7 +122,18 @@
       "front": "https://poshmark.com/listing/Trader-Joes-Rare-2017-Arizona-Reusable-Shopping-Bag-6aec7fb909c3e3f09a3aff2c",
       "left": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Arizona-6733be18dc8a4ec412992d3b",
       "bottom": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Arizona-6733be18dc8a4ec412992d3b"
-    }
+    },
+    "history": "The older Arizona bag. Little dated information was found. A November 2026 Poshmark seller calls it the \"Rare 2017 edition of the Arizona Trader Joe's mystery state themed reusable shopping bags,\" but that is one seller's claim. By then it was reselling for $30 to $49.",
+    "references": [
+      {
+        "label": "Poshmark: \"Rare 2017 edition\" Arizona bag, $30, Nov 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Rare-2017-Arizona-Reusable-Shopping-Bag-6aec7fb909c3e3f09a3aff2c"
+      },
+      {
+        "label": "Poshmark: Arizona ticket-stub bag, new with tags, $49, Nov 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Arizona-6733be18dc8a4ec412992d3b"
+      }
+    ]
   },
   {
     "id": "ca-norcal",
@@ -106,13 +141,14 @@
     "type": "state",
     "state": "California",
     "stateCode": "CA",
+    "description": "Northern California tote: \"I left my heart in Trader Joe's\" over the Golden Gate Bridge with a crab and grapes on the front, and a gold-rush prospector, a mule and the state capitol dome on the back.",
     "region": "Northern California",
     "design": {
       "subtitle": "the Bay & Wine Country",
-      "blurb": "A five-panel postcard from Northern California. The front looks across the Bay — Golden Gate, hearts left in San Francisco, poppies, and a Pacific crab. The back drifts inland to the state capitol at Sacramento. The side panels detour through the Summer of Love at Haight-Ashbury and the road signs of wine country, and the underside leans into the Central Valley’s yellow peaches.",
+      "blurb": "A five-panel postcard from Northern California. The front looks across the Bay — Golden Gate, hearts left in San Francisco, poppies, and a Pacific crab. The back heads inland to the Gold Country: a prospector panning for gold beside a mule (“Eureka!”), with a skier in the Sierra and the capitol dome at Sacramento. The side panels detour through the Summer of Love at Haight-Ashbury and the road signs of wine country, and the underside leans into the Central Valley’s yellow peaches.",
       "angleCaptions": {
         "front": "I left my heart in San Francisco — Golden Gate, poppies, and Pacific crab",
-        "back": "Trader Joe’s at the state capitol — Sacramento side",
+        "back": "Eureka! — a gold-rush prospector, a mule, and the capitol dome",
         "left": "Wine country signposts — Napa, Geyserville, Healdsburg, Highway 128",
         "right": "1967 Summer of Love — Haight-Ashbury and a flower-power VW bus",
         "bottom": "California yellow peaches — a Central Valley orchard staple"
@@ -129,7 +165,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2016
+    "year": 2016,
+    "history": "No release date was found. The earliest Poshmark listing for a Northern California bag dates from July 2020. By September 2021 a seller was describing this design as \"gold rush country, 1967 summer of love, Napa Valley wines & more.\"\n\nIt came out of the 2023 Mystery Packs: a December 2023 unboxing on traderjoesgohan.com found a \"San Francisco Napa Northern California\" bag in a $2.99 pack.",
+    "references": [
+      {
+        "label": "Poshmark: No. California SFO Napa bag, Sept 2021",
+        "url": "https://poshmark.com/listing/Trader-Joes-No-California-SFO-Napa-reusable-bag-614a93e9ff83041398d7850c"
+      },
+      {
+        "label": "traderjoesgohan.com: 2023 Mystery Pack unboxing (Japanese), Dec 2023",
+        "url": "https://traderjoesgohan.com/trader-joes-shopping-tote-mystery-pack-2023/"
+      }
+    ]
   },
   {
     "id": "ca-socal",
@@ -137,6 +184,7 @@
     "type": "state",
     "state": "California",
     "stateCode": "CA",
+    "description": "Southern California tote: an avocado mural on a brick wall below Sunset Boulevard on the front, a roll call of beach and surf-spot names on the back, and a grid of freeway shields on the underside.",
     "region": "Southern California",
     "design": {
       "subtitle": "Freeways & Beach Towns",
@@ -149,6 +197,7 @@
         "bottom": "The SoCal freeway grid — 101, 405, 5, 10, 110, 210, 605, 710 and friends"
       }
     },
+    "source": "https://poshmark.com/listing/Trader-JoeS-Southern-California-Reusable-Grocery-Bag-Green-Blue-6aed646c32f93428351fc0ec",
     "materials": [
       "polypropylene"
     ],
@@ -182,7 +231,18 @@
         "source": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-CA-SoCal-Green-Back-6561505b4bc655fe2eeb20d9"
       }
     ],
-    "year": 2019
+    "year": 2019,
+    "history": "No release date was found. The earliest Poshmark listing for Southern California bags dates from July 2022, though it doesn't say which design.\n\nIn November 2026 resellers began listing it as a \"2026 Mystery Reusable Bag, Southern California,\" so it appears to have been in that year's Mystery Packs. One seller described it as a \"collage design with avocados, Sunset Blvd, beach names, and freeway shields on the bottom panel.\"",
+    "references": [
+      {
+        "label": "Poshmark: Southern California bag described panel by panel, Nov 2026",
+        "url": "https://poshmark.com/listing/Trader-JoeS-Southern-California-Reusable-Grocery-Bag-Green-Blue-6aed646c32f93428351fc0ec"
+      },
+      {
+        "label": "Poshmark: \"2026 Mystery Reusable Bag, Southern California,\" Nov 2026",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-2026-Mystery-Reusable-Bag-Southern-California-6af0d8f4da3eeb142fce1a7d"
+      }
+    ]
   },
   {
     "id": "co",
@@ -190,6 +250,7 @@
     "type": "state",
     "state": "Colorado",
     "stateCode": "CO",
+    "description": "Colorado tote drawn as two trail maps: Joe's Campground, with tents, a river and an Airstream trailer, on the front, and the Joe's Summit ski runs on the back.",
     "design": {
       "subtitle": "Camp & Summit",
       "blurb": "A two-season tour of Colorado. The front sets up at Joe’s Campground — RVs by a lake, s’mores by the fire. The back climbs to Joe’s Summit, where a hand-drawn trail map lays out the ski runs. The side panels pack in Colorado road culture — bumper stickers on one side, brewery placards on the other — and the underside is a collage of national-park signs, including a delightful \"Parker Lot.\"",
@@ -219,7 +280,22 @@
       "left": "https://poshmark.com/listing/NWT-Colorado-Trader-Joes-State-Reusable-Shopping-Tote-Bag-6b1e0ccf70333f42e3d1a10f",
       "right": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-COLORADO-68bc6b22e9c77df5bb188ac7",
       "bottom": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-COLORADO-68bc6b22e9c77df5bb188ac7"
-    }
+    },
+    "history": "Colorado bags go back further than this design can be traced. One came in a December 2016 Mystery Pack, and a Hip2Save reader found another in a November 2019 pack, but neither source describes the design.\n\nThe earliest listing that seems to match this bag is a used Colorado tote \"with ski resorts etc on it,\" posted to Poshmark in November 2021. The listing doesn't show enough to be sure.",
+    "references": [
+      {
+        "label": "traderjoesgohan.com: Dec 2016 Mystery Pack unboxing (Japanese)",
+        "url": "https://traderjoesgohan.com/trader-joes-shopping-tote-mystery-pack/"
+      },
+      {
+        "label": "Hip2Save: $2.99 Mystery Bags, with reader comments on their state bags, Nov 2019",
+        "url": "https://hip2save.com/2019/11/25/trader-joes-mystery-bags-3-reusable-shopping-bags-just-2-99/"
+      },
+      {
+        "label": "Poshmark: used Colorado tote \"with ski resorts,\" Nov 2021",
+        "url": "https://poshmark.com/listing/Trader-Joes-Colorado-tote-bag-6187d52cffba94328e9d7c89"
+      }
+    ]
   },
   {
     "id": "ct",
@@ -227,11 +303,12 @@
     "type": "state",
     "state": "Connecticut",
     "stateCode": "CT",
+    "description": "Connecticut tote: a typewriter typing a Trader Joe's grocery list (ground beef, hamburger buns, ketchup) on the front and a labeled \"Anatomy of a Hamburger\" on the back.",
     "design": {
       "subtitle": "Birthplace of the Hamburger",
-      "blurb": "A five-panel ode to Connecticut, often credited as the birthplace of the hamburger (Louis’ Lunch, New Haven, 1900). The front lays out the recipe on a vintage typewriter — a nod to Mark Twain’s Hartford. The back assembles it: Trader Joe’s Anatomy of a Hamburger. The side panels carry the state’s literary heritage on one side and the Latin state motto plus a pickle on the other, and the underside flashes a Speed Limit 12 sign in striped rays.",
+      "blurb": "A five-panel ode to Connecticut, often credited as the birthplace of the hamburger (Louis’ Lunch, New Haven, 1900). The front types out a Trader Joe’s grocery list (lollipops, ground beef, hamburger buns, ketchup, nutmeg) on a vintage typewriter, ringed by mountain laurel, the state flower — a nod to Mark Twain’s Hartford. The back assembles it: Trader Joe’s Anatomy of a Hamburger. The side panels carry the state’s literary heritage on one side and the Latin state motto plus a pickle on the other, and the underside flashes a Speed Limit 12 sign in striped rays.",
       "angleCaptions": {
-        "front": "A secret-menu hamburger recipe — typed on a Hartford typewriter",
+        "front": "A Trader Joe’s grocery list — typed on a Hartford typewriter",
         "back": "Trader Joe’s Anatomy of a Hamburger — Connecticut’s most famous invention",
         "left": "Connecticut authors — Mark Twain and Harriet Beecher Stowe, both Hartford residents",
         "right": "Qui Transtulit Sustinet — Connecticut’s state motto, with a pickle",
@@ -249,7 +326,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2022
+    "year": 2019,
+    "history": "The bag dates to at least 2019. On November 25, 2019, a Hip2Save reader said her $2.99 Mystery Pack held \"Wisconsin, Connecticut, and the one with at hamburger on one side/typewriter on the other.\"\n\nThe reseller Greetings From the Past sold it for $5.25 as a six-gallon polypropylene bag. Its listing ties the hamburger to Louis Lassen of New Haven and says the typewriter side quotes Mark Twain and Harriet Beecher Stowe. It also mentions a corn side panel, and a pickle side with the state motto and \"It's not a pickle unless it bounces.\"",
+    "references": [
+      {
+        "label": "Hip2Save: $2.99 Mystery Bags, with reader comments on their state bags, Nov 2019",
+        "url": "https://hip2save.com/2019/11/25/trader-joes-mystery-bags-3-reusable-shopping-bags-just-2-99/"
+      },
+      {
+        "label": "Greetings From the Past: Trader Joe's bag from Connecticut",
+        "url": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-connecticut/"
+      }
+    ]
   },
   {
     "id": "dc",
@@ -257,6 +345,7 @@
     "type": "state",
     "state": "District of Columbia",
     "stateCode": "DC",
+    "description": "Washington, DC tote: an eagle holding a fork and knife over a \"Washington DC / Trader Joe's\" banner, with the White House and cherries on the front and a can of Senate Bean Soup on the back.",
     "design": {
       "subtitle": "The Nation’s Capital",
       "blurb": "A patriotic Washington tour. The front rolls out the cherry-blossom welcome with the White House and the District’s three-stars-and-two-bars flag. The back assembles the Great Seal, the Constitution’s preamble, and a can of Senate Bean Soup. The side panels offer up the Lincoln Memorial and DC’s colorful row houses, and the underside slaps on a \"Top Secret\" stamp — capital humor.",
@@ -282,7 +371,18 @@
     "year": 2020,
     "referencePhotoSources": {
       "back": "https://poshmark.com/listing/Trader-Joes-Washington-DC-Regional-Reusable-Grocery-Bag-6b025af7ebb1a5f5f365478a"
-    }
+    },
+    "history": "Trader Joe's has made Washington, DC bags for years, but no source ties an early one to this exact design. A December 2016 Mystery Pack unboxing on traderjoesgohan.com included a Washington DC bag; the author said it brought their DC bags to three, \"counting last year's.\" A Hip2Save reader also listed one from a November 2019 pack.\n\nThe earliest Poshmark listing found for a DC bag dates from July 2024.",
+    "references": [
+      {
+        "label": "traderjoesgohan.com: Dec 2016 Mystery Pack unboxing (Japanese)",
+        "url": "https://traderjoesgohan.com/trader-joes-shopping-tote-mystery-pack/"
+      },
+      {
+        "label": "Hip2Save: $2.99 Mystery Bags, with reader comments on their state bags, Nov 2019",
+        "url": "https://hip2save.com/2019/11/25/trader-joes-mystery-bags-3-reusable-shopping-bags-just-2-99/"
+      }
+    ]
   },
   {
     "id": "de",
@@ -290,6 +390,7 @@
     "type": "state",
     "state": "Delaware",
     "stateCode": "DE",
+    "description": "Delaware tote: a Blue Hen chicken behind \"First State\" in script on the front and a yellow diamond for \"The Diamond State\" on the back.",
     "design": {
       "subtitle": "The First State",
       "blurb": "A two-nicknames tour of Delaware. The front features the Blue Hen Chicken and \"First State\" in script — Delaware was the first colony to ratify the Constitution. The back claims its other title, \"The Diamond State,\" with a glittering diamond on coastal blue. The side panels run from the cranes of Wilmington’s port to a horseshoe crab on the Delaware shoreline, and the underside displays a vintage low-numbered \"DEL.\" plate — every digit a quiet brag.",
@@ -317,7 +418,22 @@
       "front": "https://www.ebay.com/itm/186366999080",
       "back": "https://www.ebay.com/itm/186366999080",
       "right": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-delaware/"
-    }
+    },
+    "history": "The reseller Greetings From the Past was selling this design by October 2017, when its product photos were uploaded. It listed the bag at $5.25 and named its features: the Blue Hen, an Erector Set crane, a pumpkin, \"The Diamond State,\" \"The Jewel of the Eastern Seaboard\" and a horseshoe crab.\n\nDelaware bags were in the November 2019 Mystery Packs, according to two Hip2Save readers, and Poshmark listing titles put Delaware in the 2026 packs too.",
+    "references": [
+      {
+        "label": "Greetings From the Past: Trader Joe's bag from Delaware, 2017",
+        "url": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-delaware/"
+      },
+      {
+        "label": "Hip2Save: $2.99 Mystery Bags, with reader comments on their state bags, Nov 2019",
+        "url": "https://hip2save.com/2019/11/25/trader-joes-mystery-bags-3-reusable-shopping-bags-just-2-99/"
+      },
+      {
+        "label": "Poshmark: \"2026 Mystery Reusable Bag, Delaware,\" Nov 2026",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-2026-Mystery-Reusable-Bag-Delaware-6af0ebd6970988d2b22183e1"
+      }
+    ]
   },
   {
     "id": "fl",
@@ -325,6 +441,7 @@
     "type": "state",
     "state": "Florida",
     "stateCode": "FL",
+    "description": "Florida tote: a heap of Florida wildlife (flamingo, alligator, pelican, starfish) above \"Florida Trader Joe's\" on the front, and oranges arranged into the letters TJ on turquoise on the back.",
     "design": {
       "subtitle": "The Sunshine State",
       "blurb": "A five-panel Florida vacation. The front rounds up the state’s iconic wildlife — flamingos, gators, pelicans, palms — under FLORIDA TRADER JOE’S in serif red. The back is pure citrus: oranges arranged into the TJ monogram on turquoise. The side panels grab a saltwater fish on one side and a pink hibiscus-and-surfboard scene on the other. The underside is a handwritten postcard \"down here in the sunshine state,\" addressed home to Trader Joe’s HQ in Monrovia, CA.",
@@ -354,7 +471,14 @@
       "left": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-bag-florida/",
       "right": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-bag-florida/",
       "bottom": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-bag-florida/"
-    }
+    },
+    "history": "The reseller Greetings From the Past was selling this bag by November 2016, when its product photos were uploaded. Its listing describes a front collage of \"alligator, flamingo, marlin, starfish, flying fish\" over \"from Florida Trader Joe's,\" an orange design on the back, and a six-gallon size, at $6.",
+    "references": [
+      {
+        "label": "Greetings From the Past: Trader Joe's bag from Florida, 2016",
+        "url": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-bag-florida/"
+      }
+    ]
   },
   {
     "id": "ga",
@@ -362,6 +486,7 @@
     "type": "state",
     "state": "Georgia",
     "stateCode": "GA",
+    "description": "Georgia tote: \"Georgia the Peach State\" with Cherokee roses, a peach and patchwork quilting on the front, and a list of peach dishes under Peachtree street signs on the back.",
     "design": {
       "subtitle": "the Peach State",
       "blurb": "A peach-saturated tour of Georgia. The front pairs the state name with a Cherokee rose and a peach already wearing the TJ sticker. The back is a peach taxonomy — pie, cobbler, jam, bellini, lemonade, ice cream, muffins, clafoutis, shortcake, crumble. The side panels offer a Georgia waterfall with patchwork quilting on one side and a hand-lettered cold-brew peach tea recipe on the other, and the underside is a vintage \"COOKY·BTR\" Peach State license plate.",
@@ -388,7 +513,18 @@
     "referencePhotoSources": {
       "front": "https://www.ebay.com/itm/880096646575",
       "back": "https://www.ebay.com/itm/880096646575"
-    }
+    },
+    "history": "The statewide Georgia bag, newer than the Atlanta ticket-stub design. The earliest listings found date from November 2024, when a Poshmark seller called it \"Limited edition.\" A December 2024 listing titled \"Georgia Mystery Bag\" suggests it came in the 2024 Mystery Packs.",
+    "references": [
+      {
+        "label": "Poshmark: Georgia bag, \"Limited edition,\" Nov 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-reusable-bag-Georgia-New-Limited-edition-673dec4815460001340bb00d"
+      },
+      {
+        "label": "Poshmark: Georgia Mystery Bag, Dec 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-Georgia-Mystery-Bag-NWT-675e7007142ad470c2c4d2a6"
+      }
+    ]
   },
   {
     "id": "ga-atlanta",
@@ -428,7 +564,26 @@
     "materials": [
       "polypropylene"
     ],
-    "retired": true
+    "retired": true,
+    "history": "The Atlanta bag was out by late 2016. The reseller Greetings From the Past uploaded its product photos in November 2016, and a December 2016 Mystery Pack unboxing on traderjoesgohan.com found one, noting that its front and back are the same.\n\nIt came around again in the November 2019 Mystery Packs: one Poshmark seller listed \"Atlanta, Texas, and Nevada bags\" as \"Limited edition state bags from the November 2019 mystery bags!\" Earlier that year another seller had already called it \"hard to find.\"",
+    "references": [
+      {
+        "label": "Greetings From the Past: Trader Joe's bag from Atlanta, 2016",
+        "url": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-atlanta/"
+      },
+      {
+        "label": "traderjoesgohan.com: Dec 2016 Mystery Pack unboxing (Japanese)",
+        "url": "https://traderjoesgohan.com/trader-joes-shopping-tote-mystery-pack/"
+      },
+      {
+        "label": "Poshmark: \"Atlanta (hard to find)\" bag, Aug 2019",
+        "url": "https://poshmark.com/listing/Atlanta-hard-to-find-Trader-Joes-Reusable-Shopping-Bag-NWT-RARE-5d567e7f79df27b13498b92d"
+      },
+      {
+        "label": "Poshmark: Atlanta, Texas and Nevada bags from the Nov 2019 Mystery Packs",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-rare-totes-from-mystery-bag-5ddda0fa29f03033b67a081b"
+      }
+    ]
   },
   {
     "id": "id",
@@ -436,6 +591,7 @@
     "type": "state",
     "state": "Idaho",
     "stateCode": "ID",
+    "description": "Idaho tote: the front is printed like a \"U.S. No. 1 Certified Idaho Potatoes\" sack over the state outline, and the back shows a mountain bluebird, a trout and \"It's pronounced Boy-see.\"",
     "design": {
       "subtitle": "The Gem State",
       "blurb": "A five-panel spud-and-gem tour of Idaho. The front is a vintage Idaho potato sack — \"U.S. No. 1 Certified\" — anchored by the state outline and a Syringa bloom. The back assembles the state seal, a salmon, the mountain bluebird, and a \"BOY-SEE!\" pronunciation lesson. The side panels offer a Gem State menu (huckleberry pie, finger steaks, ice cream potato) on one side and a verse from the state song among huckleberry sprigs and Sawtooth Forest road signs on the other. The underside maps every way to dress a potato.",
@@ -458,7 +614,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2023
+    "year": 2023,
+    "history": "No release date was found. The earliest matching listing is from December 2024, when a Poshmark seller offered the potato-sack bag new with tags for $10, describing it as a six-gallon polypropylene bag made in Vietnam.",
+    "references": [
+      {
+        "label": "Poshmark: Idaho bag new with tags, $10, Dec 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-Idaho-Reusable-Shopping-Tote-Bag-674fe63c5801230e944cfaaa"
+      }
+    ]
   },
   {
     "id": "il-chicago",
@@ -466,6 +629,7 @@
     "type": "state",
     "state": "Illinois",
     "stateCode": "IL",
+    "description": "Chicago tote on a newsprint background: the skyline above \"Chicago, Your Neighborhood Grocery Store\" on the front, and vintage cars and a crowd in old-fashioned dress below a tightrope act on the back.",
     "region": "Chicago",
     "design": {
       "subtitle": "The Windy City",
@@ -489,7 +653,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2016
+    "year": 2016,
+    "history": "The Chicago bag was out by late 2016: the reseller Greetings From the Past uploaded photos of this design, skyline front and 1920s street scene, in November and December 2016.\n\nIt came back in the 2023 Mystery Packs. Eat This, Not That! reported in December 2023 that one Redditor's $2.99 pack held bags for \"Chicago, Virginia and Louisiana.\"",
+    "references": [
+      {
+        "label": "Greetings From the Past: Trader Joe's bag from Chicago, 2016",
+        "url": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-chicago/"
+      },
+      {
+        "label": "Eat This, Not That!: TJ's 2023 Mystery Bags, Dec 1, 2023",
+        "url": "https://www.eatthis.com/trader-joes-mystery-bags-2023/"
+      }
+    ]
   },
   {
     "id": "in",
@@ -497,6 +672,7 @@
     "type": "state",
     "state": "Indiana",
     "stateCode": "IN",
+    "description": "Indiana tote: a vintage race car numbered 67 under \"Trader Joe's Indiana\" and lines from \"On the Banks of the Wabash\" on the front, and peonies in a can of corn on the back.",
     "design": {
       "subtitle": "The Crossroads of America",
       "blurb": "A five-panel Indiana road trip. The front races up with the Indy 500 — Trader Joe’s INDIANA over an open-wheel racer, with a verse from \"On the Banks of the Wabash\" and a quiet \"is that a parking space?\" aside. The back arranges peonies (the state flower) around a can of Joe’s Best Sweet Corn and a Hoagy Carmichael portrait. The side panels run from Hoosier basketball to a TJ Chocolate Egg Cream. The underside settles on a cardinal in a winter branch and Kurt Vonnegut’s three syllables: \"So it goes.\"",
@@ -519,7 +695,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2020
+    "year": 2020,
+    "history": "The Indiana bag was in Indiana stores by December 2020. On December 10, 2020, a Redditor in r/Vonnegut posted the Kurt Vonnegut quote \"Found on the bottom of the 'Indiana' themed reusable bags from Trader Joe's\" and offered to pick some up for fans \"not in Indiana or too far from the few Trader Joe's in the state.\"",
+    "references": [
+      {
+        "label": "Reddit r/Vonnegut: Vonnegut on the bottom of the Indiana bag, Dec 2020",
+        "url": "https://www.reddit.com/r/Vonnegut/comments/kaoiah/found_on_the_bottom_of_the_indiana_themed/"
+      }
+    ]
   },
   {
     "id": "ky",
@@ -527,6 +710,7 @@
     "type": "state",
     "state": "Kentucky",
     "stateCode": "KY",
+    "description": "Kentucky tote: a Victorian woman playing a fiddle with a cardinal and goldenrod under \"Kentucky the Bluegrass State\" on the front, and \"Off to the Races\" with a horse asking for a mint julep on the back.",
     "design": {
       "subtitle": "the Bluegrass State",
       "blurb": "A five-panel Kentucky day. The front pairs a Victorian fiddler with \"Kentucky the Bluegrass State,\" the cardinal, and goldenrod. The back is Derby Day — \"Off to the Races,\" horseshoes, mint juleps, and a horse politely requesting one. The side panels offer Joe’s Kentucky Hot Brown recipe on one side and a fancy-hatted derby crowd (rabbit jockey included) on the other. The underside racks a Trader Joe’s bourbon barrel — distilled in the state of bluegrass and bourbon both.",
@@ -549,7 +733,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2019
+    "year": 2019,
+    "history": "No release date was found. The earliest matching listing is from February 2022, when a Poshmark seller offered the fiddler-and-Derby bag new with tags for $14 as a six-gallon polypropylene bag.",
+    "references": [
+      {
+        "label": "Poshmark: Kentucky Bluegrass bag new with tags, $14, Feb 2022",
+        "url": "https://poshmark.com/listing/New-Trader-Joes-reusable-Bag-Tote-Kentucky-BlueGrass-Kentucky-Derry-62073d7892078600041b3f1f"
+      }
+    ]
   },
   {
     "id": "la",
@@ -557,6 +748,7 @@
     "type": "state",
     "state": "Louisiana",
     "stateCode": "LA",
+    "description": "Louisiana tote on purple: a brass horn full of crawfish under \"Trader Joe's Louisiana\" on the front, and a bell pepper, onion and celery floating over the bayou on the back.",
     "design": {
       "subtitle": "The Pelican State",
       "blurb": "A five-panel Louisiana spread. The front centers Trader Joe’s LOUISIANA on Mardi Gras purple, with a brass tuba and a pile of crawfish. The back composes the Cajun-Creole holy trinity — bell pepper, onion, celery — as a celestial still life over a starlit bayou. The side panels run from Pelican State imagery (magnolia, football, the namesake bird) to a Fearless Flyer crawfish-boil spread with corn and lemon. The underside drifts through a bayou swamp with the \"BAYOU STATE\" boat moored among the moss-draped trees.",
@@ -579,7 +771,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2019
+    "year": 2019,
+    "history": "No release date was found. The bag was in the 2023 Mystery Packs: Eat This, Not That! reported that fans \"loved the depiction of crawfish inside brass instruments,\" and one wrote, \"I want to keep the Louisiana one for myself.\"\n\nIt turned up again in the 2026 packs, where a traderjoesgohan.com reviewer pulled it twice and described the onion, celery and bell pepper of Cajun cooking on the back.",
+    "references": [
+      {
+        "label": "Eat This, Not That!: TJ's 2023 Mystery Bags, Dec 1, 2023",
+        "url": "https://www.eatthis.com/trader-joes-mystery-bags-2023/"
+      },
+      {
+        "label": "traderjoesgohan.com: 2026 Mystery Pack review (Japanese), Dec 2026",
+        "url": "https://traderjoesgohan.com/trader-joes-mystery-bag-pack-2026/"
+      }
+    ]
   },
   {
     "id": "ma-boston",
@@ -587,12 +790,13 @@
     "type": "state",
     "state": "Massachusetts",
     "stateCode": "MA",
+    "description": "Boston tote: a collage of city landmarks and a row of colored subway cars above \"Boston\" on the front, and a lobster pot, corn, a bicycle and an \"Entering Trader Joe's, Est. 1967\" sign on the back.",
     "region": "Boston",
     "design": {
       "subtitle": "Beantown",
-      "blurb": "A five-panel postcard from Boston. The front lays out the city skyline — Hancock Tower, Custom House Tower — with the famous rainbow T line snaking along the bottom. The back tilts into New England summer: a bicycle by a picket fence, a lobster escaping a barrel, corn on the ground, \"Entering Trader Joe’s Est. 1967.\" The side panels run from a \"Brie, Beer & football for Boston\" trio to a Cape Cod harbor scene with sailboats and a lighthouse. The underside drops the address: traderjoes.com, Massachusetts.",
+      "blurb": "A five-panel postcard from Boston. The front stacks up the skyline — the Prudential Tower (topped with a fork and spoon), the State House dome, the Old State House, the Custom House clock tower, the Zakim Bridge, and a whisk standing in as a skyscraper — with the colored T trains running along the bottom. The back tilts into New England summer: a bicycle by a picket fence, a lobster escaping a barrel, corn on the ground, \"Entering Trader Joe’s Est. 1967.\" The side panels run from a \"Brie, Beer & football for Boston\" trio to a Cape Cod harbor scene with sailboats and a lighthouse. The underside drops the address: traderjoes.com, Massachusetts.",
       "angleCaptions": {
-        "front": "Boston skyline — Hancock, Custom House, and the rainbow T line",
+        "front": "Boston skyline — the Pru, State House, Old State House, Custom House, and Zakim Bridge over the T",
         "back": "New England summer — bicycle, picket fence, lobster, and corn",
         "left": "Brie, Beer & football for Boston — TJ’s Bs trio",
         "right": "Cape Cod harbor — sailboats, lighthouse, glass jug",
@@ -610,7 +814,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2016
+    "year": 2016,
+    "history": "The Boston bag was out by January 2017, when the reseller Greetings From the Past uploaded photos of it, including the \"Trader Joe's Massachusetts\" underside. The shop sold it for $7.25 and named the skyline landmarks as the Massachusetts State House, the Old State House and the Leonard P. Zakim Bunker Hill Memorial Bridge.\n\nTen years on it was still in circulation: a December 2026 traderjoesgohan.com review pulled it from a 2026 Mystery Pack and noted the \"Brie, Beers for Boston\" hang tag.",
+    "references": [
+      {
+        "label": "Greetings From the Past: Trader Joe's bag from Boston, Massachusetts, 2017",
+        "url": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-boston-massachusetts/"
+      },
+      {
+        "label": "traderjoesgohan.com: 2026 Mystery Pack review (Japanese), Dec 2026",
+        "url": "https://traderjoesgohan.com/trader-joes-mystery-bag-pack-2026/"
+      }
+    ]
   },
   {
     "id": "md",
@@ -618,12 +833,13 @@
     "type": "state",
     "state": "Maryland",
     "stateCode": "MD",
+    "description": "Maryland tote: a black horse, a Baltimore oriole and black-eyed Susans on the front, and white rain boots printed with a list of crab-seasoning spices above a blue crab on the back.",
     "design": {
       "subtitle": "Crab Country",
-      "blurb": "A five-panel Maryland map. The front pairs a black racehorse — \"Did you bring the carrots?\" — with a Baltimore Oriole and a halo of black-eyed Susans, the state flower. The back is the Maryland double act: Old Bay spice tins (mustard, paprika, celery seed, bay leaf, black pepper, the rest) over a blue crab on the table. The side panels offer a can of TJ’s whole-kernel corn and a hand-lettered Maryland Fried Chicken recipe with milk gravy. The underside flies the state flag — Calvert and Crossland coats of arms in checker and cross.",
+      "blurb": "A five-panel Maryland map. The front pairs a black racehorse — \"Did you bring the sunscreen?\" — with a Baltimore Oriole and a halo of black-eyed Susans, the state flower. The back is the Maryland double act: a pair of white rain boots printed with the crab-seasoning spice list (mustard, paprika, celery seed, bay leaf, black pepper, the rest) standing over a blue crab. The side panels offer a can of TJ’s whole-kernel corn and a hand-lettered Maryland Fried Chicken recipe with milk gravy. The underside flies the state flag — Calvert and Crossland coats of arms in checker and cross.",
       "angleCaptions": {
         "front": "Trader Joe’s Maryland — racehorse, Baltimore Oriole, and black-eyed Susans",
-        "back": "Old Bay + blue crab — Maryland’s defining flavor combination",
+        "back": "Rain boots spelled out in crab-seasoning spices, over a blue crab",
         "left": "Whole-kernel corn — black-eyed Susans around the can",
         "right": "Our Maryland Fried Chicken — recipe, milk gravy, red oven mitts",
         "bottom": "The Maryland state flag — Calvert and Crossland coats of arms"
@@ -640,7 +856,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2018
+    "year": 2018,
+    "history": "No release date was found. The earliest matching listing is from December 2020, when a Poshmark seller who said they owned 28 state and regional bags listed the Maryland bag new with tags for $8.\n\nIt came back in the 2023 Mystery Packs. Eat This, Not That! reported one Redditor's pack held \"Maryland with a crab and a horse.\"",
+    "references": [
+      {
+        "label": "Poshmark: Maryland bag new with tags, $8, Dec 2020",
+        "url": "https://poshmark.com/listing/Trader-Joes-reusable-Bag-Tote-Maryland-5fe04ad9446e59fd4a106794"
+      },
+      {
+        "label": "Eat This, Not That!: TJ's 2023 Mystery Bags, Dec 1, 2023",
+        "url": "https://www.eatthis.com/trader-joes-mystery-bags-2023/"
+      }
+    ]
   },
   {
     "id": "mi",
@@ -648,6 +875,7 @@
     "type": "state",
     "state": "Michigan",
     "stateCode": "MI",
+    "description": "Michigan tote: a hand holding cherries beside blueberries under \"Michigan\" on the front, and a moose, an owl, an old car, an onion and US 23 and M-43 road signs on the back.",
     "design": {
       "subtitle": "the Great Lakes State",
       "blurb": "A five-panel Michigan road trip. The front pairs \"Michigan\" in red brush lettering with a hand reaching down for cherries and blueberries — peak Up North fruit country. The back stitches together a roadside scene: a US 23 sign, a moose with a pasty-flour reminder, an owl asking \"who?\", and a vintage Model T. The side panels run a roll call of state nicknames — Mitten, Great Lakes, Wolverine, Motor City, Motown — and a Trader Joe’s Flour sack with another Model T. The underside lays down the state song: \"A song to thee, fair State of mine, my Michigan.\"",
@@ -670,7 +898,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2019
+    "year": 2019,
+    "history": "No release date was found. The earliest matching listing is from December 2020, when a Poshmark seller listed the Michigan bag new with tags for $8.\n\nState bags don't always stay in their state. In August 2024 a traderjoesgohan.com writer found this Michigan bag for sale at the Fort Wayne, Indiana store.",
+    "references": [
+      {
+        "label": "Poshmark: Michigan bag new with tags, $8, Dec 2020",
+        "url": "https://poshmark.com/listing/Trader-Joes-reusable-Bag-Tote-Michigan-5fe04740633cfc8dcfb6f1f7"
+      },
+      {
+        "label": "traderjoesgohan.com: Fort Wayne store visit, Michigan bag on sale (Japanese), Aug 2024",
+        "url": "https://traderjoesgohan.com/trader-joes-fort-wayne/"
+      }
+    ]
   },
   {
     "id": "mn",
@@ -678,6 +917,7 @@
     "type": "state",
     "state": "Minnesota",
     "stateCode": "MN",
+    "description": "Minnesota tote: a blue ox in falling snow with the state motto \"L'Etoile du Nord\" on the front, and a red work boot, a monarch butterfly, the state seal and a verse of the state song on the back.",
     "design": {
       "subtitle": "Land of 10,000 Lakes",
       "blurb": "A five-panel Minnesota tour, summer through winter. The front sets the state motto — L’Étoile du Nord, \"the Star of the North\" — against a giant blue ox and a flurry of snowflakes. The back composes the state seal, a work boot, and a monarch butterfly with a verse from the state song. The side panels detour into the Minnesota State Fair (every food, fried) on one side and an ice-fishing \"did you bring the hot dish?\" tableau on the other. The underside is a state welcome can: \"Come! Bring the family. Land of Ten Thousand Lakes.\"",
@@ -697,8 +937,20 @@
       "bags/locations/minnesota/bottom.png"
     ],
     "source": "https://poshmark.com/listing/Trader-Joes-Minnesota-State-Reusable-Grocery-Bag-68364371bd4ce389ce68c154",
+    "year": 2016,
     "materials": [
       "polypropylene"
+    ],
+    "history": "This design dates to at least December 2016. A traderjoesgohan.com unboxing of Mystery Packs bought that month, at $2.99 each, found the Minnesota bag in one of them; its photos show the blue ox with \"L'Etoile du Nord\" and the work boot with the state seal. The page now captions it the \"old design\" of the Minnesota bag, which suggests a newer one has since come out, though no newer design was found.\n\nIt kept circulating on resale sites, including a December 2023 Poshmark listing new with tags.",
+    "references": [
+      {
+        "label": "traderjoesgohan.com: Dec 2016 Mystery Pack unboxing (Japanese)",
+        "url": "https://traderjoesgohan.com/trader-joes-shopping-tote-mystery-pack/"
+      },
+      {
+        "label": "Poshmark: Minnesota bag new with tags, Dec 2023",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-reusable-bag-MINNESOTA-656df3f7dbb0e748d4d7e2d3"
+      }
     ]
   },
   {
@@ -707,6 +959,7 @@
     "type": "state",
     "state": "Missouri",
     "stateCode": "MO",
+    "description": "Missouri tote: square-dance calls (\"Bow to your partner,\" \"do-si-do,\" \"promenade\") around two dancers on the front, and a cowboy hat and guitar labeled \"Live Entertainment Capital of the World\" on the back.",
     "design": {
       "subtitle": "The Show-Me State",
       "blurb": "A five-panel Missouri showcase. The front teaches you to square dance in jeans and a sundress — Forward and Back, Allemande Left, Promenade, Do-Si-Do — under MISSOURI in white block letters. The back tilts toward Branson, the \"Live Entertainment Capital of the World,\" with cowboy hat, guitar, and theatrical curtains. The side panels offer a Busch Stadium hot-dog-and-baseball moment on one side and a glass pitcher of iced lemonade (\"did you just put ice in the tea?\") on the other. The underside lays out the recipe for Vanilla Bean Gooey Butter Cake — the St. Louis classic.",
@@ -729,7 +982,26 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2019
+    "year": 2019,
+    "history": "No release date was found. The earliest matching evidence is the reseller Greetings From the Past's photos of the square-dance bag, uploaded in October 2022.\n\nIt is a Mystery Pack regular. Eat This, Not That! and traderjoesgohan.com both found it in the 2023 packs, and a December 2026 traderjoesgohan.com review pulled it twice, describing the guitar, cowboy hat and bluebird on the back.",
+    "references": [
+      {
+        "label": "Greetings From the Past: Trader Joe's bag from Missouri",
+        "url": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-missouri/"
+      },
+      {
+        "label": "Eat This, Not That!: TJ's 2023 Mystery Bags, Dec 1, 2023",
+        "url": "https://www.eatthis.com/trader-joes-mystery-bags-2023/"
+      },
+      {
+        "label": "traderjoesgohan.com: 2023 Mystery Pack unboxing (Japanese), Dec 2023",
+        "url": "https://traderjoesgohan.com/trader-joes-shopping-tote-mystery-pack-2023/"
+      },
+      {
+        "label": "traderjoesgohan.com: 2026 Mystery Pack review (Japanese), Dec 2026",
+        "url": "https://traderjoesgohan.com/trader-joes-mystery-bag-pack-2026/"
+      }
+    ]
   },
   {
     "id": "nc",
@@ -737,6 +1009,7 @@
     "type": "state",
     "state": "North Carolina",
     "stateCode": "NC",
+    "description": "North Carolina tote: a woman playing the violin with a dogwood blossom in her hair against the Blue Ridge on the front, and a chalkboard barbecue menu over flames and a bottle of TJ's BBQ Sauce on the back.",
     "design": {
       "subtitle": "the Tar Heel State",
       "blurb": "A five-panel North Carolina mix. The front pairs a colonial-era figure in a tricorne hat with a dogwood blossom — the state flower. The back chalks up a Carolina BBQ menu (sweet potatoes, coleslaw, hush puppies, cornbread, sweet tea, peach cobbler, banana pudding) over green-and-white gingham, with a bottle of TJ’s BBQ Sauce on flames. The side panels strum out a bluegrass banjo with a verse from \"The Old North State\" on one side, and a stretch of Outer Banks lighthouses with a wild horse on the other. The underside is a TAR HEELS license plate, stamped \"First in Flight.\"",
@@ -763,7 +1036,18 @@
     "referencePhotoSources": {
       "front": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-north-carolina/",
       "back": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-north-carolina/"
-    }
+    },
+    "history": "The reseller Greetings From the Past was selling this bag by October 31, 2022, at $4.75. Its listing names barbecue, the Blue Ridge Mountains, lighthouses, bluegrass, dogwood, a cardinal and a \"First in Flight\" license plate on the bottom.\n\nIt came out of the 2023 Mystery Packs, according to a December 2023 traderjoesgohan.com unboxing.",
+    "references": [
+      {
+        "label": "Greetings From the Past: Trader Joe's bag from North Carolina, 2022",
+        "url": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-north-carolina/"
+      },
+      {
+        "label": "traderjoesgohan.com: 2023 Mystery Pack unboxing (Japanese), Dec 2023",
+        "url": "https://traderjoesgohan.com/trader-joes-shopping-tote-mystery-pack-2023/"
+      }
+    ]
   },
   {
     "id": "ne",
@@ -771,6 +1055,7 @@
     "type": "state",
     "state": "Nebraska",
     "stateCode": "NE",
+    "description": "Nebraska tote: corn, goldenrod, bees and antique farm machines on the front, and a big tree with \"Trader Joe's\" in its leaves and \"Planting trees is the bee's knees\" on the back.",
     "design": {
       "subtitle": "The Cornhusker State",
       "blurb": "A five-panel Nebraska prairie tour. The front rolls in with a vintage bicycle through goldenrod and corn under a NEBRASKA banner. The back is Nebraska’s gift to the calendar: Arbor Day, born here in 1872 — \"Planting trees in kindness.\" The side panels stack NEBRASKA in block letters with goldenrod sprays on one side, and a hand-of-liberty rendering of the state motto, \"Equality Before the Law,\" on the other. The underside dusts off a TJ Pony Express Fearless Flyer — Nebraska was the long middle of the line.",
@@ -793,7 +1078,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2020
+    "year": 2020,
+    "history": "No release date was found. The earliest matching listing is from December 2024, when a Poshmark seller offered the tree-side bag new with tags for $10. In November 2026 a listing titled \"Trader Joe's NEBRASKA Mystery Bag\" suggests it was in that year's Mystery Packs.",
+    "references": [
+      {
+        "label": "Poshmark: Nebraska bag new with tags, $10, Dec 2024",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-Reusable-Grocery-Tote-Bag-Nebraska-6762f08607ac55dc06e00934"
+      },
+      {
+        "label": "Poshmark: Nebraska Mystery Bag, Nov 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-NEBRASKA-Mystery-Bag-Grocery-Tote-Bag-6aeca92205ce57e9740ec8cf"
+      }
+    ]
   },
   {
     "id": "nh",
@@ -801,6 +1097,7 @@
     "type": "state",
     "state": "New Hampshire",
     "stateCode": "NH",
+    "description": "New Hampshire tote: a large red apple on the branch with \"New Hampshire\" across it on the front, and a full spray of purple lilac, the state flower, on the back.",
     "design": {
       "subtitle": "Live Free or Die",
       "blurb": "A five-panel New Hampshire autumn. The front pairs a giant red apple with \"New Hampshire\" in script — peak orchard country. The back stands the state motto \"Live Free or Die\" against purple lilacs, the state flower. The side panels drift into fall foliage — maple leaves in every shade of red and orange on one side, a quieter autumn arrangement on the other. The underside is a recipe card \"from the kitchen of Trader Joe’s\" on a bed of fallen leaves.",
@@ -823,14 +1120,25 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2022,
+    "year": 2021,
     "referencePhotoSources": {
       "front": "https://poshmark.com/listing/TRADER-JOESS-New-Hampshire-Reusable-Collectible-Tote-Bag-6b1ae9764985e862840a8ade",
       "back": "https://poshmark.com/listing/TRADER-JOESS-New-Hampshire-Reusable-Collectible-Tote-Bag-6b1ae9764985e862840a8ade",
       "left": "https://academy.groundhogapps.com/products/trader-joes-new-hampshire-reusable-shopping-bag-carry-tote/51030308/",
       "right": "https://academy.groundhogapps.com/products/trader-joes-new-hampshire-reusable-shopping-bag-carry-tote/51030308/",
       "bottom": "https://academy.groundhogapps.com/products/trader-joes-new-hampshire-reusable-shopping-bag-carry-tote/51030308/"
-    }
+    },
+    "history": "No release date or original price was found. The bag was on resale sites by September 2021, when a Poshmark seller listed it new with tags for $5, with the lilac side and a \"Live Free\" hang tag showing.\n\nIt later turned up in a Mystery Pack: a June 2024 listing offers an unopened three-bag pack of Delaware, Louisiana and New Hampshire. The listing does not say which year's pack it came from.",
+    "references": [
+      {
+        "label": "Poshmark: New Hampshire bag new with tags, $5, listed Sept 2021",
+        "url": "https://poshmark.com/listing/Trader-Joes-New-Hampshire-Reusable-Grocery-Bag-613e26bbc32ee6458d1dab39"
+      },
+      {
+        "label": "Poshmark: Mystery 3 Pack with Delaware, Louisiana and New Hampshire, listed June 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-Mystery-3-Pack-With-Delaware-Louisiana-and-New-Hampshire-665b6909b9db3a4ef3bdacc6"
+      }
+    ]
   },
   {
     "id": "nj",
@@ -838,6 +1146,7 @@
     "type": "state",
     "state": "New Jersey",
     "stateCode": "NJ",
+    "description": "New Jersey tote: \"Greetings from\" big postcard letters NJ, filled with a boardwalk roller coaster and a bowling alley, on the front, and a jukebox of pun song titles like \"Corn to Run\" and \"Livin' on a Pear\" on the back.",
     "design": {
       "subtitle": "The Garden State",
       "blurb": "A five-panel Jersey day trip. The front sends a postcard from the Shore — a \"Greetings from\" boardwalk with a roller coaster and bowling lanes. The back parks at a Jersey diner menu, late-night classics in diner type. The side panels carry \"New Jersey\" in red script on one side and TRADER JOE’S in stacked red block letters on the other. The underside marks the moment every Jersey trip really begins: TURNPIKE ENTRANCE, arrow east.",
@@ -860,7 +1169,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2022
+    "year": 2016,
+    "history": "The design dates to at least 2016. In November 2016 the reseller Greetings From the Past was already selling it as \"Trader Joe's Bag from New Jersey,\" a six-gallon polypropylene bag \"with Jukebox showing your favorite tunes,\" about 11.75 by 16.25 inches. Its product photo shows the same \"Greetings from\" boardwalk front.\n\nThe bag kept circulating secondhand: a Poshmark seller listed one new for $14 in April 2020.",
+    "references": [
+      {
+        "label": "Greetings From the Past: Trader Joe's bag from New Jersey, Nov 2016",
+        "url": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-new-jersey/"
+      },
+      {
+        "label": "Poshmark: New Jersey tote listed new, $14, Apr 2020",
+        "url": "https://poshmark.com/listing/Trader-Joes-New-Jersey-Reusable-Shopping-Tote-Bag-5e97a9ce800f6486d5377e05"
+      }
+    ]
   },
   {
     "id": "nm",
@@ -868,6 +1188,7 @@
     "type": "state",
     "state": "New Mexico",
     "stateCode": "NM",
+    "description": "New Mexico tote: a hand with turquoise jewelry pointing to a green chile on the front, and hot-air balloons under \"Land of Enchantment,\" one carrying a can of fire-roasted green chile, on the back.",
     "design": {
       "subtitle": "Land of Enchantment",
       "blurb": "A five-panel New Mexico sunburst. The front pairs a hand holding a giant green chile — wrist wearing a TJ bracelet — with \"New Mexico\" in red script. The back floats up an Albuquerque-style hot-air balloon under \"Land of Enchantment,\" flanked by two jars of TJ green chile sauce. The side panels run adobe pueblos with a Whole Kernel Corn can on one side and a ristra of red chiles with migrating monarchs on the other. The underside flies the New Mexico flag — the Zia sun in red on yellow.",
@@ -890,7 +1211,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2024
+    "year": 2019,
+    "history": "The green-chile design has been around since at least January 2019, when a Poshmark seller listed it new with tags for $8 as a six-gallon polypropylene bag.\n\nA September 2020 listing describes it as the \"Land of Enchantment\" bag and lists Albuquerque, Santa Fe, Taos and Las Cruces in its tags.",
+    "references": [
+      {
+        "label": "Poshmark: New Mexico bag new with tags, $8, listed Jan 2019",
+        "url": "https://poshmark.com/listing/Trader-Joes-New-Mexico-Reusable-Bag-5c2e8f31a5d7c63208373709"
+      },
+      {
+        "label": "Poshmark: New Mexico grocery bag, $6, listed Sept 2020",
+        "url": "https://poshmark.com/listing/New-Mexico-Trader-Joes-Grocery-Bag-5f6915a37ec30c8e98c16a90"
+      }
+    ]
   },
   {
     "id": "nv",
@@ -898,6 +1230,7 @@
     "type": "state",
     "state": "Nevada",
     "stateCode": "NV",
+    "description": "Nevada tote: a woman in bunny ears riding a bicycle down a desert highway with red balloons on the front, and a casino-style \"TJ Nevada 1967\" marquee arrow with dice and cherries on the back.",
     "design": {
       "subtitle": "The Silver State",
       "blurb": "A five-panel Nevada road trip. The front sets a TRADER JOE’S NEVADA scene — cyclist on a desert highway, longhorn skull, prickly pear, canyon walls. The back lights up Vegas: T.J. NEVADA in slot-machine font, 777 jackpot, cherries, dice, and 1967. The side panels split between an Old West cowboy and a roadrunner-meets-sagebrush vignette — two Nevadas in one bag. The underside posts the Area 51 sign: RESTRICTED AREA · NO TRESPASSING · PHOTOGRAPHY IS PROHIBITED, with a green friend peeking around the edge.",
@@ -920,7 +1253,22 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2021
+    "year": 2021,
+    "history": "This is the newer of the two Nevada bags in this catalog. Amazon first listed it on September 18, 2021, under the title \"2021 DESIGN Trader Joe's BAG Nevada,\" and a Poshmark seller in November 2021 called it the \"NEW 2021 Design.\"\n\nBy January 2023 it was coming out of Mystery Packs: one seller explained they had \"purchased too many of the mystery packs over the last few years\" and had a spare Nevada bag.",
+    "references": [
+      {
+        "label": "Amazon: 2021 Design Nevada bag, first available Sept 18, 2021",
+        "url": "https://www.amazon.com/DESIGN-Trader-Nevada-reusable-Shopping/dp/B09GMMWBZN"
+      },
+      {
+        "label": "Poshmark: \"NEW 2021 Design\" Nevada bag, listed Nov 2021",
+        "url": "https://poshmark.com/listing/AWESOME-NEW-2021-Design-Nevada-Trader-Joes-Reusable-bag-tote-6193e604d872b40e298acca7"
+      },
+      {
+        "label": "Poshmark: spare Nevada bag from Mystery Packs, Jan 2023",
+        "url": "https://poshmark.com/listing/Nevada-Trader-Joes-Reusable-ShoppingBag-NWT-Las-Vegas-Bag-63c10bdfb635f861158d7e7c"
+      }
+    ]
   },
   {
     "id": "nv-poker-chips",
@@ -951,7 +1299,18 @@
       "polypropylene"
     ],
     "year": 2016,
-    "retired": true
+    "retired": true,
+    "history": "The older Nevada bag. Amazon's listing for it was first available on December 7, 2016, and the listing now calls it \"RETIRED.\" The newer Nevada design appeared in 2021.\n\nResellers price it as a rarity. A November 2023 Poshmark listing asked $68 for one new with tags, calling it a \"Rare Limited Edition\" six-gallon bag.",
+    "references": [
+      {
+        "label": "Amazon: retired Nevada tote, first available Dec 7, 2016",
+        "url": "https://www.amazon.com/dp/B01BIFZX6G"
+      },
+      {
+        "label": "Poshmark: casino-chip Nevada bag, $68, Nov 2023",
+        "url": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-NV-Casino-Chip-65613ff052eee17c6c1e80a8"
+      }
+    ]
   },
   {
     "id": "ny",
@@ -959,6 +1318,7 @@
     "type": "state",
     "state": "New York",
     "stateCode": "NY",
+    "description": "New York tote: a cut-paper collage of Manhattan towers (Empire State, Chrysler, Flatiron) with a cupcake and \"I love TJ's\" on orange on the front, and the Brooklyn Bridge on the back.",
     "design": {
       "subtitle": "The Empire State",
       "blurb": "A five-panel New York omnibus. The front layers NYC skyline silhouettes with a Magnolia-style cupcake, a wine bottle, and \"I ♥ TJ’s\" stickers. The back stands the Brooklyn Bridge against TRADER JOE’S in vertical green. The side panels pair the Queens Unisphere with a TJ elephant-and-peanuts vignette — two different state-fair Sundays. The underside lifts a Trader Joe’s parody of \"The New Colossus\" — \"Give me your tasty, your scrumptious, your huddled mint and limb-craving to breathe free…\"",
@@ -981,7 +1341,14 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2024
+    "year": 2023,
+    "history": "The earliest dated sighting is a Poshmark listing from December 1, 2023, titled \"Trader Joe's mystery tote bag - New York Tote Bag,\" new with tags for $15. That points to the 2023 Mystery Packs. No earlier release date was found.",
+    "references": [
+      {
+        "label": "Poshmark: New York bag from a Mystery Pack, $15, Dec 2023",
+        "url": "https://poshmark.com/listing/Trader-Joes-mystery-tote-bag-New-York-Tote-Bag-656a4ae6fb7304d88bc1d48c"
+      }
+    ]
   },
   {
     "id": "oh",
@@ -989,6 +1356,7 @@
     "type": "state",
     "state": "Ohio",
     "stateCode": "OH",
+    "description": "Ohio tote: a Trader Joe's airship over tomatoes, carrots and a cheering crowd on the front, and a biplane, kites and \"The Birthplace of Aviation\" on the back.",
     "design": {
       "subtitle": "the Buckeye State",
       "blurb": "A five-panel Ohio mixtape. The front sets a Trader Joe’s UFO above an orchard of apples — Johnny Appleseed country with a wink. The back lifts a Wright Brothers airplane with athletes mid-motion — Ohio, the birthplace of aviation. The side panels stack OHIO in vertical letters with one cardinal on one side, and the rock-and-roll cardinal mid-strum on the other — \"Let’s Rock,\" the Cleveland Rock and Roll Hall salute. The underside scripts \"the Buckeye State\" over buckeye nuts and leaves.",
@@ -1018,7 +1386,14 @@
       "left": "https://www.mercari.com/us/item/m83574903959/",
       "right": "https://www.mercari.com/us/item/m83574903959/",
       "bottom": "https://www.mercari.com/us/item/m83574903959/"
-    }
+    },
+    "history": "No release date was found. The earliest dated listing is from March 2022, when a Poshmark seller offered it new with tags for $8 and gave its size as six gallons, about 16.5 by 11.5 by 7 inches.",
+    "references": [
+      {
+        "label": "Poshmark: Ohio bag new with tags, $8, Mar 2022",
+        "url": "https://poshmark.com/listing/New-Ohio-Theme-Trader-Joes-Shopping-Bag-Tote-6221d24effba940aacdb7ef5"
+      }
+    ]
   },
   {
     "id": "ok",
@@ -1026,6 +1401,7 @@
     "type": "state",
     "state": "Oklahoma",
     "stateCode": "OK",
+    "description": "Oklahoma tote: a blooming Eastern redbud, the state tree, on the front, and \"Oklahoma's State Meal\" (fried okra, cornbread, barbecue pork, pecan pie and more) around a guitar on the back.",
     "design": {
       "subtitle": "The Sooner State",
       "blurb": "A five-panel Oklahoma trip. The front blooms with the Eastern Redbud — the state tree, adopted as a state emblem in 1937. The back lays out Oklahoma’s State Meal (yes, the state has one): fried okra, biscuits and gravy, sausage, grits, corn, strawberries. The side panels feature sunflowers and a \"Sooner Suntan\" on one side, and a geography lesson on the other — Oklahoma smack-dab between the Great Plains and the Ozark Plateau. The underside lands an airmail postcard fact: Oklahoma has the world’s longest continually-burning light bulbs.",
@@ -1037,6 +1413,7 @@
         "bottom": "Airmail-postcard state map: light bulbs, Black Mesa, the Ozarks, Sooners, and the Trail of Tears labeled across the state"
       }
     },
+    "source": "https://poshmark.com/listing/Trader-Joes-Oklahoma-Reusable-Bag-672fbeb61ce666f33ab15d23",
     "variants": [
       {
         "id": "regular",
@@ -1048,7 +1425,7 @@
           "bags/locations/oklahoma/right.png",
           "bags/locations/oklahoma/bottom.png"
         ],
-        "source": "https://www.mercari.com/us/item/m83574903959/",
+        "source": "https://poshmark.com/listing/Trader-Joes-Oklahoma-Reusable-Bag-672fbeb61ce666f33ab15d23",
         "referencePhotoSources": {
           "bottom": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Oklahomans-Trail-of-Tears-672c02e69d05c419cb30b12a"
         },
@@ -1078,7 +1455,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2024
+    "year": 2024,
+    "history": "A small pennant on the front reads \"Trader Joe's est. in Oklahoma 2016.\" The earliest resale listings found all date from November 2024, when the bag came out of that year's Mystery Packs. A November 2024 Poshmark seller listed it new with tags for $10.\n\nA misprint turned up in the same packs: some bags spell the state bird \"Scissor-tailed Flycatcer,\" and resellers listed them as rare from January 2025.",
+    "references": [
+      {
+        "label": "Poshmark: Oklahoma bag new with tags, $10, Nov 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-Oklahoma-Reusable-Bag-672fbeb61ce666f33ab15d23"
+      },
+      {
+        "label": "Poshmark: \"RARE\" misspelled Oklahoma Mystery Bag, Jan 2025",
+        "url": "https://poshmark.com/listing/RARE-Trader-Joe-Mystery-Bag-OK-Misspelled-67771eeccf86b18c2ac571bb"
+      }
+    ]
   },
   {
     "id": "or-portland",
@@ -1086,6 +1474,7 @@
     "type": "state",
     "state": "Oregon",
     "stateCode": "OR",
+    "description": "Portland tote styled as torn street posters: a man with an umbrella under \"Rain or Shine PDX\" on the front, and gig flyers for \"Live at the Canned Corn\" with \"Keep Trader Joe's Weird\" on the back.",
     "region": "Portland (PDX)",
     "design": {
       "subtitle": "Keep Portland Weird",
@@ -1109,14 +1498,29 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2022,
+    "year": 2019,
     "referencePhotoSources": {
       "front": "https://poshmark.com/listing/NWT-Trader-Joes-2026-Mystery-Reusable-Bag-Portland-Oregon-6b1c975670333f55afc2025c",
       "back": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-Portland-Oregon-PDX-691485169f19e24677c7240f",
       "left": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-Portland-Oregon-PDX-691485169f19e24677c7240f",
       "right": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-Portland-Oregon-PDX-691485169f19e24677c7240f",
       "bottom": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-Portland-Oregon-PDX-691485169f19e24677c7240f"
-    }
+    },
+    "history": "The Portland bag dates to at least January 2019, when a Poshmark seller listed it brand new for $5 as a six-gallon polypropylene bag, 16.5 inches tall.\n\nBy 2023 resellers were charging more. A February 2023 seller asked $8 and explained that \"TJ bags have become extremely difficult to find and purchase.\" A December 2026 listing title calls it a 2026 Mystery Pack bag.",
+    "references": [
+      {
+        "label": "Poshmark: Portland bag brand new, $5, listed Jan 2019",
+        "url": "https://poshmark.com/listing/Brand-NEW-Portland-Trader-Joes-Reusable-Bag-5c37b4a8baebf64b3193d320"
+      },
+      {
+        "label": "Poshmark: Portland \"Keep it weird\" bag, $8, Feb 2023",
+        "url": "https://poshmark.com/listing/Trader-Joes-Portland-Or-reusable-shopping-tote-bag-NWT-Keep-it-weird-63fda289849fc271ab25a65d"
+      },
+      {
+        "label": "Poshmark: \"2026 Mystery\" Portland bag, Dec 2026",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-2026-Mystery-Reusable-Bag-Portland-Oregon-6b1c975670333f55afc2025c"
+      }
+    ]
   },
   {
     "id": "pa-philadelphia",
@@ -1124,6 +1528,7 @@
     "type": "state",
     "state": "Pennsylvania",
     "stateCode": "PA",
+    "description": "Philadelphia tote on a kraft-paper background: \"Philadelphia\" in tall red letters ending in the Liberty Bell on the front, and red icons of the city, including a soft pretzel, a parking meter and the Betsy Ross flag, on the back.",
     "region": "Philadelphia",
     "design": {
       "subtitle": "The City of Brotherly Love",
@@ -1147,7 +1552,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2024
+    "year": 2019,
+    "history": "The Philadelphia bag was on resale sites by November 2019, when a Poshmark seller listed it new with tags for $7, with a \"PHL\" hang tag. A July 2020 listing describes it as a six-gallon polypropylene bag.",
+    "references": [
+      {
+        "label": "Poshmark: Philadelphia tote new with tags, $7, Nov 2019",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-Philadelphia-Tote-Bag-5dd6210cffc2d47ccf685387"
+      },
+      {
+        "label": "Poshmark: Philadelphia PHL bag, 6 gallons, July 2020",
+        "url": "https://poshmark.com/listing/Trader-Joes-Philadelphia-Reusable-Grocery-Bag-5f00e8482a1effece8855c61"
+      }
+    ]
   },
   {
     "id": "ri",
@@ -1155,6 +1571,7 @@
     "type": "state",
     "state": "Rhode Island",
     "stateCode": "RI",
+    "description": "Rhode Island tote: a lighthouse, a bridge strung with lights and a sailboat numbered \"TJ 401\" on the front, and a Gilded Age mansion under a \"Coffee Milk\" sign on the back.",
     "design": {
       "subtitle": "The Ocean State",
       "blurb": "A five-panel sail through Rhode Island. The front frames Trader Joe’s between the Newport Pell Bridge, a striped lighthouse, and a sailboat — peak Ocean State waterfront. The back centers the Providence State House dome under a COFFEE MILK banner (yes, Rhode Island has an official state drink). The side panels carry Newport Gilded Age mansions with a Rhode Island Red rooster on one side, and a biplane-over-bridge scene on the other. The underside sails over Block Island.",
@@ -1177,11 +1594,26 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2022,
+    "year": 2021,
     "referencePhotoSources": {
       "front": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-rhode-island/",
       "back": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-rhode-island/"
-    }
+    },
+    "history": "The Rhode Island bag was being resold by May 2021. A November 2022 reseller listing names the landmarks on it: the Breakers, the Newport Bridge, Point Judith Lighthouse, a Block Island map, cliff swallows and coffee milk. It gives the size as six gallons, 11.75 by 16.25 inches.\n\nIt came back in the 2024 Mystery Packs, judging by a November 2024 listing titled \"Trader Joe's Mystery Bag STATE of RHODE ISLAND.\"",
+    "references": [
+      {
+        "label": "Poshmark: Rhode Island bag, $10, May 2021",
+        "url": "https://poshmark.com/listing/Rhode-Island-Trader-Joes-reusable-shopping-bag-60b12952efd0e4396a1a9d74"
+      },
+      {
+        "label": "Greetings From the Past: Rhode Island bag and its landmarks, Nov 2022",
+        "url": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-rhode-island/"
+      },
+      {
+        "label": "Poshmark: Rhode Island Mystery Bag, Nov 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-Mystery-Bag-STATE-of-RHODE-ISLAND-Reuseable-NEW-Unopened-67324c66fedc5c631c79f847"
+      }
+    ]
   },
   {
     "id": "sc",
@@ -1189,6 +1621,7 @@
     "type": "state",
     "state": "South Carolina",
     "stateCode": "SC",
+    "description": "South Carolina tote: shrimp, sausage and corn rising out of a black pot over a fire on the front, and a hand holding a halved peach under a peach tree with the motto \"While I breathe, I hope\" on the back.",
     "design": {
       "subtitle": "The Palmetto State",
       "blurb": "A five-panel South Carolina lowcountry tour. The front pours a Trader Joe’s cauldron full of Lowcountry-boil vegetables — corn, sausage, shrimp — under \"South Carolina\" in script on yellow gingham. The back gathers SC’s bounty: a hand holding a peach (the state is a top peach producer), a peach tree with cardinals, butterflies, and a hot-air balloon. The side panels mix coastal carnival — Ferris wheel, yellow Jessamine, palms — with a \"Joe’s Hot Boiled Peanuts\" panel, the state snack. The underside flies the South Carolina flag — white palmetto and crescent moon on indigo, with a sneaky little red shopping cart. This design dates to about 2017 and was reissued in the 2024 and 2026 Mystery Packs.",
@@ -1218,7 +1651,14 @@
       "left": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-south-carolina-new-design/",
       "right": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-south-carolina-new-design/",
       "bottom": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-south-carolina-new-design/"
-    }
+    },
+    "history": "In October 2017 the reseller Greetings From the Past listed this as \"Trader Joe's NEW South Carolina Reusable Bag ... Brand New Design!\" for $5.25. That suggests an earlier South Carolina bag existed. The listing names features including boiled peanuts, a Ferris wheel, the peach tree, the state motto \"While I Breathe I Hope,\" the state flag, butterflies, a hot-air balloon and a steampunk Trader Joe's helicopter.",
+    "references": [
+      {
+        "label": "Greetings From the Past: \"Brand New Design\" South Carolina bag, Oct 2017",
+        "url": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-south-carolina-new-design/"
+      }
+    ]
   },
   {
     "id": "tn",
@@ -1226,6 +1666,7 @@
     "type": "state",
     "state": "Tennessee",
     "stateCode": "TN",
+    "description": "Tennessee tote: a guitar headstock reading \"Tennessee Volunteer State\" over the Incline railway car on the front, and a guitar under a \"Beale Street\" sign with a mockingbird and a tomato on the back.",
     "design": {
       "subtitle": "the Volunteer State",
       "blurb": "A five-panel Tennessee tour from one end of the state to the other. The front pairs TRADER JOE’S TENNESSEE with a giant acoustic guitar under a \"Volunteer State\" banner, a State Route 840 shield, and a red trolley rolling across the foothills. The back drops into Memphis: a neon \"Beale Street TRADER JOE’S\" marquee glows above a heart-stamped guitar and a stiletto on the dance floor, with TENNESSEE in red script underneath. The side panels light up a vintage music-genre marquee — Country · Bluegrass · Rock and Roll · Rhythm and Gospel — on one side, and pour \"Smooth as Tennessee Whiskey\" from a barrel into a glass on the rocks on the other. The underside is a patchwork quilt: tri-star state flag, 1796 statehood, fiddle, mockingbird, and Route 840 all stitched in.",
@@ -1255,7 +1696,22 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2025
+    "year": 2025,
+    "history": "The statewide Tennessee bag was out by early April 2025: the listing behind this catalog's photos went up on Poshmark on April 4, 2025, and later asked $165. Six days later, at the April 10 grand opening of the Murfreesboro store, crew members \"gifted shoppers colorful leis and Tennessee-themed reusable bags,\" MTSU Sidelines reported, though the article doesn't show which design.\n\nIt later came out of Mystery Packs. Poshmark listings call it a Mystery Pack bag in October 2025 and again in November 2026.",
+    "references": [
+      {
+        "label": "MTSU Sidelines: Trader Joe's opens in Murfreesboro, Apr 11, 2025",
+        "url": "https://mtsusidelines.com/2025/04/11/trader-joes-marches-into-murfreesboro-with-grand-opening"
+      },
+      {
+        "label": "Poshmark: Tennessee Mystery Bag, Oct 2025",
+        "url": "https://poshmark.com/listing/Trader-Joes-Mystery-Bag-STATE-of-TENNESSEE-Reusable-Bag-NWT-68e19711ff353a2458068090"
+      },
+      {
+        "label": "Poshmark: \"2026 Mystery Reusable Bag, Tennessee,\" Nov 2026",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-2026-Mystery-Reusable-Bag-Tennessee-6af0faf44adcb3cc21e1a026"
+      }
+    ]
   },
   {
     "id": "tn-nashville",
@@ -1263,6 +1719,7 @@
     "type": "state",
     "state": "Tennessee",
     "stateCode": "TN",
+    "description": "Nashville tote: a yellow guitar with the Tennessee tri-star under \"Trader Joe's Nashville, Music City\" on the front, and a fiddler beside two chickens and a burst of flames on the back.",
     "region": "Nashville",
     "design": {
       "subtitle": "Music City",
@@ -1294,7 +1751,22 @@
       "left": "https://www.kmart.com/tjoe-1-trader-joe-s-nashville-tenn-theme-reusable/p-A081321145",
       "right": "https://www.kmart.com/tjoe-1-trader-joe-s-nashville-tenn-theme-reusable/p-A081321145",
       "bottom": "https://www.kmart.com/tjoe-1-trader-joe-s-nashville-tenn-theme-reusable/p-A081321145"
-    }
+    },
+    "history": "This bag caused a small local stir in September 2018. Trader Joe's handed it out free at the grand opening of its Germantown store in suburban Memphis, and shoppers noticed it said \"Nashville\" and \"Music City.\" The Memphis Flyer covered the mix-up and ran Trader Joe's response: \"there was no hidden message in our bag giveaway. Not every region has its own, area-specific bag (yet, anyway!).\" The company invited shoppers to trade their Nashville bags for plain Trader Joe's bags.\n\nThe bag still resells; a November 2024 Poshmark seller asked $19 for one new with tags.",
+    "references": [
+      {
+        "label": "Memphis Flyer: Nashville bags at the Germantown opening, Sept 14, 2018",
+        "url": "https://www.memphisflyer.com/trader-joes-opens-west-nashville-location-in-germantown/"
+      },
+      {
+        "label": "Memphis Flyer: \"Trader Joe's Tempest in a Tote Bag,\" Sept 17, 2018",
+        "url": "https://www.memphisflyer.com/?p=16181434"
+      },
+      {
+        "label": "Poshmark: Nashville city bag new with tags, $19, Nov 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-Nashville-TN-reusable-city-bag-672e77a8fe7e2cf53d61db99"
+      }
+    ]
   },
   {
     "id": "tx",
@@ -1302,11 +1774,12 @@
     "type": "state",
     "state": "Texas",
     "stateCode": "TX",
+    "description": "Texas tote with the same scene on both faces: a cowboy boot holding flowers, a carrot and a grapefruit half, with an armadillo, a compass star and peppers around a \"Texas\" banner.",
     "design": {
       "subtitle": "The Lone Star State",
-      "blurb": "A five-panel Texas tour, big and proud. The front and back both stamp TRADER JOE’S TEXAS with a tooled cowboy boot, saddle, and ribbon banner — the panel is so good it gets used twice. The side panels feature a salute-and-butterfly tableau on one side and a rooster-and-tree scene on the other. The underside lassos a heart over Texas red — TRADER JOE’S roped in.",
+      "blurb": "A five-panel Texas tour, big and proud. The front and back both stamp TRADER JOE’S TEXAS with a cowboy boot stuffed with flowers, a carrot and half a grapefruit, an armadillo on a compass rose, and chile peppers — the panel is so good it gets used twice. The side panels feature a salute-and-butterfly tableau on one side and a rooster-and-tree scene on the other. The underside lassos a heart over Texas red — TRADER JOE’S roped in.",
       "angleCaptions": {
-        "front": "Trader Joe’s Texas — tooled cowboy boot, saddle, and ribbon banner",
+        "front": "Trader Joe’s Texas — a grocery-filled cowboy boot, an armadillo, and a ribbon banner",
         "back": "Trader Joe’s Texas — same panel as the front, twice the Texas",
         "left": "A saluting figure with butterflies + \"Our Year Round\" label",
         "right": "Rooster, tree, and sun on Texas red",
@@ -1324,7 +1797,26 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2022
+    "year": 2022,
+    "history": "No release date was found, but the design was out by fall 2022: the reseller Greetings From the Past uploaded its product photos of this bag at the end of October 2022 and describes cowboy boots, chile peppers, longhorn cattle, spurs, the state butterfly and small mammal (the armadillo), yellow roses for “The Yellow Rose of Texas,” and a lassoed rope heart on the bottom. Texas bags came out of the 2026 Mystery Packs, and resale listings from November 2026 describe the cowboy-boot-and-armadillo design. One seller listed a Texas bag \"from the 2017 Mystery Pack Collection,\" but that listing doesn't confirm which Texas design it means.",
+    "references": [
+      {
+        "label": "Greetings From the Past: Trader Joe’s Reusable Grocery Tote Bag from Texas (photos uploaded Oct 2022)",
+        "url": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-texas/"
+      },
+      {
+        "label": "Poshmark: Texas bag \"from the 2017 Mystery Pack Collection,\" Nov 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-2017-Texas-Reusable-Bag-NWT-Mystery-Pack-6aea15f030bbec3fedbbd09f"
+      },
+      {
+        "label": "Poshmark: Texas Mystery Bag, Dec 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Texas-Mystery-Bag-6b25ca348091efd1f798fea3"
+      },
+      {
+        "label": "Poshmark: Texas Mystery Bag, Nov 2025",
+        "url": "https://poshmark.com/listing/Trader-Joes-TEXAS-Mystery-Bag-Reusable-Tote-Bag-6920b43bb6af9215a35d97e8"
+      }
+    ]
   },
   {
     "id": "ut",
@@ -1332,6 +1824,7 @@
     "type": "state",
     "state": "Utah",
     "stateCode": "UT",
+    "description": "Utah tote collage on cream: Delicate Arch, a green gelatin mold, sego lilies and a fry-sauce recipe card on the front, and a red dinosaur, an elk and an ice cream cone among big U-T-A-H letters on the back.",
     "design": {
       "subtitle": "The Beehive State",
       "blurb": "A five-panel Utah outdoors tour. The front frames Delicate Arch with UTAH in scattered red letters — Arches National Park, the Mighty Five anchor. The back swaps the arch for a giant T-Rex, because Utah’s dinosaur fossil record is unreal. The side panels chart a Great Salt Lake treasure map on one side and a hot-air balloon scene on the other. The underside gathers a canopy of colorful umbrellas — Utah arts open-air.",
@@ -1354,7 +1847,22 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2019
+    "year": 2019,
+    "history": "No release date was found. The earliest Utah listing found is a Poshmark bag from March 2025 at $12. One seller describes it as coming \"From 2025 Mystery Bag,\" a six-gallon bag made in Vietnam, and listing titles also place it in the 2026 Mystery Packs.",
+    "references": [
+      {
+        "label": "Poshmark: Utah bag, $12, Mar 2025",
+        "url": "https://poshmark.com/listing/Trader-Joes-Utah-Bag-67d048e99ceaf709e70bc02f"
+      },
+      {
+        "label": "Poshmark: Utah bag \"From 2025 Mystery Bag,\" Dec 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-From-2025-Mystery-Bag-STATE-of-UTAH-Reuse-NEW-Unopened-SHIPS-24-hrs-6b1d896bb9f4ea7fff19f2a0"
+      },
+      {
+        "label": "Poshmark: \"2026 Mystery Reusable Bag, Utah,\" Nov 2026",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-2026-Mystery-Reusable-Bag-Utah-6af0fbce8925d3e58e8a5801"
+      }
+    ]
   },
   {
     "id": "va",
@@ -1362,6 +1870,7 @@
     "type": "state",
     "state": "Virginia",
     "stateCode": "VA",
+    "description": "Virginia tote: a big Virginia ham beside a crock of Trader Joe's Mustard on the front, and an 18th-century couple under \"Trader Joe's is for Lovers\" on the back.",
     "design": {
       "subtitle": "Virginia is for Lovers",
       "blurb": "A five-panel Virginia mashup. The front hangs a Virginia ham in burlap with a 1940s-style figure pointing and a Trader Joe’s Mustard jar standing by. The back parodies the state’s most famous slogan: \"TRADER JOE’S is for LOVERS,\" painted as a Renaissance kiss. The side panels mix flowering dogwood (the state flower) with a quiet stone figure on one side, and an \"I’m in the MOO’D for love\" Whole Milk bottle on the other. The underside flies maritime signal flags with a pelican and a compass rose — Virginia’s Chesapeake naval heritage.",
@@ -1384,7 +1893,18 @@
     "materials": [
       "polypropylene"
     ],
-    "year": 2024
+    "year": 2024,
+    "history": "Every dated listing found for this bag is from November 2026 or later, and many tie it to the 2026 Mystery Packs. A November 2026 seller describes the rest of the bag: \"a cow and milk can with playful lettering\" on one side panel, \"a historical portrait with pink flowering branches\" on the other, and nautical signal flags on the bottom.",
+    "references": [
+      {
+        "label": "Poshmark: Virginia ham bag, 2026 Mystery Pack, Nov 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Virginia-Ham-Reusable-Shopping-Bag-2026-Mystery-Pack-NEW-6aee5cddebb1a55d13b8e263"
+      },
+      {
+        "label": "Poshmark: Virginia \"Is For Lovers\" bag described panel by panel, Nov 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Virginia-Grocery-Tote-Bag-Is-For-Lovers-Ham-6-Gallon-New-With-Tags-6af644f529572de039e3a75a"
+      }
+    ]
   },
   {
     "id": "wa",
@@ -1422,7 +1942,18 @@
       "left": "https://poshmark.com/listing/NWT-Washington-Trader-Joes-State-Reusable-Shopping-Tote-Bag-6afccb7bb3acded414a4ee21",
       "right": "https://www.mercari.com/us/item/m56237322925/",
       "bottom": "https://www.mercari.com/us/item/m56237322925/"
-    }
+    },
+    "history": "The earliest listing found is from November 2025, when a Poshmark seller offered the \"Evergreen State\" bag for $8. It was in the 2026 Mystery Packs: the listing behind this catalog's front photo is titled \"2026 Mystery Reusable Bag, Washington.\"",
+    "references": [
+      {
+        "label": "Poshmark: Evergreen State Washington tote, $8, Nov 2025",
+        "url": "https://poshmark.com/listing/Evergreen-State-Washington-Trader-Joes-Tote-Bag-69235f0ded788decd77f4d7f"
+      },
+      {
+        "label": "Poshmark: \"2026 Mystery Reusable Bag, Washington,\" Dec 2026",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-2026-Mystery-Reusable-Bag-Washington-6b203222ebb1a5ba11c5e96b"
+      }
+    ]
   },
   {
     "id": "wi",
@@ -1430,6 +1961,7 @@
     "type": "state",
     "state": "Wisconsin",
     "stateCode": "WI",
+    "description": "Wisconsin tote laid out as a grid of tiles: a badger, ears of corn, city names, a canoe and a milk can on the front, and a cow, a cheese wheel, beer bottles and \"Sail Lake Michigan\" on the back.",
     "design": {
       "subtitle": "America’s Dairyland",
       "blurb": "A five-panel Wisconsin quilt. The front is a patchwork roll call — badger (the state animal), corn, canoe, evergreen, Milwaukee, the state outline. The back lays out a Wisconsin county fair: cheese cubes, brats, beer, a cow, fish, a Ferris wheel, a train. The side panels go full dairy — a red-and-white Holstein hide on one side, a brown-and-white one on the other — milk’s whole genetic spectrum. The underside stamps a STATE OF WISCONSIN approval certificate: Trader Joe’s, officially approved.",
@@ -1459,7 +1991,26 @@
       "left": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-wisconsin/",
       "right": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-wisconsin/",
       "bottom": "https://www.greetingsfromthepast.com/product/trader-joes-reusable-grocery-tote-bag-from-wisconsin/"
-    }
+    },
+    "history": "No release date was found. The traderjoesgohan.com bag list shows the Wisconsin bag and notes that other states' bags, Wisconsin among them, sometimes turn up in stores outside their home state.\n\nIt was in the Mystery Packs in 2024 and again in 2026, judging by Poshmark listing titles. One November 2024 seller asked $95 for it.",
+    "references": [
+      {
+        "label": "traderjoesgohan.com: TJ's reusable bag list (Japanese)",
+        "url": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/"
+      },
+      {
+        "label": "Poshmark: Wisconsin bag, $95, Nov 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-Wisconsin-State-Reusable-Grocery-Shopping-Tote-Bag-6731029319852402400570cd"
+      },
+      {
+        "label": "Poshmark: Wisconsin Mystery Bag, Dec 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-mystery-bag-Wisconsin-674e7238d253f191df46f2ff"
+      },
+      {
+        "label": "Poshmark: \"2026 Mystery Reusable Bag, Wisconsin,\" Dec 2026",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-2026-Mystery-Reusable-Bag-Wisconsin-6b20350a9709884f82b8002e"
+      }
+    ]
   },
   {
     "id": "classic-reusable",
@@ -1518,8 +2069,13 @@
       {
         "label": "Democrat and Chronicle via Yahoo: TJ's Jewel Tone totes drop Dec. 2, 2026",
         "url": "https://shopping.yahoo.com/style/accessories/articles/trader-joes-jewel-tone-tote-111255637.html"
+      },
+      {
+        "label": "Tasting Table: how TJ's tote bags have evolved, Feb 2026",
+        "url": "https://tastingtable.com/2093998/trader-joes-tote-bags-evolution"
       }
-    ]
+    ],
+    "history": "Trader Joe's has sold reusable totes for a long time. Tasting Table says the chain's \"first tote debuted in 1977, making TJ's the first grocer to offer reusable bags to customers.\" No release date was found for the navy canvas tote, which Tasting Table describes only as having \"been sold for years.\"\n\nThe newer colors are better documented. Tasting Table dates the large evergreen canvas tote to December 2025, and the sapphire, emerald and ruby Jewel Tone version went on sale December 2, 2026, at $4.99."
   },
   {
     "id": "insulated-reusable",
@@ -2196,8 +2752,13 @@
       {
         "label": "Trader Joe’s: Mini Insulated Tote, Summer collection (item 084503), May 2026",
         "url": "https://www.traderjoes.com/home/products/pdp/mini-insulated-tote-summer-collection-084503"
+      },
+      {
+        "label": "NBC10 Philadelphia: $3.99 mini cooler bags reselling for over $100, June 10, 2024",
+        "url": "https://www.nbcphiladelphia.com/entertainment/the-scene/trader-joes-3-99-mini-cooler-bags-are-reselling-for-over-100-online/3882153/"
       }
-    ]
+    ],
+    "history": "The mini insulated tote went on sale June 4, 2024, at $3.99, in \"bright Magenta and mellow Teal,\" NBC10 Philadelphia reported. It holds 1.5 gallons and has insulated walls, a zipper top and two reinforced handles. At least one store limited shoppers to two each, and within days resellers were listing single bags on eBay for $99 and pairs on Mercari for $250.\n\nTrader Joe's kept it as a seasonal item, with new color pairs in the fall of 2024 and the spring of 2025 and a summer collection in May 2026."
   },
   {
     "id": "mini-canvas",
@@ -2206,7 +2767,7 @@
     "description": "The $2.99 canvas mini that broke TikTok in March 2024, sold out in minutes, and started reselling online for hundreds. Re-released in seasonal colorway capsules: spring pastels, Halloween, summer stripes, and holiday jewel tones.",
     "design": {
       "subtitle": "The Mini That Broke TikTok",
-      "blurb": "The tiny canvas tote that broke TikTok in March 2024. Trader Joe’s released the mini in four bright primary colors (red, yellow, green, blue) at $2.99 apiece, and within days a single viral video pulled in millions of views and turned every nearby TJ into a midweek mob scene. Bags sold out in minutes. Stores started limiting purchases per customer, and almost immediately the secondary market got out of hand: $2.99 totes were going for $50, then $100, then $200 on eBay and Depop, with one listing famously topping $900. Trader Joe’s publicly said the company does not condone reselling, but the genie was out of the bag.\n\nSince the original drop, TJ has run the mini through seasonal capsule colorways: a spring pastel set in April 2025 (pink, lavender, mint green, baby blue) that came back in March 2026, an October 2025 Halloween set (orange, black, purple, and a multi-color holiday print), a June 2026 striped summer set (pale pink, sky blue, seafoam green, desert sand), a neon lime addition to the Halloween set in September 2026, and a color-blocked Jewel Tone holiday set in December 2026 (ruby, emerald, and sapphire). Each has triggered the same buying frenzy on a smaller scale.\n\nThe bag itself is unfussy. Thick natural-canvas body with a colored print of the Trader Joe’s wordmark, a small \"TJ's\" badge, double cotton straps, sized at roughly 13 inches wide by 11 inches tall by 6 inches deep. The kind of object that absolutely should not be the most coveted thing in the store, which is exactly why it became the most coveted thing in the store."
+      "blurb": "The tiny canvas tote that hit shelves in late February 2024 and broke TikTok that March. Trader Joe’s released the mini in four bright primary colors (red, yellow, green, blue) at $2.99 apiece, and within days a single viral video pulled in millions of views and turned every nearby TJ into a midweek mob scene. Bags sold out in minutes. Stores started limiting purchases per customer, and almost immediately the secondary market got out of hand: $2.99 totes were going for $50, then $100, then $200 on eBay and Depop, with one listing famously topping $900. Trader Joe’s publicly said the company does not condone reselling, but the genie was out of the bag.\n\nSince the original drop, TJ has run the mini through seasonal capsule colorways: a spring pastel set in April 2025 (pink, lavender, mint green, baby blue) that came back in March 2026, an October 2025 Halloween set (orange, black, purple, and a multi-color holiday print), a June 2026 striped summer set (pale pink, sky blue, seafoam green, desert sand), a neon lime addition to the Halloween set in September 2026, and a color-blocked Jewel Tone holiday set in December 2026 (ruby, emerald, and sapphire). Each has triggered the same buying frenzy on a smaller scale.\n\nThe bag itself is unfussy. Thick natural-canvas body with a colored print of the Trader Joe’s wordmark, a small \"TJ's\" badge, double cotton straps, sized at roughly 13 inches wide by 11 inches tall by 6 inches deep. The kind of object that absolutely should not be the most coveted thing in the store, which is exactly why it became the most coveted thing in the store."
     },
     "source": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/",
     "year": 2024,
@@ -2385,8 +2946,17 @@
       {
         "label": "Trader Joe’s: Trick-or-Treat Mini Canvas Totes (item 081415), Sept 2026",
         "url": "https://www.traderjoes.com/home/products/pdp/trick-or-treat-mini-canvas-totes-081415"
+      },
+      {
+        "label": "Tasting Table: how TJ's tote bags have evolved, Feb 2026",
+        "url": "https://tastingtable.com/2093998/trader-joes-tote-bags-evolution"
+      },
+      {
+        "label": "traderjoesgohan.com: TJ's reusable bag list (Japanese)",
+        "url": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/"
       }
-    ]
+    ],
+    "history": "Tasting Table dates the original four-color mini canvas totes to February 2024. The chain then turned the mini into a seasonal series: a pastel set in April 2025 and four trick-or-treat totes in October 2025, followed in 2026 by striped summer minis, a returning Halloween set and jewel-tone holiday minis, all at $2.99. The traderjoesgohan.com bag list also notes a restock in December 2025."
   },
   {
     "id": "canvas-micro",
@@ -2395,7 +2965,7 @@
     "description": "A miniature of the Classic Canvas Tote, barely larger than a wallet, with the TJ's circle stamp in red. Sold as a keychain-sized accessory in three colorways: navy, green, and red trim on a cream canvas body.",
     "design": {
       "subtitle": "Keychain Canvas",
-      "blurb": "A miniature of the Classic Canvas Tote, scaled down to barely larger than a wallet. Heavy cream canvas body with contrast-colored handles, base banding, and the red Trader Joe’s circle stamp printed dead-center. Sold in three colorways with navy, green, or red trim. A zippered top closure (different from the open-top of the full-size canvas tote) and a small clip-loop ring on the side let it hook to a backpack, keychain, or larger tote. Sub-$5, sized to function more as a coin purse or AirPods case than a grocery bag. Trader Joe’s positions it as a souvenir-scale accessory rather than a working tote, the in-store keychain answer to the mini canvas frenzy of 2024."
+      "blurb": "A miniature of the Classic Canvas Tote, scaled down to barely larger than a wallet. Heavy cream canvas body with contrast-colored handles, base banding, and the red Trader Joe’s circle stamp printed dead-center. Sold in three colorways with navy, green, or red trim. A zippered top closure (different from the open top of the full-size canvas tote) holds a folded full-size reusable grocery bag inside, so the pouch carries its own backup tote. It sold for $2.99, the in-store answer to the mini canvas frenzy of 2024."
     },
     "source": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/",
     "year": 2025,
@@ -2424,6 +2994,25 @@
           }
         ]
       }
+    ],
+    "history": "The canvas micro totes went on sale around November 11, 2025, at $2.99, in red, green and blue trim, Brit + Co reported. Each zippered pouch measures about 4.5 by 3.5 inches and holds a folded full-size reusable grocery bag inside; ABC7 called the item a \"Canvas Micro Tote with a grocery bag inside.\" People quoted a Trader Joe's spokesperson saying \"each neighborhood Trader Joe's makes their own merchandising decisions,\" so not every store carried them. Tasting Table also dates the micro totes to November 2025.",
+    "references": [
+      {
+        "label": "Brit + Co: Trader Joe's micro totes hit shelves, Nov 11, 2025",
+        "url": "https://www.brit.co/trader-joes-micro-tote"
+      },
+      {
+        "label": "ABC7: Trader Joe's Canvas Micro Tote, Nov 13, 2025",
+        "url": "https://abc7news.com/post/trader-joes-micro-tote-bags-is-latest-release-grocery-store-company-mini-craze-online/18150891/"
+      },
+      {
+        "label": "People via AOL: Trader Joe's releases micro canvas totes, Nov 13, 2025",
+        "url": "https://www.aol.com/articles/trader-joes-releases-micro-canvas-213623953.html"
+      },
+      {
+        "label": "Tasting Table: how TJ's tote bags have evolved, Feb 2026",
+        "url": "https://tastingtable.com/2093998/trader-joes-tote-bags-evolution"
+      }
     ]
   },
   {
@@ -2433,7 +3022,7 @@
     "description": "A pocket-sized mesh tote that unfolds into a full red grocery bag. Sold in two reversible colorways: black exterior with red interior, or red exterior with black interior. It debuted in 2022 and returned in September 2023.",
     "design": {
       "subtitle": "Pouch with a Trick",
-      "blurb": "A pocket-sized mesh keychain pouch that unfolds into a full Trader Joe’s grocery bag. Compact, it reads as a small zippered pouch with mesh sides showing the contrasting interior fabric. Unzip the bottom, tug on the strap, and the inside unfurls into a bright red TRADER JOE’S nylon grocery bag at roughly the size of a regular shopper, with enough capacity for a real haul. Folds back into the pouch in a couple of practiced moves. Sold in two reversible colorways: black exterior with red interior, or red exterior with black interior. The kind of object that lives on a keychain for months waiting for the moment you forgot a bag. It debuted in 2022 and returned in September 2023."
+      "blurb": "A pocket-sized canvas micro tote with a trick inside: a zippered mesh pouch holding a folded nylon TRADER JOE’S grocery bag at roughly the size of a regular shopper. Pull the grocery bag out and it unfolds with enough room for a real haul, then folds back into the pouch in a couple of practiced moves. Sold in two colorways: a black micro tote with a red grocery bag, or a red micro tote with a black grocery bag. The kind of object that rides along for months waiting for the moment you forgot a bag. It debuted in 2022 and returned in September 2023."
     },
     "source": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/",
     "year": 2022,
@@ -2465,6 +3054,21 @@
         "referencePhotos": [
           "bags/standard-bags/micro-tote-with-grocery/black-red-grocery-bag.png"
         ]
+      }
+    ],
+    "history": "The micro tote \"debuted to great fanfare in 2022,\" Parade reported in September 2023, when it came back for the season at $2.99 in black and red. Each pouch holds a lightweight grocery bag. The earliest resale listing found is from October 2022, a black-and-red set offered on Poshmark for $23; the seller noted the zipper pouch fits cash, lip balm and an AirPods case. The red-outside version was on Poshmark by September 2023.",
+    "references": [
+      {
+        "label": "Parade via Yahoo: the micro tote is back, Sept 13, 2023",
+        "url": "https://www.yahoo.com/lifestyle/fan-favorite-tj-tote-sold-103100181.html"
+      },
+      {
+        "label": "Poshmark: micro tote with reusable grocery bag, $23, Oct 2022",
+        "url": "https://poshmark.com/listing/Trader-Joes-Micro-Tote-Bag-with-Reusable-Grocery-Bag-NEW-634b81aa308f0768882dbef7"
+      },
+      {
+        "label": "Poshmark: red micro tote with black grocery bag, Sept 2023",
+        "url": "https://poshmark.com/listing/Trader-Joes-Micro-Tote-Bag-Red-With-Black-Grocery-Bag-Limited-Edition-Brand-New-650b3c09d6ab5d1b9de33e26"
       }
     ]
   },
@@ -2672,6 +3276,13 @@
           "back": "https://poshmark.com/listing/Trader-Joes-Mini-Reusable-Gift-Tote-Bag-Winter-Snow-Woodland-Animals-w-Plaid-6b1ea965b75e9f0aa4bef2fb"
         }
       }
+    ],
+    "history": "Trader Joe's sells small gift bags like these every holiday season. The traderjoesgohan.com bag list shows sets from 2023, 2024 and 2025 and lists the 2026 holiday gift bags at $0.79 each, \"limited to the 2026 holiday season.\"",
+    "references": [
+      {
+        "label": "traderjoesgohan.com: TJ's reusable bag list (Japanese)",
+        "url": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/"
+      }
     ]
   },
   {
@@ -2708,7 +3319,18 @@
       "left": "https://poshmark.com/listing/Trader-Joes-Reusable-Stand-Up-Collapsible-Grocery-Shopping-Tote-Bag-NWT-6b157414f42df69b93b40725",
       "right": "https://poshmark.com/listing/69e5a31c04b36d7a2603ac41",
       "bottom": "https://poshmark.com/listing/69e5a31c04b36d7a2603ac41"
-    }
+    },
+    "history": "The collapsible tote came out in December 2024 at $3.99, with \"Greetings from Trader Joe's\" artwork in two designs, and sold out fast. Fortune found it reselling on eBay for nearly $40.",
+    "references": [
+      {
+        "label": "Fortune: TJ's $3.99 collapsible tote, Dec 4, 2024",
+        "url": "https://fortune.com/2024/12/04/trader-joes-collapsible-tote-stanley-cup/"
+      },
+      {
+        "label": "traderjoesgohan.com: TJ's reusable bag list (Japanese)",
+        "url": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/"
+      }
+    ]
   },
   {
     "id": "bottle-holder",
@@ -2727,7 +3349,7 @@
       }
     },
     "source": "https://www.spiez.com/karte?d=099745237605",
-    "year": 2023,
+    "year": 2021,
     "materials": [
       "polypropylene"
     ],
@@ -2771,6 +3393,29 @@
           "bottom": "https://poshmark.com/listing/69b3189c2c9e44d91c880969"
         }
       }
+    ],
+    "history": "The Japanese fan blog Trader Joe's Gohan reviewed this bag on October 11, 2021, reporting that Trader Joe's had just released the \"Hold The Bottles Reusable Grocery Bag\" for $1.49. The blogger described it as a large, thin waterproof bag made in Vietnam, with flimsy inner pouches for wine bottles. The blog's bag list, last updated December 2026, says it \"was around until recently\" but now seems sold out. Resellers describe it as a 7.3-gallon polypropylene bag with inner pouches; the earliest Poshmark listing found is from June 2024. No item number was found.\n\nThe smaller 6-Bottle Beverage Tote, the Wine Reusable variant, was on Poshmark by July 2022. Later listings describe it as a 6-gallon polypropylene bag made in Vietnam with straps inside to hold bottles. No release date or original price was found for it.",
+    "references": [
+      {
+        "label": "Trader Joe's Gohan: Hold The Bottles Reusable Grocery Bag review, Oct 2021",
+        "url": "https://traderjoesgohan.com/trader-joes-hold-the-bottles-reusable-grocery-bag/"
+      },
+      {
+        "label": "Trader Joe's Gohan: reusable tote and eco bag list, updated Dec 2026",
+        "url": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/"
+      },
+      {
+        "label": "Poshmark: \"Hold the Bottles Reusable Grocery Tote 7.3 Gallon Capacity,\" Jun 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-Hold-the-Bottles-Reusable-Grocery-Tote-73-Gallon-Capacity-NEW-667b16d69ceaf70242ce37f9"
+      },
+      {
+        "label": "Poshmark: \"Wine carrying bag with 6 bottle capacity,\" Jul 2022",
+        "url": "https://poshmark.com/listing/Trader-Joes-Wine-carrying-bag-with-6-bottle-capacity-62c64ef604166d6aad052495"
+      },
+      {
+        "label": "Poshmark: 6-Bottle Beverage Tote, NWT, Feb 2025",
+        "url": "https://poshmark.com/listing/212-Trader-Joes-6Bottle-Beverage-Reusable-Tote-100-Polypropylene-Bag-NWT-678967660146481a06f38d46"
+      }
     ]
   },
   {
@@ -2801,7 +3446,22 @@
       "front": "https://poshmark.com/listing/69fa8957e9c77d48cb878eb5",
       "back": "https://poshmark.com/listing/69fa8957e9c77d48cb878eb5",
       "bottom": "https://poshmark.com/listing/69fa8957e9c77d48cb878eb5"
-    }
+    },
+    "history": "Trader Joe's Gohan spotted the Washable Paper Tote Bag as a new arrival on July 13, 2022, priced at $8.99 and made in Vietnam. The blogger called it a smaller version of the Washable Paper Grocery Bag and noted that it stands up on its own even when empty. No item number was found.\n\nBy 2026 the tote was a resale item, with Poshmark sellers describing it as retired. Listings show at least brown and ivory versions.",
+    "references": [
+      {
+        "label": "Trader Joe's Gohan: Washable Paper Tote Bag, $8.99, Jul 2022",
+        "url": "https://traderjoesgohan.com/trader-joes-washable-paper-tote-bag/"
+      },
+      {
+        "label": "Poshmark: \"Washable Paper Tote Bag Ivory Large Strap Retired,\" Dec 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Washable-Paper-Tote-Bag-Ivory-Large-Strap-Retired-6b185fa009c3e34eb0a3bea9"
+      },
+      {
+        "label": "Poshmark: brown Washable Paper Tote Bag, NWT, May 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Brown-Washable-Paper-Tote-Bag-6a1baa27bd4ce328ff676c60"
+      }
+    ]
   },
   {
     "id": "washable-paper-grocery",
@@ -2837,7 +3497,30 @@
       "left": "https://poshmark.com/listing/69f26b0ae9c77de025759801",
       "right": "https://poshmark.com/listing/69f26b0ae9c77de025759801",
       "bottom": "https://poshmark.com/listing/69f26b0ae9c77de025759801"
-    }
+    },
+    "history": "Trader Joe's Gohan reviewed the Washable Paper Grocery Bag on November 23, 2020, after buying one the week before. The blogger reported a price of $4.99 and said it was made in Vietnam, looked almost like the store's regular paper grocery bag but a little smaller, and was labeled machine washable. An Amazon reseller listing for the bag shows a first-available date of December 17, 2020, and gives its capacity as 5 gallons. No item number was found.\n\nThe washable paper line predates it: in November 2019 Hip2Save reported a washable \"Supernatural Paper\" wine tote at Trader Joe's for $2.99. The Gohan bag list still described the grocery bag as a standard item when it was last updated in December 2026, while Poshmark sellers that year were listing it as discontinued.",
+    "references": [
+      {
+        "label": "Trader Joe's Gohan: Washable Paper Grocery Bag, $4.99, Nov 2020",
+        "url": "https://traderjoesgohan.com/trader-joes-washable-paper-grocery-bag/"
+      },
+      {
+        "label": "Amazon: Trader Joe's Washable Paper Grocery Reusable Bag (reseller), first available Dec 2020",
+        "url": "https://www.amazon.com/dp/B08QXBB4VQ"
+      },
+      {
+        "label": "Hip2Save: Trader Joe's \"Supernatural\" washable paper wine totes, Nov 2019",
+        "url": "https://hip2save.com/2019/11/18/trader-joes-washable-wine-totes-supernatural-paper-bags/"
+      },
+      {
+        "label": "Trader Joe's Gohan: reusable tote and eco bag list, updated Dec 2026",
+        "url": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/"
+      },
+      {
+        "label": "Poshmark: \"Reusable Washable Paper Grocery Tote Bag-Discontinued,\" Dec 2026",
+        "url": "https://poshmark.com/listing/Trader-Joess-Reusable-Washable-Paper-Grocery-Tote-BagDiscontinued-6b11e925b9dd70ece60a7b4c"
+      }
+    ]
   },
   {
     "id": "washable-paper-lunch",
@@ -2864,7 +3547,22 @@
     "referencePhotoSources": {
       "front": "https://www.ebay.com/itm/267648857998",
       "back": "https://www.ebay.com/itm/267648857998"
-    }
+    },
+    "history": "No release date, price or item number was found from a dated source. Trader Joe's Gohan's bag list says the lunch bag does not seem to be a standard item and that the blogger has not seen it again since it first appeared.\n\nThe earliest Poshmark listing found is from September 2026. Its seller titled the bag a \"2020 Release\" and described it as a roll-top brown paper lunch sack about 9 inches wide, with an embossed Trader Joe's strap and a front pocket. Nothing else found confirms 2020 or the catalog's 2021.",
+    "references": [
+      {
+        "label": "Trader Joe's Gohan: reusable tote and eco bag list, updated Dec 2026",
+        "url": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/"
+      },
+      {
+        "label": "Poshmark: \"Washable Paper Lunch Bag (2020 Release),\" Sep 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Washable-Paper-Lunch-Bag-Excellent-Used-Condition-2020-Release-6abbe61b7625b13cea1bfdc4"
+      },
+      {
+        "label": "Poshmark: \"Reusable Lunch Bag Washable Paper Bag, Tan,\" NWT, Nov 2026",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-Reusable-Lunch-Bag-Washable-Paper-BagTan-6b059d5064399b16fff16d03"
+      }
+    ]
   },
   {
     "id": "vintage-hibiscus",
@@ -2891,6 +3589,25 @@
     },
     "materials": [
       "insulated"
+    ],
+    "history": "The red Hawaiian print dates to 2006. Tasting Table's 2026 history of Trader Joe's totes cites a Trader Joe's employee on Reddit who said \"these red Hawaiian print bags came out in September 2006,\" though it describes them as plastic totes rather than insulated bags. The Takeout also dates the red Hawaiian print tote to September 2006.\n\nNo separate release date, price or item number was found for the insulated version. Poshmark listings from October 2025 onward describe it as an insulated grocery tote about 18 inches wide with a nylon exterior, padded lining, hook-and-loop top and red handles, and sellers call the print retired.",
+    "references": [
+      {
+        "label": "Tasting Table: how TJ's tote bags have evolved, Feb 2026",
+        "url": "https://tastingtable.com/2093998/trader-joes-tote-bags-evolution"
+      },
+      {
+        "label": "The Takeout: how TJ's signature totes have changed, Apr 2026",
+        "url": "https://www.thetakeout.com/2138458/trader-joes-tote-changes/"
+      },
+      {
+        "label": "Poshmark: \"Vintage 18\" Insulated Hawaiian Hibiscus Flower Reusable Cooler Bag,\" Oct 2025",
+        "url": "https://poshmark.com/listing/Trader-Joes-Vintage-18-Insulated-Hawaiian-Hibiscus-Flower-Reusable-Cooler-Bag-68e288b885c016b8f0ec4ef4"
+      },
+      {
+        "label": "Poshmark: \"Insulated Grocery Tote Bag Red Hawaiian Hibiscus 18\" Retired Print,\" Jan 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Insulated-Grocery-Tote-Bag-Red-Hawaiian-Hibiscus-18-Retired-Print-69632f62ef1ef767395541f5"
+      }
     ]
   },
   {
@@ -3013,7 +3730,7 @@
     "materials": [
       "jute"
     ],
-    "history": "Trader Joe's website had a product page for the Citrus Jute Bag (item 076250) by January 2024, when the Wayback Machine first captured it. That fits the catalog's 2023 date, though no dated 2023 sighting was found.\n\nIn May 2024 Apartment Therapy (via Yahoo) reported a restock at $3.99. The nine-gallon bag has a lemon on one side and a lime on the other, and Trader Joe's says it is made by \"a trusted supplier\" in India from jute fibers. It was on shelves again at the same $3.99 in May 2025, per Dengarden (via Yahoo).",
+    "history": "Trader Joe's website had a product page for the Citrus Jute Bag (item 076250) by January 2024, when the Wayback Machine first captured it. No dated 2023 sighting was found.\n\nIn May 2024 Apartment Therapy (via Yahoo) reported a restock at $3.99. The nine-gallon bag has a lemon on one side and a lime on the other, and Trader Joe's says it is made by \"a trusted supplier\" in India from jute fibers. It was on shelves again at the same $3.99 in May 2025, per Dengarden (via Yahoo).",
     "references": [
       {
         "label": "Wayback Machine: traderjoes.com Citrus Jute Bag product page, captured Jan 2024",
@@ -3036,9 +3753,9 @@
     "description": "The unadorned jute carrier of the lineup, with chunky braided rope handles, cream cotton banding, and no themed print. Sometimes sold online as the Mini Jute Tote.",
     "design": {
       "subtitle": "Just the Jute",
-      "blurb": "A back-to-basics jute tote, also sold online as the \"Mini Jute Tote.\" The front carries the unadorned essentials: a small black \"Trader Joe’s\" circle stamp on natural burlap, with the tiny line \"Stock Keeping Unit 39375\" floating above it. Everything else is left as woven jute, framed in cream cotton banding at the top and bottom and finished with chunky braided rope handles. The back is bare; so is the inside, except for one more Trader Joe’s stamp tucked on the floor of the bag. The whole thing feels less like a themed souvenir and more like a back-of-house staple, the everyday companion for farmers markets, beach days, and picnic runs.",
+      "blurb": "A back-to-basics jute tote, also sold online as the \"Mini Jute Tote.\" The front carries the unadorned essentials: a small black \"Trader Joe’s\" circle stamp on natural burlap, with the tiny line \"Stock Keeping Unit 95375\" floating above it. Everything else is left as woven jute, framed in cream cotton banding at the top and bottom and finished with chunky braided rope handles. The back is bare; so is the inside, except for one more Trader Joe’s stamp tucked on the floor of the bag. The whole thing feels less like a themed souvenir and more like a back-of-house staple, the everyday companion for farmers markets, beach days, and picnic runs.",
       "angleCaptions": {
-        "front": "The Trader Joe’s circle stamp on natural burlap, with \"Stock Keeping Unit 39375\" in tiny type above",
+        "front": "The Trader Joe’s circle stamp on natural burlap, with \"Stock Keeping Unit 95375\" in tiny type above",
         "back": "Bare burlap with cream banding, hangtag still attached",
         "left": "Side profile: plenty of depth for a small market run",
         "right": "The other side, also unembellished",
@@ -3063,7 +3780,22 @@
       "left": "https://poshmark.com/listing/69ebfe73d7555d09a61ea856",
       "right": "https://poshmark.com/listing/69ebfe73d7555d09a61ea856",
       "bottom": "https://poshmark.com/listing/6a0416045919e0ba9ad3b77d"
-    }
+    },
+    "history": "No release date, price or item number was found. Trader Joe's Gohan's bag list includes a plain \"Jute Reusable Shopping Tote\" but gives only photos, with no date or price.\n\nThe earliest Poshmark listing found is a February 2025 \"Rare Trader Joe's Mini Jute Tote\" with rope handles and a plastic lining. A seller in April 2026 described a rope-handled, lined Trader Joe's jute tote as a \"rare 2015\" bag, but no other source supports that date or the catalog's 2023. Several jute listings from this period also match the \"This is a bag\" SKU 95375 tote, so the two are easy to confuse.",
+    "references": [
+      {
+        "label": "Trader Joe's Gohan: reusable tote and eco bag list, updated Dec 2026",
+        "url": "https://traderjoesgohan.com/trader-joes-reusable-eco-bag-list/"
+      },
+      {
+        "label": "Poshmark: \"Rare Trader Joe's Mini Jute Tote Bag,\" Feb 2025",
+        "url": "https://poshmark.com/listing/Rare-Trader-Joes-Mini-Jute-Tote-Bag-67b3f59587aeb625c8cad9e6"
+      },
+      {
+        "label": "Poshmark: \"Rare Vintage Trader Joe's Jute Tote Bag with Rope Handles,\" Apr 2026",
+        "url": "https://poshmark.com/listing/Rare-Vintage-Trader-Joes-Jute-Tote-Bag-with-Rope-Handles-69ebfe73d7555d09a61ea856"
+      }
+    ]
   },
   {
     "id": "vegetable-jute",
@@ -3099,7 +3831,22 @@
       "left": "https://poshmark.com/listing/69c3f5ea27539d0afc0abef2",
       "right": "https://poshmark.com/listing/69c3f5ea27539d0afc0abef2",
       "bottom": "https://poshmark.com/listing/695be8debd4ce3d63fe1cb7c"
-    }
+    },
+    "history": "No release date, price or item number was found. Poshmark sellers describe a 9-gallon jute tote about 17 by 13 by 8 inches with padded cotton handles, printed with vegetables and an eggplant that contains the Trader Joe's logo. One July 2026 listing says the jute was grown in eastern India. Listings for this design found so far date from January 2026 onward.\n\nA May 2023 Poshmark listing shows a vegetable-print burlap Trader Joe's tote of similar size that the seller says was bought at the Princeton, New Jersey store in the early 2000s. It could not be confirmed that this is the same eggplant design, so nothing found settles the catalog's 2024 date.",
+    "references": [
+      {
+        "label": "Poshmark: \"Reusable Burlap Jute Vegetables Shopping Tote Bag,\" Jul 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Reusable-Burlap-Jute-Vegetables-Shopping-Tote-Bag-Preowned-6a523443dc3b467fdf3eebfc"
+      },
+      {
+        "label": "Poshmark: \"Jute Tote Bag with Vegetable Print,\" Jan 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Jute-Tote-Bag-with-Vegetable-Print-695be8debd4ce3d63fe1cb7c"
+      },
+      {
+        "label": "Poshmark: \"98ish Trader Joe ScreenPrint Burlap Totebag Veggie Vegetable Print,\" May 2023",
+        "url": "https://poshmark.com/listing/98ish-TRADER-JOE-ScreenPrint-Burlap-Totebag-Dual-Handle-Veggie-Vegetable-Print-645fa156308f07730907c4af"
+      }
+    ]
   },
   {
     "id": "stock-keeping-unit",
@@ -3135,7 +3882,22 @@
       "left": "https://poshmark.com/listing/69cfdedb7ddf5687fef43300",
       "right": "https://poshmark.com/listing/69cfdedb7ddf5687fef43300",
       "bottom": "https://poshmark.com/listing/69cfdedb7ddf5687fef43300"
-    }
+    },
+    "history": "No release date or original price was found. The earliest dated listing found is a May 2025 Poshmark post for a \"Trader Joe's Stock Keeping Unit-95375 Jute Mini Tote Bag\" with a plastic inner lining, which the seller called vintage. Later listings describe the same \"This is a bag\" print with rope handles. One gives the size as about 17.5 by 10 inches and another as 11 by 10 by 6 inches.\n\nThe number 95375 comes from the bag's printed label, as reported by sellers. No Trader Joe's source was found confirming it as a real item number, and nothing found supports the catalog's 2024 date.",
+    "references": [
+      {
+        "label": "Poshmark: \"Rare Trader Joe's Mini Jute Burlap Plastic Coated Lined Tote Unit 95375,\" May 2025",
+        "url": "https://poshmark.com/listing/Rare-Trader-Joes-Mini-Jute-Burlap-Plastic-Coated-Lined-Tote-Unit-95375-682a3daf2326c811d4d917d0"
+      },
+      {
+        "label": "Poshmark: \"Stock Keeping Unit 95375 Jute Plastic Coated Lining Tote Bag,\" Jun 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Stock-Keeping-Unit-95375-Jute-Plastic-Coated-Lining-Tote-Bag-6a35fdd1d47be512bea6ab2b"
+      },
+      {
+        "label": "Poshmark: \"Jute Tote Bag with THIS IS A BAG Print, Stock Keeping Unit 95375,\" Sep 2026",
+        "url": "https://poshmark.com/listing/TRADER-JOEs-Jute-Tote-Bag-with-THIS-IS-A-BAG-Print-Stock-Keeping-Unit-95375-6a9f65eb9709885c804783f1"
+      }
+    ]
   },
   {
     "id": "pickle-cotton",
@@ -3347,6 +4109,29 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "This bag came out of the 2026 Mystery Packs, which returned to stores in early November 2026 at $2.99 for a pack of three six-gallon bags. Supermarket News reported on November 3, 2026, that the packs held designs \"not offered separately.\" Poshmark resale listings began the same day, titled \"The Gardener / The Home Cook\" and \"The Culinary Gardener,\" and one seller called it a bag \"from Fall 2026 Mystery Pack.\" Another seller said it had no barcode.\n\nIt is one of the \"two new, never-before-seen bags\" that coverage of the 2026 packs announced. No listing for it predates the packs' November 2026 return, and news coverage of the packs showed it among their designs. No separate price or item number was found.",
+    "references": [
+      {
+        "label": "Supermarket News: Trader Joe's has a mystery pack with exclusive tote bags, Nov 2026",
+        "url": "https://www.supermarketnews.com/company-news/trader-joe-s-has-a-mystery-pack-with-exclusive-tote-bags"
+      },
+      {
+        "label": "Eciks: Trader Joe's mystery bags return in early November with two new designs, Nov 2026",
+        "url": "https://eciks.org/29753-trader-joes-mystery-bags"
+      },
+      {
+        "label": "Poshmark: \"Reusable Shopping Bag The Gardener The Home Cook,\" Nov 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Reusable-Shopping-Bag-The-Gardener-The-Home-Cook-Black-Green-6aea449e946da228b7328adf"
+      },
+      {
+        "label": "Poshmark: \"TJ's Mystery Bag Culinary Gardener,\" Nov 2026",
+        "url": "https://poshmark.com/listing/TJs-Mystery-Bag-Culinary-Gardener-6aea73bc970988a757562e60"
+      },
+      {
+        "label": "Poshmark: \"The Culinary Gardener Reusable Grocery Tote Bag, Mystery Bag,\" Nov 2026",
+        "url": "https://poshmark.com/listing/The-CULINARY-GARDENER-Reusable-Grocery-Tote-Bag-Trader-Joes-Mystery-Bag-RARE-6aead55d28951f91379b215a"
+      }
     ]
   },
   {
@@ -3439,7 +4224,7 @@
     "materials": [
       "polypropylene"
     ],
-    "history": "No news coverage or official product page was found for this bag, and the catalog's 2022 date is unconfirmed. The earliest dated sighting found is a Poshmark resale listing from May 2025 for a set of Trader Joe's tote bags \"featuring ocean designs\" and \"made from recycled ocean plastic,\" which matches the claim printed on this bag's underside. Unverified resale snippets suggest there were several ocean designs, so this may be one of a series.",
+    "history": "No news coverage or official product page was found for this bag. The earliest dated sighting found is a Poshmark resale listing from May 2025 for a set of Trader Joe's tote bags \"featuring ocean designs\" and \"made from recycled ocean plastic,\" which matches the claim printed on this bag's underside. Unverified resale snippets suggest there were several ocean designs, so this may be one of a series.",
     "references": [
       {
         "label": "Poshmark: set of TJ's recycled-ocean-plastic totes, resale listing, May 2025",
@@ -3529,6 +4314,13 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "The earliest dated listing found is from March 2023. A Poshmark seller listed it new for $15 and named the four crew members pictured as Jolene, Joni, Joel and José, quoting the Trader Joe's tagline \"Fun design with Crew Member's Jolene, Joni, Joel, & José featured on the bag.\"",
+    "references": [
+      {
+        "label": "Poshmark: bag featuring crew members Jolene, Joni, Joel and José, $15, Mar 2023",
+        "url": "https://poshmark.com/listing/Trader-Joes-Reusable-Bag-NEW-ft-Crew-Members-Jolene-Joni-Joel-Jos-64092988acf4626fa7c07c0b"
+      }
     ]
   },
   {
@@ -3565,6 +4357,25 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "No release date, original price or item number was found. The earliest dated listing found is a Poshmark bag from January 2024, sold new with tags as a 6-gallon \"Market Reusable Bag.\" Later sellers describe a polypropylene bag about 16 by 11.5 by 7 inches, made in Vietnam, and call the design retired.\n\nA March 2026 Poshmark listing is titled \"50th Anniversary Perky Owl Uni-Corny,\" which would point to Trader Joe's 1967 to 2017 anniversary. Its description does not support the title, and no other source was found for the catalog's 2017.",
+    "references": [
+      {
+        "label": "Poshmark: \"Market Reusable Bag Perky UniCorny 6 gallon capacity tote,\" Jan 2024",
+        "url": "https://poshmark.com/listing/NWT-NWT-Trader-Joes-Market-Reusable-Bag-Perky-UniCorny-6-gallon-capacity-tote-655ea712dbb0e7f9fa656d7a"
+      },
+      {
+        "label": "Poshmark: \"Who? Perky Owl Uni-corny Reusable Tote Bag,\" Dec 2025",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-Who-Perky-Owl-Unicorny-Reusable-Tote-Bag-6896a566bedd347c57ec0662"
+      },
+      {
+        "label": "Poshmark: \"50th Anniversary Perky Owl Uni-Corny Reusable Shopping Bags,\" Mar 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-50th-Anniversary-Perky-Owl-UniCorny-Reusable-Shopping-Bags-totes-69aa494ab09b7cec51d2a2f1"
+      },
+      {
+        "label": "Poshmark: \"Retired Trader Joe's Unicorny & Northern California Mystery Pack Bags,\" Nov 2026",
+        "url": "https://poshmark.com/listing/Retired-Trader-Joes-Unicorny-NWT-Northern-California-Mystery-Pack-Bags-6b0cb40a24cc878cc2a48129"
+      }
     ]
   },
   {
@@ -3708,7 +4519,7 @@
     "materials": [
       "polypropylene"
     ],
-    "history": "No source found dates this bag's debut, so the catalog's 2018 date is unconfirmed. The earliest dated sighting is a Poshmark listing, new with tags, posted on November 24, 2023, the first Mystery Pack season after the pandemic pause. The same seller listed the Nocturne and peanut bags that day.\n\nIn November 2024, Parade (syndicated on Yahoo) reported that an Instagram creator pulled \"a rare corn bag that featured a can of corn on it\" from a 2024 Mystery Pack. The same day, Chowhound noted that some rare pack bags are themed on a food instead of a place, \"like canned corn, for instance.\" Resale listings titled as Mystery Pack pulls show it again in November 2025. No source names a designer.",
+    "history": "No source found dates this bag's debut. The earliest dated sighting is a Poshmark listing, new with tags, posted on November 24, 2023, the first Mystery Pack season after the pandemic pause. The same seller listed the Nocturne and peanut bags that day.\n\nIn November 2024, Parade (syndicated on Yahoo) reported that an Instagram creator pulled \"a rare corn bag that featured a can of corn on it\" from a 2024 Mystery Pack. The same day, Chowhound noted that some rare pack bags are themed on a food instead of a place, \"like canned corn, for instance.\" Resale listings titled as Mystery Pack pulls show it again in November 2025. No source names a designer.",
     "references": [
       {
         "label": "Poshmark: Whole Kernel Corn bag listed new with tags, Nov 2023",
@@ -3763,7 +4574,7 @@
     "materials": [
       "polypropylene"
     ],
-    "history": "No source found dates this bag's first appearance. The catalog's 2018 date is unconfirmed, since write-ups of the 2018 and 2019 Mystery Packs don't show or name it.\n\nThe earliest dated sighting is from November 2024. A Poshmark seller listed one on November 2, 2024, and writing about that year's $2.99 Mystery Packs, Tasting Table said some shoppers had found retired designs in their packs, \"like the Fearless Flyer bag.\" Calling it retired suggests it is older than 2024. The MSRP Down mystery-bag guide lists it among 2024's returning retired designs.\n\nResale listings point to more pack appearances: sellers listed it as a Mystery Bag pull in November 2025, and a new wave of new-with-tags listings arrived in November and December 2026. Nothing found supports a 2019 reissue.",
+    "history": "No source found dates this bag's first appearance, and write-ups of the 2018 and 2019 Mystery Packs don't show or name it.\n\nThe earliest dated sighting is from November 2024. A Poshmark seller listed one on November 2, 2024, and writing about that year's $2.99 Mystery Packs, Tasting Table said some shoppers had found retired designs in their packs, \"like the Fearless Flyer bag.\" Calling it retired suggests it is older than 2024. The MSRP Down mystery-bag guide lists it among 2024's returning retired designs.\n\nResale listings point to more pack appearances: sellers listed it as a Mystery Bag pull in November 2025, and a new wave of new-with-tags listings arrived in November and December 2026. Nothing found supports a 2019 reissue.",
     "references": [
       {
         "label": "Poshmark: Fearless Flyer tote listing, Nov 2, 2024",
@@ -3821,6 +4632,17 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "The bag dates itself: resellers report \"2016\" printed under the Trader Joe's logo and \"Happy New Year\" on one side. No release date, price or item number was found, and no source says whether it was sold in late 2015 or early 2016.\n\nThe earliest dated listing found is a Poshmark bag from March 2026, which the seller described as a short-run seasonal \"Limited Edition 'Happy New Year'\" release. An April 2026 listing describes a blue night-scene tote with pink handles, a large moon and \"Happy New Year\" on the side.",
+    "references": [
+      {
+        "label": "Poshmark: \"2016 Moon Reusable Bag Limited Edition Happy New Year Moon,\" Mar 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-2016-Moon-Reusable-Bag-Limited-Edition-Happy-New-Year-Moon-NEW-NWOT-69a5cbd17ac62936184fddd7"
+      },
+      {
+        "label": "Poshmark: \"2016 Trader Joe's reusable vinyl tote,\" Apr 2026",
+        "url": "https://poshmark.com/listing/2016-Trader-Joes-reusable-vinyl-tote-69cd45ee88849a6745e2b6c7"
+      }
     ]
   },
   {
@@ -3839,6 +4661,7 @@
     "note": "Reportedly given only to new Trader Joe's hires during onboarding, not sold in stores. Surfaces almost exclusively through ex-crew resale listings.",
     "noteSource": "https://www.reddit.com/r/tjcrew/comments/15ygnrn/new_hire_trader_joes_bags/",
     "source": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-65bd7f589aaf557b4f04d54e",
+    "year": 2024,
     "referencePhotos": [
       "bags/special-bags/new-recruit/front.png",
       "bags/special-bags/new-recruit/back.png"
@@ -3849,6 +4672,17 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "No release date was found, and there is no news coverage of the new-hire tote. The earliest verified date is February 2, 2024, when the listing behind this catalog's photos went up on Poshmark, tagged \"Newest Recruit Crew Member\" and \"Hire Employee.\" An r/tjcrew thread about new-hire bags is probably older, but its date could not be confirmed.",
+    "references": [
+      {
+        "label": "Poshmark: new-hire tote, listed Feb 2, 2024",
+        "url": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-65bd7f589aaf557b4f04d54e"
+      },
+      {
+        "label": "Reddit r/tjcrew: new hire Trader Joe's bags",
+        "url": "https://www.reddit.com/r/tjcrew/comments/15ygnrn/new_hire_trader_joes_bags/"
+      }
     ]
   },
   {
@@ -3879,7 +4713,7 @@
     "materials": [
       "polypropylene"
     ],
-    "history": "No article found covers this bag, so its debut is undated and the catalog's 2018 date is unconfirmed. Resale listings fill in the timeline. A Poshmark seller listed one new with tags, still wearing its \"Nocturne\" hang tag, on November 24, 2023, the first Mystery Pack season after the pandemic pause.\n\nMore new-with-tags listings followed each November since, many titled as Mystery Pack pulls: in 2024, in 2025, and in 2026, including one called \"Trader Joe's Mystery Pack 2026 Nocturne Tote.\" Sellers often call it \"Nocturne Night View.\"",
+    "history": "No article found covers this bag, so its debut is undated. Resale listings fill in the timeline. A Poshmark seller listed one new with tags, still wearing its \"Nocturne\" hang tag, on November 24, 2023, the first Mystery Pack season after the pandemic pause.\n\nMore new-with-tags listings followed each November since, many titled as Mystery Pack pulls: in 2024, in 2025, and in 2026, including one called \"Trader Joe's Mystery Pack 2026 Nocturne Tote.\" Sellers often call it \"Nocturne Night View.\"",
     "references": [
       {
         "label": "Poshmark: Nocturne bag listed new with tags, Nov 2023",
@@ -3933,6 +4767,29 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "No release date, price or item number was found. Resellers call this design \"Destination\" or \"Vintage Destination.\" The earliest dated listing found is a February 2026 Poshmark bag described as an all-over \"Destination\" design with a pirate ship, moon, crab, pineapple, sea lion and world maps. A May 2026 listing sold it new with tags as a 6-gallon, 16.5 by 11.5 inch polypropylene bag.\n\nA December 2026 listing titled it \"Destination / Sailing the Culinary Sea.\" Sporked says a \"Sailing the Culinary Seas\" tote first appeared almost 20 years ago, but listings for that bag give a larger size, about 17.5 by 12.5 inches, so it may be a different design. Nothing found supports or contradicts the catalog's 2024.",
+    "references": [
+      {
+        "label": "Poshmark: \"Reusable Grocery Shopping Tote Bag Boat Pineapple Crab Moon Ocean,\" Feb 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Shopping-Tote-Bag-Boat-Pineapple-Crab-Moon-Ocean-69a125f5c24a6d63ac372c4e"
+      },
+      {
+        "label": "Poshmark: \"NWT Trader Joe's Vintage Destination Reusable Bag,\" May 2026",
+        "url": "https://poshmark.com/listing/NWT-Trader-Joes-Vintage-Destination-Reusable-Bag-69fa6f1464164a4e806342cc"
+      },
+      {
+        "label": "Poshmark: \"Destination Grocery Bag Sailing the Culinary Sea,\" Dec 2026",
+        "url": "https://poshmark.com/listing/TRADER-JOES-DESTINATION-GROCERY-BAG-SAILING-THE-CULINARY-SEA-REUSABLE-TOTE-TAG-6b119122d95f1dce4c057a84"
+      },
+      {
+        "label": "Sporked: vintage Trader Joe's totes that deserve a comeback, May 2026",
+        "url": "https://sporked.com/article/vintage-trader-joes-totes/"
+      },
+      {
+        "label": "Poshmark: \"VTG Trader Joe's Sailing The Culinary Seas Reusable Grocery Shopping Bag,\" Oct 2026",
+        "url": "https://poshmark.com/listing/VTG-Trader-Joes-Sailing-The-Culinary-Seas-Reusable-Grocery-Shopping-Bag-6ad9549bdc9435ddb26b9e37"
+      }
     ]
   },
   {
@@ -4007,7 +4864,7 @@
       }
     },
     "source": "https://www.ebay.com/itm/267658799551",
-    "year": 2024,
+    "year": 2006,
     "referencePhotos": [
       "bags/special-bags/surfboard/front.png",
       "bags/special-bags/surfboard/back.png",
@@ -4024,6 +4881,13 @@
     },
     "materials": [
       "polypropylene"
+    ],
+    "history": "The surfboard bag dates to 2006. Sellers still list it as a 2006 bag, including a 2026 lot of surfboard bags described as being \"from 2006.\" No original price or item number was found.\n\nThe listing behind this catalog's photos went up on Poshmark on November 25, 2023, asking $68 for a six-gallon bag.",
+    "references": [
+      {
+        "label": "Poshmark: surfboard bag, $68, listed Nov 25, 2023",
+        "url": "https://poshmark.com/listing/Trader-Joes-Reusable-Grocery-Tote-Bag-Surfboard-65614767ff048483cc5de7c0"
+      }
     ]
   },
   {
@@ -4118,6 +4982,17 @@
           "front": "https://poshmark.com/listing/Trader-Joes-Rare-Vintage-Red-Canvas-Tote-Bag-Made-in-USA-Collectible-69a4697b50e2dfae427b27c5",
           "bottom": "https://poshmark.com/listing/Trader-Joes-Rare-Vintage-Red-Canvas-Tote-Bag-Made-in-USA-Collectible-69a4697b50e2dfae427b27c5"
         }
+      }
+    ],
+    "history": "Almost nothing was found. No release date, price or item number turned up, and no source was found for a canvas tote printed edge to edge with the wreath seal, so the catalog's \"1980s\" could not be checked.\n\nThe closest documented bag is a retro red canvas tote that Chowhound says was sold \"in the mid 2000s to early 2010s.\" Poshmark listings for red canvas logo totes, some marked made in the USA, describe a logo print mixed with food illustrations. That does not match this design, and it is not clear they are the same bag.",
+    "references": [
+      {
+        "label": "Chowhound: favorite Trader Joe's tote bags over the years, Apr 2026",
+        "url": "https://www.chowhound.com/2150999/favorite-trader-joes-tote-bags-over-years/"
+      },
+      {
+        "label": "Poshmark: \"Tote Bag Red Canvas Graphic Logo Reusable Shopper Made in USA,\" Nov 2026",
+        "url": "https://poshmark.com/listing/Trader-Joes-Tote-Bag-Red-Canvas-Graphic-Logo-Reusable-Shopper-Made-in-USA-6af937e8014ea305c99e8b04"
       }
     ]
   },
