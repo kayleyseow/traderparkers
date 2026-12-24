@@ -1,15 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import type { EncyclopediaBag, PantryBag, Store } from '../types'
-import {
-  ANGLE_LABEL,
-  ANGLE_ORDER,
-  defaultReferencePhotos,
-  inferAngleMap,
-  photoUrl,
-} from '../bagPhotos'
-
-type DesignFields = NonNullable<EncyclopediaBag['design']>
+import { ANGLE_ORDER, type Angle, inferAngleMap } from '../bagPhotos'
+import { type Item, type Model, type Neighbors, buildModel } from './encyclopedia/bag/model'
+import { AngleStrip, PhotoFrame } from './encyclopedia/bag/PhotoFrame'
+import { PhotoDots } from './encyclopedia/bag/PhotoDots'
+import { EndBar, GUTTERED, MarginNav, useInView } from './encyclopedia/bag/BagNav'
+import { AngleCaption, Credit, LABEL } from './encyclopedia/bag/ui'
 import TopNav from '../TopNav'
 import Footer from '../Footer'
 import MaterialChips from '../MaterialChips'
@@ -66,90 +63,63 @@ export default function BagDetail() {
     ? data.encyclopedia.find((c) => c.id === bag.encyclopediaId)
     : undefined
   const store = data.stores.get(bag.storeNumber)
-  const design: DesignFields = encyclopediaEntry?.design ?? {}
 
-  return <BagView bag={bag} encyclopediaEntry={encyclopediaEntry} store={store} design={design} />
+  // Keyed by bag so the photo starts on the front again when the arrows move to another bag.
+  return (
+    <BagView
+      key={bag.slug}
+      bag={bag}
+      pantry={data.pantry}
+      encyclopedia={data.encyclopedia}
+      encyclopediaEntry={encyclopediaEntry}
+      store={store}
+    />
+  )
 }
 
 /* ──────────────────────── VIEW ──────────────────────── */
 
 function BagView({
   bag,
+  pantry,
+  encyclopedia,
   encyclopediaEntry,
   store,
-  design,
 }: {
   bag: PantryBag
+  pantry: PantryBag[]
+  encyclopedia: EncyclopediaBag[]
   encyclopediaEntry: EncyclopediaBag | undefined
   store: Store | undefined
-  design: DesignFields
 }) {
-  // Two upload paths feed photos in: the curated encyclopedia convention
-  // (filenames front/back/left/right/bottom, hand-named) and the Worker
-  // upload flow (filenames like `{slug}-{randomId}.jpg`). Treat them
-  // uniformly as a slide list — angle-tagged when filenames opt in,
-  // otherwise plain ordered "Photo 1, Photo 2, …".
-  // When Parker hasn't uploaded her own photos, fall back to the catalog's
-  // front/back reference shots so the entry isn't blank. `usingReference`
-  // flags the fallback so we can quietly label it as not-her-own.
+  // The same photo frame as the Encyclopedia: every side of the bag, ‹ › and swipe to turn it.
+  // Parker's own photos win when she has uploaded them; until then, the catalog's.
   const usingReference = bag.photos.length === 0
-  const slides = useMemo(
-    () =>
-      usingReference
-        ? buildReferenceSlides(encyclopediaEntry)
-        : buildSlides(bag.photos, design),
-    [usingReference, bag.photos, design, encyclopediaEntry],
-  )
-  const [idx, setIdx] = useState(0)
-  const scrollerRef = useRef<HTMLDivElement>(null)
-
-  // Detect the first photo's natural aspect so the viewer panel can adapt to
-  // it. A locked 4:5 box would letterbox very-tall (9:16) or very-wide (16:9)
-  // photos into a small center band; matching the photo's aspect lets the
-  // photo fill the panel. maxHeight caps super-tall photos so they don't
-  // dominate the viewport.
-  const [panelAspect, setPanelAspect] = useState<string>('4 / 5')
-  useEffect(() => {
-    const first = slides[0]
-    if (!first) return
-    const img = new Image()
-    img.onload = () => {
-      setPanelAspect(`${img.naturalWidth} / ${img.naturalHeight}`)
-    }
-    img.src = first.url
-  }, [slides])
-
-  const scrollToIdx = (i: number) => {
-    const el = scrollerRef.current
-    if (!el) return
-    el.scrollTo({ left: el.clientWidth * i, behavior: 'smooth' })
+  const model = useMemo(() => diaryModel(bag, encyclopediaEntry), [bag, encyclopediaEntry])
+  const item = model?.items[0]
+  const [angle, setAngle] = useState<Angle | undefined>(item?.angles[0])
+  const stepAngle = (dir: 1 | -1) => {
+    if (!item || item.angles.length < 2) return
+    const i = angle ? item.angles.indexOf(angle) : 0
+    setAngle(item.angles[(i + dir + item.angles.length) % item.angles.length])
   }
 
-  const cycle = (dir: 1 | -1) => {
-    if (slides.length < 2) return
-    const next = (idx + dir + slides.length) % slides.length
-    scrollToIdx(next)
-  }
-
-  // Sync the active idx with the scroll position so captions and the label-
-  // button row track what the user swiped to.
-  const handleScroll = () => {
-    const el = scrollerRef.current
-    if (!el || el.clientWidth === 0) return
-    const next = Math.round(el.scrollLeft / el.clientWidth)
-    if (next !== idx && next >= 0 && next < slides.length) setIdx(next)
-  }
-
-  const active = slides[idx]
-  const activeCaption = active?.caption
+  // Previous / next bag through the Pantry, in the order Parker got them.
+  const nb = useMemo(() => pantryNeighbors(pantry, encyclopedia, bag), [pantry, encyclopedia, bag])
+  const slugFor = useMemo(() => {
+    const m = new Map(pantry.filter((b) => b.encyclopediaId).map((b) => [b.encyclopediaId!, b.slug]))
+    return (e: EncyclopediaBag) => `/bags/${m.get(e.id) ?? ''}`
+  }, [pantry])
+  const endBar = useRef<HTMLElement>(null)
+  const barInView = useInView(endBar)
 
   const displayName = encyclopediaEntry?.region ?? encyclopediaEntry?.name ?? bag.name ?? bag.slug
 
   return (
-    <main className="relative min-h-screen bg-[var(--tj-cream)] text-[var(--tj-ink)] overflow-hidden">
+    <main className="relative min-h-screen bg-[var(--tj-cream)] text-[var(--tj-ink)] overflow-x-clip">
       <CrumpleOverlay />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 pt-6 pb-12 md:pt-8 md:pb-16">
+      <div className={`relative z-10 max-w-6xl ${GUTTERED} mx-auto px-4 md:px-8 pt-6 pb-12 md:pt-8 md:pb-16`}>
         <TopNav />
 
         {/* Back to pantry — kraft microcopy, quiet but obvious. Sits above the
@@ -169,102 +139,32 @@ function BagView({
         </Link>
 
         {/* Journal layout: photo column on the left, Parker's-side story on the
-            right. Stacks on mobile. Deliberately diverges from the encyclopedia
-            page — no big poetic subtitle, no "about this bag" blurb. */}
-        <div className="grid md:grid-cols-2 gap-10 md:gap-14 mt-6 items-start">
-          {/* LEFT — photo viewer */}
-          <section>
-            <div
-              className="relative mx-auto bg-[var(--tj-cream-dark)] border-2 border-[var(--tj-ink)] overflow-hidden"
-              style={{ aspectRatio: panelAspect, maxWidth: '360px', maxHeight: '72vh' }}
-            >
-              <PanelGrain />
-              {slides.length > 0 ? (
-                <div
-                  ref={scrollerRef}
-                  onScroll={handleScroll}
-                  className="hide-scrollbar relative z-10 w-full h-full flex overflow-x-auto overflow-y-hidden snap-x snap-mandatory"
-                  style={{ touchAction: 'pan-x pan-y' }}
-                >
-                  {slides.map((s) => (
-                    <div
-                      key={s.url}
-                      className="snap-start shrink-0 w-full h-full flex items-center justify-center p-6"
-                    >
-                      <img
-                        src={s.url}
-                        alt={`${displayName} bag, ${s.label.toLowerCase()}`}
-                        className="max-w-full max-h-full object-contain"
-                        draggable={false}
-                      />
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="relative z-10 w-full h-full flex items-center justify-center text-[var(--tj-ink)]/30 text-4xl">
-                  ✦
-                </div>
-              )}
-
-              {slides.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => cycle(-1)}
-                    aria-label="Previous photo"
-                    className="absolute z-20 top-1/2 left-2 -translate-y-1/2 w-9 h-12 flex items-center justify-center bg-[var(--tj-ink)]/75 text-[var(--tj-cream)] hover:bg-[var(--tj-ink)] transition-colors text-xl border-2 border-[var(--tj-ink)] leading-none"
-                  >
-                    ‹
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => cycle(1)}
-                    aria-label="Next photo"
-                    className="absolute z-20 top-1/2 right-2 -translate-y-1/2 w-9 h-12 flex items-center justify-center bg-[var(--tj-ink)]/75 text-[var(--tj-cream)] hover:bg-[var(--tj-ink)] transition-colors text-xl border-2 border-[var(--tj-ink)] leading-none"
-                  >
-                    ›
-                  </button>
-                </>
-              )}
-            </div>
-
-            {activeCaption && (
-              <p className="text-center italic mt-4 mx-auto max-w-sm opacity-80 text-sm leading-relaxed">
-                {activeCaption}
-              </p>
-            )}
-
-            {usingReference && slides.length > 0 && (
-              <p className="text-center mt-4 font-[var(--tj-body)] tracking-[0.22em] text-[0.6rem] uppercase font-semibold opacity-50">
-                Catalog reference photo · Parker’s own coming soon
-              </p>
-            )}
-
-            {slides.length > 1 && (
-              <div className="flex justify-center gap-2 mt-5 flex-wrap">
-                {slides.map((s, i) => {
-                  const isActive = i === idx
-                  return (
-                    <button
-                      key={s.url}
-                      type="button"
-                      onClick={() => scrollToIdx(i)}
-                      className={`font-[var(--tj-body)] font-semibold tracking-[0.2em] text-[0.65rem] uppercase border-2 border-[var(--tj-ink)] px-3 py-1.5 transition-colors ${
-                        isActive
-                          ? 'bg-[var(--tj-ink)] text-[var(--tj-cream)]'
-                          : 'bg-transparent text-[var(--tj-ink)] hover:bg-[var(--tj-ink)]/10'
-                      }`}
-                    >
-                      {s.label}
-                    </button>
-                  )
-                })}
+            right. Stacks on mobile. */}
+        <div className="grid md:grid-cols-12 gap-x-12 gap-y-8 mt-6 items-start">
+          {/* LEFT — the photo, as on the Encyclopedia page */}
+          <section className="md:col-span-7 flex flex-col items-center">
+            {model && item ? (
+              <>
+                <PhotoFrame model={model} item={item} angle={angle} onStep={stepAngle} className={FRAME_SIZING} />
+                <PhotoDots item={item} angle={angle} />
+                <AngleStrip item={item} angle={angle} onPick={setAngle} />
+                <AngleCaption item={item} angle={angle} className="mt-3 text-center max-w-md" />
+                {usingReference ? (
+                  <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                    <p className={`${LABEL} text-[0.6rem]! opacity-50`}>Catalog reference photo · Parker’s own coming soon</p>
+                    <Credit item={item} angle={angle} />
+                  </div>
+                ) : null}
+              </>
+            ) : (
+              <div className="w-full max-w-[260px] aspect-[4/5] border-2 border-[var(--tj-ink)] bg-[var(--tj-cream-dark)] flex items-center justify-center text-[var(--tj-ink)]/30 text-4xl">
+                ✦
               </div>
             )}
           </section>
 
           {/* RIGHT — journal-side info */}
-          <section className="flex flex-col gap-8">
+          <section className="md:col-span-5 flex flex-col gap-8">
             {/* Name — the type is kept as a quiet label so the personal
                 content below carries the visual weight. */}
             <header>
@@ -328,6 +228,9 @@ function BagView({
             </div>
           </section>
         </div>
+
+        <EndBar nb={nb} ref={endBar} hrefFor={slugFor} />
+        <MarginNav nb={nb} visible={!barInView} hrefFor={slugFor} />
       </div>
 
       <Footer />
@@ -337,38 +240,38 @@ function BagView({
 
 /* ──────────────────────── HELPERS ──────────────────────── */
 
-type Slide = { url: string; label: string; caption?: string }
+// The frame's width is capped by the window height so the whole photo (and what sits under it) fits on screen.
+const FRAME_SIZING = 'max-w-[min(260px,calc((100svh-13rem)*var(--ar)))] md:max-w-[min(520px,calc((100vh-24rem)*var(--ar)))]'
 
-function buildSlides(photos: string[], design: DesignFields): Slide[] {
-  const angleMap = inferAngleMap(photos)
-  const angled = ANGLE_ORDER.filter((a) => angleMap[a])
-  // Use angle navigation only when every photo opted in to the
-  // front/back/left/right/bottom naming convention. Mixed sets fall
-  // through to ordered navigation so no photo gets dropped.
-  if (angled.length > 0 && angled.length === photos.length) {
-    return angled.map((a) => ({
-      url: photoUrl(angleMap[a]!),
-      label: ANGLE_LABEL[a],
-      caption: design.angleCaptions?.[a],
-    }))
-  }
-  return photos.map((p, i) => ({ url: photoUrl(p), label: `${i + 1}` }))
+/** The Encyclopedia's photo model for this one bag, with Parker's photos in place of the catalog's when she has some. */
+function diaryModel(bag: PantryBag, entry: EncyclopediaBag | undefined): Model | undefined {
+  const base = buildModel(entry ?? ({ id: bag.slug, name: bag.name ?? bag.slug, type: 'standard' } as EncyclopediaBag))
+  const first = base.items[0]
+  if (!first) return undefined
+  let item: Item = first
+  if (bag.photos.length) {
+    const map = inferAngleMap(bag.photos)
+    const photos: Partial<Record<Angle, string>> = Object.keys(map).length ? map : { front: bag.photos[0] }
+    const angles = ANGLE_ORDER.filter((a) => photos[a])
+    item = { ...first, photos, angles, thumb: photos[angles[0]] ?? '', sources: {}, fallbackSource: undefined, captions: entry?.design?.angleCaptions }
+  } else if (!item.angles.length) return undefined
+  return { ...base, items: [item], groups: [{ key: '0:', items: [item] }], single: true }
 }
 
-// Fallback slides drawn from the encyclopedia's reference photos when Parker
-// has no photos of her own — just the front and back so the diary stays
-// lighter than the full-angle encyclopedia viewer.
-function buildReferenceSlides(entry: EncyclopediaBag | undefined): Slide[] {
-  if (!entry) return []
-  const refs = defaultReferencePhotos(entry)
-  const angleMap = inferAngleMap(refs)
-  const slides = (['front', 'back'] as const)
-    .filter((a) => angleMap[a])
-    .map((a) => ({ url: photoUrl(angleMap[a]!), label: ANGLE_LABEL[a] }))
-  // If the reference photos don't follow the front/back naming, show the
-  // first couple in order rather than nothing.
-  if (slides.length) return slides
-  return refs.slice(0, 2).map((p, i) => ({ url: photoUrl(p), label: `${i + 1}` }))
+/** Neighbors through the Pantry in the order Parker got the bags: "4 of 19 Bags". */
+function pantryNeighbors(pantry: PantryBag[], encyclopedia: EncyclopediaBag[], bag: PantryBag): Neighbors {
+  const byId = new Map(encyclopedia.map((e) => [e.id, e]))
+  const list = pantry
+    .map((b, i) => ({ b, i, e: b.encyclopediaId ? byId.get(b.encyclopediaId) : undefined }))
+    .filter((x): x is { b: PantryBag; i: number; e: EncyclopediaBag } => !!x.e)
+    .sort((x, y) => x.b.dateAcquired.localeCompare(y.b.dateAcquired) || x.i - y.i)
+  const k = list.findIndex((x) => x.b.slug === bag.slug)
+  if (k < 0) return {}
+  return {
+    here: { entry: list[k].e, section: list.length === 1 ? 'Bag' : 'Bags', index: k + 1, total: list.length },
+    prev: list[k - 1]?.e,
+    next: list[k + 1]?.e,
+  }
 }
 
 function encyclopediaTypeLabel(entry: EncyclopediaBag | undefined): string {
@@ -459,28 +362,3 @@ function CrumpleOverlay() {
 }
 
 /* Subtle paper grain inside the bag-display panel. */
-function PanelGrain() {
-  return (
-    <svg
-      aria-hidden
-      xmlns="http://www.w3.org/2000/svg"
-      preserveAspectRatio="none"
-      className="absolute inset-0 w-full h-full pointer-events-none mix-blend-multiply opacity-25"
-    >
-      <defs>
-        <filter id="panelGrain" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" />
-          <feColorMatrix
-            type="matrix"
-            values="
-              0 0 0 0 0.22
-              0 0 0 0 0.16
-              0 0 0 0 0.10
-              0 0 0 0.30 0"
-          />
-        </filter>
-      </defs>
-      <rect width="100%" height="100%" filter="url(#panelGrain)" />
-    </svg>
-  )
-}

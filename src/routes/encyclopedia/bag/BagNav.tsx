@@ -5,28 +5,32 @@ import { photoUrl } from '../../../bagPhotos'
 import { type Neighbors, buildModel, shortName } from './model'
 import { FOCUS, FingerIcon, LABEL, NUDGE_L, NUDGE_R } from './ui'
 
-function BagLink({ entry, dir, className, children }: { entry: EncyclopediaBag; dir: 'prev' | 'next'; className: string; children: ReactNode }) {
+/** Where a neighbor links; the Pantry's diary pages link to Parker's own bag pages instead. */
+export type HrefFor = (entry: EncyclopediaBag) => string
+const encyclopediaHref: HrefFor = (e) => `/encyclopedia/${e.id}`
+
+function BagLink({ entry, dir, className, children, hrefFor }: { entry: EncyclopediaBag; dir: 'prev' | 'next'; className: string; children: ReactNode; hrefFor: HrefFor }) {
   return (
-    <Link to={`/encyclopedia/${entry.id}`} rel={dir} aria-label={`${dir === 'prev' ? 'Previous' : 'Next'} bag: ${shortName(entry)}`} className={className}>
+    <Link to={hrefFor(entry)} rel={dir} aria-label={`${dir === 'prev' ? 'Previous' : 'Next'} bag: ${shortName(entry)}`} className={className}>
       {children}
     </Link>
   )
 }
 
 /** Previous / next bag at the end of the entry, with the position in its section between them. */
-export function EndBar({ nb, ref }: { nb: Neighbors; ref?: React.Ref<HTMLElement> }) {
+export function EndBar({ nb, ref, hrefFor = encyclopediaHref }: { nb: Neighbors; ref?: React.Ref<HTMLElement>; hrefFor?: HrefFor }) {
   return (
     <nav ref={ref} aria-label="Browse bags" className="mt-16 pt-3 border-t border-[var(--tj-ink)]/50 grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-3">
-      <NeighborCard entry={nb.prev} dir="prev" />
+      <NeighborCard entry={nb.prev} dir="prev" hrefFor={hrefFor} />
       <p className={`${LABEL} hidden md:block text-center opacity-60 whitespace-nowrap text-[0.72rem]!`}>
         {nb.here ? `${nb.here.index} of ${nb.here.total} ${nb.here.section}` : ''}
       </p>
-      <NeighborCard entry={nb.next} dir="next" />
+      <NeighborCard entry={nb.next} dir="next" hrefFor={hrefFor} />
     </nav>
   )
 }
 
-function NeighborCard({ entry, dir }: { entry?: EncyclopediaBag; dir: 'prev' | 'next' }) {
+function NeighborCard({ entry, dir, hrefFor }: { entry?: EncyclopediaBag; dir: 'prev' | 'next'; hrefFor: HrefFor }) {
   if (!entry) return <span aria-hidden />
   const left = dir === 'prev'
   const it = buildModel(entry).items[0]
@@ -35,6 +39,7 @@ function NeighborCard({ entry, dir }: { entry?: EncyclopediaBag; dir: 'prev' | '
     <BagLink
       entry={entry}
       dir={dir}
+      hrefFor={hrefFor}
       className={`group flex items-center gap-3 min-h-16 px-3 py-2 border-2 border-transparent rounded-sm hover:border-[var(--tj-ink)] hover:bg-[var(--tj-cream)] hover:shadow-[3px_3px_0_var(--tj-ink)] active:translate-x-px active:translate-y-px active:shadow-none transition-[border-color,background-color,box-shadow] ${
         left ? '' : 'flex-row-reverse text-right'
       } ${FOCUS}`}
@@ -57,7 +62,7 @@ function NeighborCard({ entry, dir }: { entry?: EncyclopediaBag; dir: 'prev' | '
 export const GUTTERED = 'lg:max-w-[min(72rem,calc(100vw-18rem))]'
 
 /** Prev / next bag pinned in the side margins; they hide while the end bar is on screen. */
-export function MarginNav({ nb, visible }: { nb: Neighbors; visible: boolean }) {
+export function MarginNav({ nb, visible, hrefFor = encyclopediaHref }: { nb: Neighbors; visible: boolean; hrefFor?: HrefFor }) {
   const hide = visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
   const side = (dir: 'prev' | 'next') => {
     const b = dir === 'prev' ? nb.prev : nb.next
@@ -67,6 +72,7 @@ export function MarginNav({ nb, visible }: { nb: Neighbors; visible: boolean }) 
       <BagLink
         entry={b}
         dir={dir}
+        hrefFor={hrefFor}
         className={`group fixed top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center w-28 transition-[opacity,transform] duration-300 motion-reduce:transition-opacity ${hide} ${
           visible ? '' : left ? 'motion-safe:-translate-x-3' : 'motion-safe:translate-x-3'
         } ${FOCUS}`}
