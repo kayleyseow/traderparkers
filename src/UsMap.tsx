@@ -1,50 +1,40 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import type { EncyclopediaBag, PantryBag, Store } from './types'
-import { parseLocalDate } from './dates'
-import { defaultReferencePhotos, photoUrl } from './bagPhotos'
+import {
+  CATALOG_INSET_STICKER,
+  CATALOG_STICKER,
+  COMPASS,
+  COMPASS_NORTH_DEG,
+  FULL_VIEW,
+  MAX_ZOOM,
+  MULTI_SPOTS,
+  NE_BOX,
+  NE_BOX_H,
+  NE_CROP,
+  NE_SCALE,
+  NOBAG,
+  VIEW_H,
+  VIEW_W,
+  clampView,
+  hash,
+  heatFill,
+  regionBoxes,
+  starPath,
+  type MapData,
+  type MapRegion,
+  type View,
+} from './map/geometry'
+import { calloutOverlaps, openWaterTests } from './map/stickerLayout'
+import { RegionCard, formatMonth, type RegionBag } from './map/RegionCard'
+import { CityRings } from './map/CityRings'
 
 const BASE = import.meta.env.BASE_URL
-const CARD_WIDTH = 260
-// Northeast inset: the crop of the main map it magnifies, and where the
-// magnified copy sits to the right of Maine.
-const NE_CROP = { x: 798, y: 151, w: 138, h: 141 }
-const NE_BOX = { x: 985, y: 18, w: 330 }
-const NE_SCALE = NE_BOX.w / NE_CROP.w
-const NE_BOX_H = NE_CROP.h * NE_SCALE
-const VIEW_W = NE_BOX.x + NE_BOX.w + 8
-// Vintage compass-star engraving in the open water below the inset.
-const COMPASS = { x: 1038, y: 418, size: 224 }
-// North is straight up on the map.
-const COMPASS_NORTH_DEG = 0
-// Room below the compass for its S label.
-const VIEW_H = Math.max(610, NE_BOX.y + NE_BOX_H + 8, COMPASS.y + COMPASS.size + 30)
-const FULL_VIEW: View = { x: 0, y: 0, w: VIEW_W, h: VIEW_H }
-const MAX_ZOOM = 4
 const SMALL_SCREEN = '(max-width: 767px)'
 const TAP_SLOP_PX = 6
 
-function clampView(v: View): View {
-  const w = Math.min(VIEW_W, Math.max(VIEW_W / MAX_ZOOM, v.w))
-  const h = (w * VIEW_H) / VIEW_W
-  return { w, h, x: Math.min(VIEW_W - w, Math.max(0, v.x)), y: Math.min(VIEW_H - h, Math.max(0, v.y)) }
-}
-
-function starPath(cx: number, cy: number, r: number) {
-  const pts = Array.from({ length: 10 }, (_, i) => {
-    const a = -Math.PI / 2 + (i * Math.PI) / 5
-    const rad = i % 2 === 0 ? r : r * 0.45
-    return `${(cx + rad * Math.cos(a)).toFixed(2)},${(cy + rad * Math.sin(a)).toFixed(2)}`
-  })
-  return `M${pts.join('L')}Z`
-}
-
-type MapRegion = { id: string; state: string; name: string; d: string; centroid: [number, number] }
-type MapData = { width: number; height: number; nation: string; regions: MapRegion[] }
 type Status = 'owned' | 'partial' | 'available' | 'none'
-type RegionBag = { entry: EncyclopediaBag; owned?: PantryBag }
 type Active = { id: string; x: number; y: number; pinned: boolean; kbd?: boolean }
-type View = { x: number; y: number; w: number; h: number }
 
 const FILL: Record<Status, string> = {
   owned: 'fill-[var(--tj-red)] hover:fill-[var(--tj-red-dark)]',
@@ -72,10 +62,6 @@ const PIN_IN_STEP_MS = 140
 const PIN_IN_MS = 420
 const PIN_OUT_STEP_MS = 70
 const PIN_OUT_MS = 240
-
-function formatMonth(iso: string) {
-  return parseLocalDate(iso).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-}
 
 export default function UsMap({
   bags,
@@ -518,16 +504,7 @@ export default function UsMap({
     (active.id.startsWith('store:') ? storeRegion(active.id.slice(6)) : map?.regions.find((r) => r.id === active.id))
   const dc = map?.regions.find((r) => r.id === 'DC')
 
-  const bboxes = useMemo(() => {
-    const out = new Map<string, { w: number; h: number }>()
-    for (const r of map?.regions ?? []) {
-      const n = r.d.match(/-?\d+(\.\d+)?/g)?.map(Number) ?? []
-      const xs = n.filter((_, i) => i % 2 === 0)
-      const ys = n.filter((_, i) => i % 2 === 1)
-      out.set(r.id, { w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) })
-    }
-    return out
-  }, [map])
+  const bboxes = useMemo(() => regionBoxes(map), [map])
 
   // Pins too close to tell apart (e.g. two DC stores a mile apart) stack into one
   // pin that fans out into a small arc on hover, tap, or Enter.
@@ -762,124 +739,8 @@ export default function UsMap({
     )
   }
 
-  // Open water (and other non-land space) on the main map, for moving overlapping
-  // stickers out to with a leader line, like the small Northeast states.
-  const isOpen = useMemo(() => {
-    if (!map) return null
-    const ctx = document.createElement('canvas').getContext('2d')
-    if (!ctx) return null
-    const land = new Path2D(map.nation)
-    return (x: number, y: number) =>
-      x > 4 &&
-      x < map.width - 4 &&
-      y > 4 &&
-      y < map.height - 4 &&
-      !(x > NE_CROP.x - 6 && x < NE_CROP.x + NE_CROP.w + 6 && y > NE_CROP.y - 6 && y < NE_CROP.y + NE_CROP.h + 6) &&
-      !ctx.isPointInPath(land, x, y)
-  }, [map])
-
-  // Open water inside the Northeast inset (in main-map units), kept clear of the frame.
-  const isOpenInset = useMemo(() => {
-    if (!map) return null
-    const ctx = document.createElement('canvas').getContext('2d')
-    if (!ctx) return null
-    const land = new Path2D(map.nation)
-    const m = 3
-    return (x: number, y: number) =>
-      x > NE_CROP.x + m &&
-      x < NE_CROP.x + NE_CROP.w - m &&
-      y > NE_CROP.y + m &&
-      y < NE_CROP.y + NE_CROP.h - m &&
-      !ctx.isPointInPath(land, x, y)
-  }, [map])
-
-  // Big stickers keep their spot; any sticker that would overlap one already placed
-  // moves to the nearest open water that fits it, joined back by a dashed leader.
-  type Placed = { size: number; cx: number; cy: number; spot: boolean; owned: { entry: EncyclopediaBag } }
-  const calloutCache = CALLOUT_CACHE
-  const calloutOverlaps = (items: Placed[], inset = false) => {
-    const open = inset ? isOpenInset : isOpen
-    if (!open) return
-    const area = inset
-      ? { x0: NE_CROP.x, y0: NE_CROP.y, x1: NE_CROP.x + NE_CROP.w, y1: NE_CROP.y + NE_CROP.h, step: 2 }
-      : { x0: 0, y0: 0, x1: map?.width ?? 975, y1: map?.height ?? 610, step: 6 }
-    const key = (inset ? 'inset|' : '') + items.map((i) => `${i.cx},${i.cy},${i.size},${i.spot}`).join('|')
-    const cached = calloutCache.get(key)
-    if (cached) {
-      items.forEach((p, i) => ([p.cx, p.cy, p.spot] = cached[i]))
-      return
-    }
-    // Slight touching is fine (the bag photos have soft margins); real overlaps are not.
-    const GAP = inset ? 1 : 2
-    // Bounding box of the (about 4:5) bag photo after its little tilt.
-    const rect = (p: Placed) => {
-      const t = (Math.abs((hash(p.owned.entry.id) % 21) - 10) * Math.PI) / 180
-      const w = p.size * 0.8
-      const h = p.size
-      return { w: w * Math.cos(t) + h * Math.sin(t) + GAP, h: w * Math.sin(t) + h * Math.cos(t) + GAP }
-    }
-    const hits = (a: Placed, b: Placed) => {
-      const ra = rect(a)
-      const rb = rect(b)
-      return Math.abs(a.cx - b.cx) * 2 < ra.w + rb.w && Math.abs(a.cy - b.cy) * 2 < ra.h + rb.h
-    }
-    const fitsWater = (x: number, y: number, size: number) => {
-      const hw = (size * 0.8) / 2
-      const hh = size / 2
-      for (const fx of [-1, 0, 1]) for (const fy of [-1, 0, 1]) if (!open(x + fx * hw, y + fy * hh)) return false
-      return true
-    }
-    const done: Placed[] = []
-    const order = [...items].sort((a, b) => Number(b.spot) - Number(a.spot) || b.size - a.size)
-    const free = (q: Placed) => !done.some((d) => hits(q, d))
-    for (const p of order) {
-      if (p.spot || free(p)) {
-        done.push(p)
-        continue
-      }
-      // First try nudging it (and then a slightly smaller sticker) while staying over land.
-      let moved = false
-      for (const scale of [1]) {
-        for (const r of [0.15, 0.3, 0.45, 0.6]) {
-          for (let a = 0; a < 8 && !moved; a++) {
-            const x = p.cx + Math.cos((a * Math.PI) / 4) * r * p.size
-            const y = p.cy + Math.sin((a * Math.PI) / 4) * r * p.size
-            const q = { ...p, cx: x, cy: y, size: p.size * scale }
-            const inBox = !inset || (x > area.x0 + q.size * 0.45 && x < area.x1 - q.size * 0.45 && y > area.y0 + q.size * 0.55 && y < area.y1 - q.size * 0.55)
-            if (inBox && !open(x, y) && free(q)) {
-              Object.assign(p, { cx: x, cy: y, size: q.size })
-              moved = true
-            }
-          }
-          if (moved) break
-        }
-        if (moved) break
-      }
-      if (moved) {
-        done.push(p)
-        continue
-      }
-      let best: [number, number] | null = null
-      let bestD = Infinity
-      for (let y = area.y0 + area.step; y < area.y1; y += area.step) {
-        for (let x = area.x0 + area.step; x < area.x1; x += area.step) {
-          const d = (x - p.cx) ** 2 + (y - p.cy) ** 2
-          if (d >= bestD) continue
-          if (!fitsWater(x, y, p.size)) continue
-          if (done.some((q) => hits({ ...p, cx: x, cy: y }, q))) continue
-          best = [x, y]
-          bestD = d
-        }
-      }
-      if (best) {
-        p.cx = best[0]
-        p.cy = best[1]
-        p.spot = true
-      }
-      done.push(p)
-    }
-    calloutCache.set(key, items.map((p) => [p.cx, p.cy, p.spot]))
-  }
+  // Open water on the main map and inside the inset, where crowded stickers move to.
+  const water = useMemo(() => openWaterTests(map), [map])
 
   // A cutout of each bagged state's bag on the map.
   // Small states inside the Northeast crop get their sticker in the inset only.
@@ -921,7 +782,7 @@ export default function UsMap({
       const [ax, ay] = region.centroid
       return [{ region, owned, size, cx, cy, ax, ay, spot: Boolean(spot) }]
     })
-    if (catalog) calloutOverlaps(placed, inset)
+    if (catalog) calloutOverlaps(placed, inset ? water?.inset : water?.main, inset, map)
     return (
       <>
         <g className="pointer-events-none" stroke="var(--tj-ink)" strokeWidth={0.7 / scale} strokeDasharray={`${2 / scale} ${1.5 / scale}`} fill="var(--tj-ink)">
@@ -996,56 +857,16 @@ export default function UsMap({
     )
   }
 
-  // A double ring on each city a city bag is named for; dashed when retired.
-  const renderCityRings = (scale: number) => {
-    if (!cityRings) return null
-    const inset = scale !== 1
-    const r = 6.5 / scale / zoom
-    return (
-      <g>
-        {Object.entries(CITY_POINTS).map(([id, [x, y]]) => {
-          const entry = encyclopediaById.get(id)
-          if (!entry) return null
-          const dash = entry.retired ? `${2.2 / scale / zoom} ${1.6 / scale / zoom}` : undefined
-          const label = `${entry.name} city bag${entry.retired ? ' (retired)' : ''}${entry.year ? `, ${entry.year}` : ''}`
-          return (
-            <g
-              key={`city-${id}`}
-              role={inset ? undefined : 'link'}
-              tabIndex={inset ? -1 : 0}
-              aria-label={inset ? undefined : `${label}. Open its encyclopedia page.`}
-              aria-hidden={inset ? true : undefined}
-              className="cursor-pointer outline-none group/city"
-              onClick={(e) => {
-                e.stopPropagation()
-                navigate(`/encyclopedia/${id}`)
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault()
-                  navigate(`/encyclopedia/${id}`)
-                }
-              }}
-              style={started || reduceMotion ? undefined : { opacity: 0 }}
-            >
-              <title>{label}</title>
-              <circle cx={x} cy={y} r={r} fill="rgba(251,245,230,0.18)" stroke="var(--tj-ink)" strokeWidth={3 / scale / zoom} strokeDasharray={dash} />
-              <circle
-                cx={x}
-                cy={y}
-                r={r}
-                fill="none"
-                stroke="#fbf5e6"
-                strokeWidth={1.4 / scale / zoom}
-                strokeDasharray={dash}
-                className="group-hover/city:stroke-[var(--tj-red)] group-focus-visible/city:stroke-[var(--tj-red)]"
-              />
-            </g>
-          )
-        })}
-      </g>
-    )
-  }
+  const renderCityRings = (scale: number) =>
+    cityRings ? (
+      <CityRings
+        scale={scale}
+        zoom={zoom}
+        encyclopediaById={encyclopediaById}
+        hidden={!(started || reduceMotion)}
+        onOpen={(id) => navigate(`/encyclopedia/${id}`)}
+      />
+    ) : null
 
   // Every Trader Joe's store as a small dot; hover one for its name.
   const renderAllStores = (scale: number) => {
@@ -1575,11 +1396,6 @@ export default function UsMap({
   )
 }
 
-// Encyclopedia heat map: no bag is blacked out; more designs, deeper TJ red.
-function heatFill(count: number) {
-  return ['#2a1f14', '#cc5f55', '#9a151b', '#6b0c10'][Math.min(count, 3)]
-}
-
 function bagSub(entry: EncyclopediaBag) {
   return [entry.year, entry.retired && 'Retired'].filter(Boolean).join(' · ') || undefined
 }
@@ -1598,136 +1414,6 @@ function LegendItem({ swatch, swatchStyle, label }: { swatch: string; swatchStyl
       <span aria-hidden style={swatchStyle} className={`inline-block h-3 w-4 border border-[var(--tj-ink)] ${swatch}`} />
       <span className="opacity-90">{label}</span>
     </li>
-  )
-}
-
-function RegionCard({
-  region,
-  list,
-  stores,
-  x,
-  y,
-  containerLeft,
-  containerHeight,
-  pinned,
-  focusFirst,
-  catalog = false,
-}: {
-  catalog?: boolean
-  focusFirst: boolean
-  region: MapRegion
-  list: RegionBag[]
-  stores: Map<string, Store>
-  x: number
-  y: number
-  containerLeft: number
-  containerHeight: number
-  pinned: boolean
-}) {
-  // Stick to the cursor: sit to its right, or flip to its left when the card
-  // would run off the viewport. Only the viewport edge limits it, not the map.
-  const viewportW = document.documentElement.clientWidth
-  const width = Math.min(CARD_WIDTH, viewportW - 16)
-  const fitsRight = containerLeft + x + 14 + width <= viewportW - 8
-  const left = fitsRight ? x + 14 : Math.max(8 - containerLeft, x - 14 - width)
-  const above = y > containerHeight * 0.55
-  const style: React.CSSProperties = {
-    left,
-    top: above ? y - 14 : y + 14,
-    width,
-    transform: above ? 'translateY(-100%)' : undefined,
-  }
-
-  const cardRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (focusFirst) cardRef.current?.querySelector<HTMLElement>('a')?.focus()
-  }, [focusFirst, region.id])
-
-  return (
-    <div
-      ref={cardRef}
-      style={style}
-      role={pinned ? 'dialog' : undefined}
-      aria-label={pinned ? `${region.name} bags` : undefined}
-      aria-hidden={pinned ? undefined : true}
-      className={`absolute z-20 border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] px-3.5 py-3 text-left ${pinned ? '' : 'pointer-events-none'}`}
-    >
-      <p className="text-[var(--tj-red)] text-2xl leading-none mb-2" style={{ fontFamily: 'var(--tj-script)' }}>
-        {region.name}
-      </p>
-      {list.length === 0 ? (
-        <p className="font-[var(--tj-body)] italic text-sm opacity-75">No Trader Joe's bag for this one (yet).</p>
-      ) : (
-        <ul className="space-y-2">
-          {(catalog ? [...list].sort((a, b) => Number(Boolean(a.entry.retired)) - Number(Boolean(b.entry.retired))) : list).map(({ entry, owned }) => {
-            const store = owned ? stores.get(owned.storeNumber) : undefined
-            const detail = catalog
-              ? [entry.year, entry.retired && 'Retired', (entry.variants?.length ?? 0) > 1 && `${entry.variants!.length} editions`]
-                  .filter(Boolean)
-                  .join(' · ')
-              : owned
-                ? [formatMonth(owned.dateAcquired), store?.city && `${store.city}, ${store.state}`].filter(Boolean).join(' · ')
-                : 'Not yet'
-            return (
-              <li key={entry.id}>
-                <Link
-                  to={owned && !catalog ? `/bags/${owned.slug}` : `/encyclopedia/${entry.id}`}
-                  className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)]"
-                  tabIndex={pinned ? 0 : -1}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <BagThumb entry={entry} ownedPhoto={catalog ? undefined : owned?.photos[0]} owned={catalog || Boolean(owned)} />
-                    <span className="min-w-0">
-                      <span className="flex items-center gap-1.5 font-[var(--tj-body)] font-semibold text-sm group-hover:text-[var(--tj-red)]">
-                        {!catalog && (
-                          <span aria-hidden className={owned ? 'text-[var(--tj-red)]' : 'opacity-40'}>
-                            {owned ? '●' : '○'}
-                          </span>
-                        )}
-                        {entry.name}
-                      </span>
-                      <span className={`block ${catalog ? '' : 'pl-[1.1rem]'} font-[var(--tj-body)] tracking-[0.18em] text-[0.55rem] uppercase opacity-60`}>
-                        {detail}
-                      </span>
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      )}
-      {pinned && list.length > 0 && (
-        <p className="mt-2 font-[var(--tj-body)] italic text-[0.7rem] opacity-50">Tap a bag to open it</p>
-      )}
-    </div>
-  )
-}
-
-function BagThumb({ entry, ownedPhoto, owned }: { entry: EncyclopediaBag; ownedPhoto?: string; owned: boolean }) {
-  // Prefer Parker's own photo, then the small pre-made thumbnail; a bag added after
-  // the thumbnails were last generated falls back to its full front reference photo.
-  const photos = defaultReferencePhotos(entry)
-  const front = photos.find((p) => /(^|[/_])front\.[a-z]+$/i.test(p)) ?? photos[0]
-  const candidates = [
-    ownedPhoto && photoUrl(ownedPhoto),
-    `${BASE}bags/thumbs/${entry.id}.webp`,
-    front && photoUrl(front),
-  ].filter(Boolean) as string[]
-  const [attempt, setAttempt] = useState(0)
-  const src = candidates[attempt]
-  return (
-    <span className="shrink-0 w-11 h-14 flex items-center justify-center">
-      {src && (
-        <img
-          src={src}
-          alt=""
-          loading="lazy"
-          onError={() => setAttempt((a) => a + 1)}
-          className={`max-w-full max-h-full object-contain drop-shadow-[0_1px_1px_rgba(42,31,20,0.35)] ${owned ? '' : 'grayscale opacity-60'}`}
-        />
-      )}
-    </span>
   )
 }
 
@@ -1754,47 +1440,12 @@ function StripePattern({
   )
 }
 
-// Sticker layouts are the same every time the map mounts (e.g. switching Gallery <-> Dictionary),
-// so the open-water search runs once per page load, not once per map instance.
-const CALLOUT_CACHE = new Map<string, [number, number, boolean][]>()
 // Maps (by section id/title) whose intro animation already played during this page visit.
 const PLAYED_INTROS = new Set<string>()
-
-// Sticker spots for states with more than one bag (catalog map), same projection as below.
-const MULTI_SPOTS: Record<string, [number, number]> = {
-  'ca-norcal': [70, 222],
-  'ca-socal': [92, 384],
-  'nv': [128, 212],
-  'nv-poker-chips': [156, 296],
-  'az': [208, 344],
-  'az-sonoran-voyage': [212, 430],
-  'ga': [756, 462],
-  'ga-atlanta': [720, 414],
-  'tn': [706, 350],
-  'tn-nashville': [650, 356],
-}
-
-// City bags' cities on the 975x610 Albers USA canvas (same projection as
-// scripts/build-store-points.mjs: geoAlbersUsa().scale(1300).translate([487.5, 305])).
-export const CITY_POINTS: Record<string, [number, number]> = {
-  'or-portland': [79.5, 90.1],
-  'il-chicago': [638.2, 226.1],
-  'pa-philadelphia': [854.2, 237.1],
-  'ma-boston': [908.7, 167.1],
-  'tn-nashville': [665.1, 355.1],
-  'ga-atlanta': [715, 405.1],
-}
-
-// No bag (yet): warm faded gray with the same thin ink outline as every state.
-const NOBAG = { fill: '#8c8574', outline: 'var(--tj-ink)', outlineWidth: 0.8, outlineOpacity: 0.85 }
 
 // Main-map sticker spots for states too small to hold one: pulled offshore (or
 // over a bagless neighbor) with a dashed leader back to the state.
 const SPOT_SIZE = 37
-// Every sticker on the catalog map's main view is the same size.
-const CATALOG_STICKER = 60
-// Inset stickers are drawn in main-map units and magnified by NE_SCALE, so this lands near CATALOG_STICKER on screen.
-const CATALOG_INSET_STICKER = 24
 const STICKER_SPOTS: Record<string, [number, number]> = {
   NH: [928, 96],
   MA: [958, 166],
@@ -1806,12 +1457,6 @@ const STICKER_SPOTS: Record<string, [number, number]> = {
   DC: [908, 372],
 }
 
-
-function hash(str: string) {
-  let h = 0
-  for (const c of str) h = (h * 31 + c.charCodeAt(0)) >>> 0
-  return h
-}
 
 function describeRegion(region: MapRegion, list: RegionBag[], status: Status, catalog = false) {
   if (!list.length) return `${region.name}: no Trader Joe's bag yet.`

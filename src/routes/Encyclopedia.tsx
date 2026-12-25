@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import UsMap, { CITY_POINTS } from '../UsMap'
+import UsMap from '../UsMap'
+import { CITY_POINTS } from '../map/geometry'
 import SeeOnMap from './encyclopedia/SeeOnMap'
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router'
 import type { BagType, EncyclopediaBag, PantryBag, Store } from '../types'
