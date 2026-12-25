@@ -94,6 +94,7 @@ export default function UsMap({
   sectionId,
   bordered = true,
   banner = false,
+  hideTitle = false,
 }: {
   bags: PantryBag[]
   encyclopediaById: Map<string, EncyclopediaBag>
@@ -123,6 +124,8 @@ export default function UsMap({
   bordered?: boolean
   /** Letter the title onto an engraved ribbon banner instead of plain text. */
   banner?: boolean
+  /** Keep the title for screen readers only (the full-screen map page). */
+  hideTitle?: boolean
 }) {
   const navigate = useNavigate()
   useEffect(() => {
@@ -1173,7 +1176,11 @@ export default function UsMap({
       aria-labelledby="us-map-heading"
       className={`mx-auto w-full ${wide ? 'max-w-none' : 'max-w-6xl'} px-2 sm:px-4 ${bordered ? 'mb-16 border-b-2 border-[var(--tj-ink)] pb-8' : 'pb-2'}`}
     >
-      {banner ? (
+      {hideTitle ? (
+        <h2 id="us-map-heading" className="sr-only">
+          {title}
+        </h2>
+      ) : banner ? (
         <h2 id="us-map-heading" className="relative z-10 -mb-5 w-full">
           <span className="sr-only">{title}</span>
           {/* Ribbon + lettering baked into one SVG (built by scripts/build-banner.cjs). */}
