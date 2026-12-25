@@ -9,6 +9,7 @@ import { cityRingsOverlay } from './overlays/cityRings'
 import { landmarksOverlay } from './overlays/landmarks'
 import { storesOverlay } from './overlays/stores'
 import { storeCountsOverlay } from './overlays/storeCounts'
+import { nightOverlay } from './overlays/night'
 import { territoriesOverlay } from './overlays/territories'
 import { contoursOverlay } from './overlays/contours'
 import { hexagonsOverlay } from './overlays/hexagons'
@@ -28,6 +29,7 @@ export const OVERLAYS: AtlasOverlay[] = [
   landmarksOverlay,
   storesOverlay,
   storeCountsOverlay,
+  nightOverlay,
   hexagonsOverlay,
   hotspotsOverlay,
   territoriesOverlay,
