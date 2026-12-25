@@ -42,6 +42,12 @@ export function inNeCrop(x: number, y: number) {
   return x > NE_CROP.x && x < NE_CROP.x + NE_CROP.w && y > NE_CROP.y && y < NE_CROP.y + NE_CROP.h
 }
 
+/** A point clicked inside the Northeast close-up, converted back to main-map units (others pass through). */
+export function fromInset(x: number, y: number): [number, number] {
+  if (x < NE_BOX.x || x > NE_BOX.x + NE_BOX.w || y < NE_BOX.y || y > NE_BOX.y + NE_BOX_H) return [x, y]
+  return [NE_CROP.x + (x - NE_BOX.x) / NE_SCALE, NE_CROP.y + (y - NE_BOX.y) / NE_SCALE]
+}
+
 /** Width and height of each state's outline. */
 export function regionBoxes(map: MapData | null) {
   const out = new Map<string, { w: number; h: number }>()

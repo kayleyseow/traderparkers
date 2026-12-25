@@ -16,7 +16,7 @@ import {
 } from '../map/geometry'
 import { RegionCard } from '../map/RegionCard'
 import { ATLAS_MAX_ZOOM, useZoom } from './useZoom'
-import type { AtlasData, AtlasOverlay, AtlasView, DrawContext } from './types'
+import type { AtlasApi, AtlasData, AtlasOverlay, AtlasTool, AtlasView, DrawContext } from './types'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -35,6 +35,9 @@ export default function AtlasMap({
   initialView,
   onViewChange,
   controlsTarget,
+  tool,
+  onHover,
+  apiRef,
   children,
 }: {
   data: AtlasData
@@ -46,6 +49,12 @@ export default function AtlasMap({
   onViewChange?: (v: View) => void
   /** Where to put the zoom buttons (e.g. beside the map); under the map if not given. */
   controlsTarget?: HTMLElement | null
+  /** The active tool, which takes over clicks on the map. */
+  tool?: AtlasTool | null
+  /** The map-unit spot under the pointer (null when it leaves the map). */
+  onHover?: (pt: { x: number; y: number } | null) => void
+  /** Filled with controls the page can call (fly to a spot, show the whole map). */
+  apiRef?: React.MutableRefObject<AtlasApi | null>
   children?: ReactNode
 }) {
   const navigate = useNavigate()
@@ -55,6 +64,7 @@ export default function AtlasMap({
   const { zoom } = z
   const [active, setActive] = useState<Active | null>(null)
   const lastFocusRef = useRef<Element | null>(null)
+  if (apiRef) apiRef.current = { flyTo: z.flyTo, reset: z.reset }
 
   useEffect(() => {
     if (initialView) z.setView(initialView)
@@ -87,8 +97,8 @@ export default function AtlasMap({
     }
   }, [active?.pinned])
 
-  // Any zoom or pan moves the map out from under an open card.
-  useEffect(() => setActive(null), [z.view.x, z.view.y, z.view.w])
+  // Any zoom or pan moves the map out from under an open card; so does picking up a tool.
+  useEffect(() => setActive(null), [z.view.x, z.view.y, z.view.w, tool?.id])
 
   const pointFor = (e: { clientX: number; clientY: number }) => {
     const rect = wrapRef.current!.getBoundingClientRect()
@@ -122,7 +132,7 @@ export default function AtlasMap({
       if (!inset && !active?.pinned) setActive((a) => (a?.id === region.id && a.kbd ? null : a))
     },
     onPointerMove: (e: React.PointerEvent) => {
-      if (e.pointerType !== 'mouse' || active?.pinned || z.dragging) return
+      if (e.pointerType !== 'mouse' || active?.pinned || z.dragging || tool) return
       setActive({ id: region.id, ...pointFor(e), pinned: false })
     },
     onPointerLeave: (e: React.PointerEvent) => {
@@ -195,6 +205,11 @@ export default function AtlasMap({
             <Draw {...ctx} />
           </g>
         ))}
+        {tool?.Draw && !inset && (
+          <g data-tool={tool.id}>
+            <tool.Draw {...ctx} />
+          </g>
+        )}
       </g>
     )
   }
@@ -207,8 +222,23 @@ export default function AtlasMap({
         className="w-full h-auto block select-none"
         role="group"
         aria-label="Map of US states. Scroll or pinch to zoom, drag to move, tab through the states and press Enter for a state's bags."
-        style={{ touchAction: zoom > 1.01 ? 'none' : 'pan-y', cursor: z.dragging ? 'grabbing' : zoom > 1.01 ? 'grab' : undefined }}
+        style={{ touchAction: zoom > 1.01 ? 'none' : 'pan-y', cursor: z.dragging ? 'grabbing' : tool ? 'crosshair' : zoom > 1.01 ? 'grab' : undefined }}
         {...z.handlers}
+        onPointerMove={(e) => {
+          z.handlers.onPointerMove(e)
+          if (onHover && e.pointerType === 'mouse') onHover(z.clientToSvg(e.clientX, e.clientY))
+        }}
+        onPointerLeave={() => onHover?.(null)}
+        onClickCapture={(e) => {
+          z.handlers.onClickCapture(e)
+          if (e.defaultPrevented || !tool) return
+          // A tool takes the click instead of the state under it (UI inside the map, like the compass, still works).
+          if ((e.target as Element).closest('[data-keep-click]')) return
+          e.stopPropagation()
+          e.preventDefault()
+          const p = z.clientToSvg(e.clientX, e.clientY)
+          tool.onClick(p.x, p.y)
+        }}
       >
         <defs>
           {[

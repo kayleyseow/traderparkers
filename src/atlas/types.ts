@@ -66,3 +66,18 @@ export type AtlasOverlay = {
 }
 
 export type Region = MapRegion
+
+/** A tool that takes over clicks on the map (e.g. the ruler). */
+export type AtlasTool = {
+  id: string
+  /** Called with the clicked spot in map units, instead of opening a state's card. */
+  onClick: (x: number, y: number) => void
+  /** Drawn on top of everything, on the main map only. */
+  Draw?: (props: DrawContext) => ReactNode
+}
+
+/** What the page can ask of the map. */
+export type AtlasApi = {
+  flyTo: (x: number, y: number, zoom: number) => void
+  reset: () => void
+}

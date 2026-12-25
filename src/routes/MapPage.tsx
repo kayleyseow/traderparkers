@@ -5,10 +5,17 @@ import { useTitle } from '../useTitle'
 import AtlasMap from '../atlas/AtlasMap'
 import MapKey from '../atlas/MapKey'
 import StatsPanel from '../atlas/StatsPanel'
+import Facts from '../atlas/Facts'
+import DataMethods from '../atlas/DataMethods'
 import { DEFAULT_OVERLAYS, OVERLAYS, VIEWS } from '../atlas/layers'
 import { useAtlasData } from '../atlas/useAtlasData'
 import { useAtlasUrl } from '../atlas/useAtlasUrl'
 import { useTimeline } from '../atlas/timeline'
+import ToolsBar from '../atlas/ToolsBar'
+import { rulerTool, type RulerPoints } from '../atlas/tools/ruler'
+import type { AtlasApi } from '../atlas/types'
+import { FULL_VIEW, fromInset, type View } from '../map/geometry'
+import { formatLngLat, toLngLat } from '../map/projection'
 
 // Space kept under the map at the bottom of the window.
 const BOTTOM_GAP = 16
@@ -42,6 +49,18 @@ export default function MapPage() {
   const fitRef = useRef<HTMLDivElement>(null)
   const [availH, setAvailH] = useState<number>()
   const [controlsEl, setControlsEl] = useState<HTMLDivElement | null>(null)
+  const [mapView, setMapView] = useState<View>(() => url.initialView ?? FULL_VIEW)
+  const [mapPx, setMapPx] = useState(1000)
+  const [ruler, setRuler] = useState<RulerPoints | null>(null)
+  const readoutRef = useRef<HTMLSpanElement>(null)
+  const apiRef = useRef<AtlasApi | null>(null)
+  // Escape puts the ruler away.
+  useLayoutEffect(() => {
+    if (!ruler) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setRuler(null)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [ruler])
   useLayoutEffect(() => {
     const el = fitRef.current
     if (!el || !data) return
@@ -56,6 +75,7 @@ export default function MapPage() {
         if (Math.abs(h - avail) < 2 || (w >= maxW && h <= avail)) break
         w = Math.max(MIN_W, Math.min(maxW, Math.floor((w * avail) / h)))
       }
+      setMapPx(el.clientWidth)
     }
     fit()
     // Refit when the window changes size.
@@ -79,7 +99,13 @@ export default function MapPage() {
       onView={url.setView}
       on={url.layers}
       onToggle={url.setLayer}
-      extra={<StatsPanel data={data} />}
+      extra={
+        <>
+          <Facts data={data} apiRef={apiRef} />
+          <StatsPanel data={data} />
+          <DataMethods data={data} />
+        </>
+      }
       className={small ? 'mt-4 mx-auto max-w-xl' : 'flex flex-col min-h-0'}
     />
   )
@@ -103,10 +129,23 @@ export default function MapPage() {
                   view={view}
                   overlays={overlays}
                   initialView={url.initialView}
-                  onViewChange={url.setAt}
+                  onViewChange={(v) => {
+                    url.setAt(v)
+                    setMapView(v)
+                  }}
                   controlsTarget={small ? undefined : controlsEl}
+                  tool={ruler ? rulerTool(ruler, setRuler) : null}
+                  apiRef={apiRef}
+                  onHover={(pt) => {
+                    const el = readoutRef.current
+                    if (!el) return
+                    const ll = pt && toLngLat(...fromInset(pt.x, pt.y))
+                    el.textContent = ll ? formatLngLat(ll) : ''
+                  }}
                 />
-              ) : (
+              ) : null}
+              {data && <ToolsBar ref={readoutRef} view={mapView} mapPx={mapPx} ruler={ruler} setRuler={setRuler} />}
+              {!data && (
                 <p className="py-24 text-center font-[var(--tj-body)] italic opacity-70">{error ? "The map couldn't load. Try refreshing." : 'Unrolling the map…'}</p>
               )}
             </div>

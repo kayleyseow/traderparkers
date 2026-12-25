@@ -9,7 +9,14 @@ export function useJson<T>(file: string): T | null {
   const [value, setValue] = useState<T | null>(() => (cache.get(file) as T | undefined) ?? null)
   useEffect(() => {
     if (cache.has(file)) return
-    if (!pending.has(file)) pending.set(file, fetch(`${BASE}data/${file}`).then((r) => (r.ok ? r.json() : null)))
+    // A missing or unreadable file (e.g. data not built yet) just means the layer has nothing to show.
+    if (!pending.has(file))
+      pending.set(
+        file,
+        fetch(`${BASE}data/${file}`)
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
+      )
     let live = true
     pending.get(file)!.then((v) => {
       cache.set(file, v)
