@@ -148,6 +148,7 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
           <span className="text-[var(--tj-red)] text-[2.1rem] md:text-5xl leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
             {model.displayName}
           </span>
+          {entry.design?.subtitle && <span className="sr-only">, </span>}
           {entry.design?.subtitle && (
             <span className="font-[var(--tj-body)] italic text-sm md:text-lg opacity-75">{entry.design.subtitle}</span>
           )}

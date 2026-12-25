@@ -56,25 +56,74 @@ export function NoteCallout({ entry }: { entry: EncyclopediaBag }) {
   )
 }
 
+// The ::before pad widens the tap target on phones without changing how the marker looks.
 const CITE_CLASS =
-  'font-[var(--tj-body)] tracking-[0.1em] text-[0.55rem] no-underline opacity-75 hover:text-[var(--tj-red)] hover:opacity-100 scroll-mt-24'
+  "relative font-[var(--tj-body)] tracking-[0.1em] text-[0.55rem] no-underline opacity-75 hover:text-[var(--tj-red)] hover:opacity-100 focus-visible:opacity-100 scroll-mt-24 before:absolute before:-inset-x-1 before:-inset-y-2.5 before:content-['']"
 
-/** Turns `[n]` markers in history text into superscript links to the matching source. */
-function withCitations(text: string, seen: Set<number>): React.ReactNode[] {
-  return text.split(/(\[\d+\])/).map((part, i) => {
-    const m = /^\[(\d+)\]$/.exec(part)
-    if (!m) return part
-    const n = Number(m[1])
-    const first = !seen.has(n)
-    seen.add(n)
-    return (
-      <sup key={i} className="ml-px">
-        <a id={first ? `cite-${n}` : undefined} href={`#source-${n}`} aria-label={`Source ${n}`} className={CITE_CLASS}>
-          [{n}]
-        </a>
-      </sup>
+type Ref = { label: string; url: string }
+
+function CiteMark({ n, label }: { n: number; label?: string }) {
+  return (
+    <sup className="ml-px relative group/cite">
+      <a href={`#source-${n}`} aria-label={label ? `Source ${n}: ${label}` : `Source ${n}`} className={CITE_CLASS}>
+        [{n}]
+      </a>
+      {label && (
+        <span
+          role="tooltip"
+          className="pointer-events-none absolute right-[-0.5rem] bottom-full mb-1.5 z-20 w-max max-w-[16rem] border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] px-2.5 py-1.5 text-left text-xs leading-snug tracking-normal font-normal opacity-0 translate-y-0.5 transition [@media(hover:hover)]:group-hover/cite:opacity-100 [@media(hover:hover)]:group-hover/cite:translate-y-0 [@media(hover:hover)]:group-focus-within/cite:opacity-100 [@media(hover:hover)]:group-focus-within/cite:translate-y-0"
+        >
+          <span className="opacity-55 tabular-nums mr-1">{n}.</span>
+          {label}
+        </span>
+      )}
+    </sup>
+  )
+}
+
+// Where the last sentence in a run of text starts, so a citation highlights just the claim it backs.
+const SENTENCE_BREAK = /[.!?]["”’)]?\s+(?=["“‘(A-Z])/g
+
+/**
+ * Turns `[n]` markers in history text into superscript links to the matching source. The
+ * sentence each marker follows is wrapped in `cite-n` so a source's back link lands on, and
+ * highlights, the phrase it supports (nested spans when one phrase cites several sources).
+ */
+function withCitations(text: string, seen: Set<number>, refs: Ref[]): React.ReactNode[] {
+  const out: React.ReactNode[] = []
+  const re = /((?:\[\d+\])+)/g
+  let last = 0
+  let m: RegExpExecArray | null
+  while ((m = re.exec(text))) {
+    const chunk = text.slice(last, m.index)
+    let cut = 0
+    for (const b of chunk.matchAll(SENTENCE_BREAK)) if ((b.index ?? 0) + b[0].length < chunk.length) cut = (b.index ?? 0) + b[0].length
+    const lead = chunk.slice(0, cut)
+    const phrase = chunk.slice(cut)
+    const nums = [...m[1].matchAll(/\d+/g)].map((x) => Number(x[0]))
+    if (lead) out.push(lead)
+    let node: React.ReactNode = (
+      <>
+        {phrase}
+        {nums.map((n) => (
+          <CiteMark key={n} n={n} label={refs[n - 1]?.label} />
+        ))}
+      </>
     )
-  })
+    for (const n of nums) {
+      if (seen.has(n)) continue
+      seen.add(n)
+      node = (
+        <span id={`cite-${n}`} className="scroll-mt-24 rounded-[0.2rem]">
+          {node}
+        </span>
+      )
+    }
+    out.push(<span key={m.index}>{node}</span>)
+    last = m.index + m[0].length
+  }
+  if (last < text.length) out.push(text.slice(last))
+  return out
 }
 
 /** Source numbers the history actually cites. */
@@ -82,7 +131,7 @@ export function citedSources(text?: string) {
   return new Set([...(text ?? '').matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])))
 }
 
-function Prose({ title, text, target, cite = false }: { title: string; text?: string; target?: number; cite?: boolean }) {
+function Prose({ title, text, target, refs }: { title: string; text?: string; target?: number; refs?: Ref[] }) {
   const paras = toParagraphs(text, target)
   if (!paras.length) return null
   const seen = new Set<number>()
@@ -91,7 +140,7 @@ function Prose({ title, text, target, cite = false }: { title: string; text?: st
       <h2 className={`${H2} mb-3`}>{title}</h2>
       {paras.map((p, i) => (
         <p key={i} className={`text-[0.95rem] leading-relaxed ${i ? 'mt-3' : ''}`}>
-          {cite ? withCitations(p, seen) : p}
+          {refs ? withCitations(p, seen, refs) : p}
         </p>
       ))}
     </section>
@@ -99,7 +148,7 @@ function Prose({ title, text, target, cite = false }: { title: string; text?: st
 }
 
 export const AboutText = ({ entry }: { entry: EncyclopediaBag }) => <Prose title="About this design" text={entry.design?.blurb} />
-export const HistoryText = ({ entry }: { entry: EncyclopediaBag }) => <Prose title="History" text={entry.history} target={9999} cite />
+export const HistoryText = ({ entry }: { entry: EncyclopediaBag }) => <Prose title="History" text={entry.history} target={9999} refs={entry.references ?? []} />
 
 export function SourcesList({ entry }: { entry: EncyclopediaBag }) {
   const refs = entry.references ?? []
@@ -121,13 +170,26 @@ export function SourcesList({ entry }: { entry: EncyclopediaBag }) {
                 <span className="tabular-nums opacity-55 text-right pr-1">{n}.</span>
               )}
               <a href={r.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 decoration-[var(--tj-ink)]/30 hover:text-[var(--tj-red)] break-words">
-                {r.label} <span className="opacity-60">↗</span>
+                <LabelWithArrow label={r.label} />
               </a>
             </li>
           )
         })}
       </ol>
     </section>
+  )
+}
+
+/** Keeps the ↗ glued to the label's last word so it never wraps onto a line by itself. */
+function LabelWithArrow({ label }: { label: string }) {
+  const cut = label.lastIndexOf(' ')
+  return (
+    <>
+      {cut > 0 ? label.slice(0, cut + 1) : ''}
+      <span className="whitespace-nowrap">
+        {cut > 0 ? label.slice(cut + 1) : label} <span className="opacity-60">↗</span>
+      </span>
+    </>
   )
 }
 

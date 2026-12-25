@@ -207,7 +207,7 @@ body {
 }
 [id^="noteref-"]:target,
 li[id^="note-"]:target,
-a[id^="cite-"]:target,
+span[id^="cite-"]:target,
 li[id^="source-"]:target {
   border-radius: 0.2rem;
   animation: noteref-flash 2.6s ease-out forwards;
@@ -215,7 +215,7 @@ li[id^="source-"]:target {
 a[id^="noteref-"]:target,
 span[id^="noteref-"]:target sup a,
 li[id^="note-"]:target > a,
-a[id^="cite-"]:target,
+span[id^="cite-"]:target sup a,
 li[id^="source-"]:target > a:first-child {
   color: var(--tj-red);
 }
@@ -236,7 +236,7 @@ li[id^="source-"]:target > a:first-child {
   .confetti-particle { animation: none; opacity: 0; }
   [id^="noteref-"]:target,
   li[id^="note-"]:target,
-  a[id^="cite-"]:target,
+  span[id^="cite-"]:target,
   li[id^="source-"]:target {
     animation: none;
     background-color: rgba(234, 216, 168, 0.9);
