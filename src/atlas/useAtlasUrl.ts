@@ -1,0 +1,63 @@
+import { useMemo } from 'react'
+import { useSearchParams } from 'react-router'
+import { FULL_VIEW, VIEW_H, VIEW_W, clampView, type View } from '../map/geometry'
+import { ATLAS_MAX_ZOOM } from './useZoom'
+
+/**
+ * The atlas's state lives in its link, so any map can be shared:
+ *   /map?view=rarity&layers=stores,contours&at=612,240,3
+ * `view` and `layers` are left out when they're the defaults; `at` is the
+ * map-unit center and zoom, left out at full size. Switching views or layers
+ * adds a history step (Back undoes it); zooming and panning only update the
+ * current one.
+ */
+export function useAtlasUrl(viewIds: string[], overlayIds: string[], defaultOverlays: string[]) {
+  const [params, setParams] = useSearchParams()
+
+  const viewId = viewIds.includes(params.get('view') ?? '') ? params.get('view')! : viewIds[0]
+  const layersParam = params.get('layers')
+  const layers = useMemo(
+    () => new Set(layersParam === null ? defaultOverlays : layersParam.split(',').filter((id) => overlayIds.includes(id))),
+    [layersParam],
+  )
+  const initialView = useMemo(() => parseAt(params.get('at')), [])
+
+  const update = (patch: Record<string, string | null>, replace: boolean) =>
+    setParams(
+      (cur) => {
+        const next = new URLSearchParams(cur)
+        for (const [k, v] of Object.entries(patch)) {
+          if (v === null) next.delete(k)
+          else next.set(k, v)
+        }
+        return next
+      },
+      { replace, preventScrollReset: true },
+    )
+
+  const setView = (id: string) => update({ view: id === viewIds[0] ? null : id }, false)
+  const setLayer = (id: string, on: boolean) => {
+    const next = new Set(layers)
+    if (on) next.add(id)
+    else next.delete(id)
+    const ordered = overlayIds.filter((o) => next.has(o))
+    const isDefault = ordered.length === defaultOverlays.length && defaultOverlays.every((o) => next.has(o))
+    update({ layers: isDefault ? null : ordered.join(',') }, false)
+  }
+  const setAt = (v: View) => {
+    const zoom = VIEW_W / v.w
+    update({ at: zoom <= 1.01 ? null : `${Math.round(v.x + v.w / 2)},${Math.round(v.y + v.h / 2)},${+zoom.toFixed(2)}` }, true)
+  }
+
+  return { viewId, layers, initialView, setView, setLayer, setAt }
+}
+
+function parseAt(at: string | null): View | undefined {
+  if (!at) return undefined
+  const [x, y, z] = at.split(',').map(Number)
+  if (![x, y, z].every(Number.isFinite) || z <= 1) return undefined
+  const zoom = Math.min(ATLAS_MAX_ZOOM, z)
+  const w = VIEW_W / zoom
+  const h = (w * VIEW_H) / VIEW_W
+  return clampView({ x: x - w / 2, y: y - h / 2, w, h }, ATLAS_MAX_ZOOM) ?? FULL_VIEW
+}

@@ -6,6 +6,7 @@ import AtlasMap from '../atlas/AtlasMap'
 import MapKey from '../atlas/MapKey'
 import { DEFAULT_OVERLAYS, OVERLAYS, VIEWS } from '../atlas/layers'
 import { useAtlasData } from '../atlas/useAtlasData'
+import { useAtlasUrl } from '../atlas/useAtlasUrl'
 
 // Space kept under the map at the bottom of the window.
 const BOTTOM_GAP = 16
@@ -16,8 +17,11 @@ const SMALL_SCREEN = '(max-width: 767px)'
 export default function MapPage() {
   useTitle('Bag Map', "Every Trader Joe's state and city bag and store on one map.")
   const { data, error } = useAtlasData()
-  const [viewId, setViewId] = useState(VIEWS[0].id)
-  const [on, setOn] = useState(() => new Set(DEFAULT_OVERLAYS))
+  const url = useAtlasUrl(
+    VIEWS.map((v) => v.id),
+    OVERLAYS.map((o) => o.id),
+    DEFAULT_OVERLAYS,
+  )
   const [small, setSmall] = useState(() => window.matchMedia?.(SMALL_SCREEN).matches ?? false)
   useLayoutEffect(() => {
     const mq = window.matchMedia?.(SMALL_SCREEN)
@@ -56,24 +60,17 @@ export default function MapPage() {
     }
   }, [data])
 
-  const view = VIEWS.find((v) => v.id === viewId) ?? VIEWS[0]
-  const overlays = OVERLAYS.filter((o) => on.has(o.id))
-  const toggle = (id: string, value: boolean) =>
-    setOn((cur) => {
-      const next = new Set(cur)
-      if (value) next.add(id)
-      else next.delete(id)
-      return next
-    })
+  const view = VIEWS.find((v) => v.id === url.viewId) ?? VIEWS[0]
+  const overlays = OVERLAYS.filter((o) => url.layers.has(o.id))
   const key = data && (
     <MapKey
       data={data}
       views={VIEWS}
       overlays={OVERLAYS}
       viewId={view.id}
-      onView={setViewId}
-      on={on}
-      onToggle={toggle}
+      onView={url.setView}
+      on={url.layers}
+      onToggle={url.setLayer}
       className={small ? 'mt-4' : 'absolute left-0 bottom-0 w-60'}
     />
   )
@@ -90,7 +87,7 @@ export default function MapPage() {
         </h1>
         <div ref={fitRef} className="mx-auto max-w-full">
           {data ? (
-            <AtlasMap data={data} view={view} overlays={overlays}>
+            <AtlasMap data={data} view={view} overlays={overlays} initialView={url.initialView} onViewChange={url.setAt}>
               {!small && key}
             </AtlasMap>
           ) : (
