@@ -15,6 +15,7 @@ import { hexagonsOverlay } from './overlays/hexagons'
 import { hotspotsOverlay } from './overlays/hotspots'
 import { farthestOverlay } from './overlays/farthest'
 import { centerOverlay } from './overlays/center'
+import { allStoresTourOverlay, bagTripOverlay } from './overlays/routes'
 import type { AtlasOverlay, AtlasView } from './types'
 
 /** Every view, in the order the Map Key lists them. The first is the default. */
@@ -33,6 +34,8 @@ export const OVERLAYS: AtlasOverlay[] = [
   contoursOverlay,
   farthestOverlay,
   centerOverlay,
+  bagTripOverlay,
+  allStoresTourOverlay,
 ]
 
 /** Overlays that are on when the page opens with no link settings. */
