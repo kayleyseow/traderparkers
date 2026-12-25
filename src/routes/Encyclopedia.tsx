@@ -322,14 +322,22 @@ export default function Encyclopedia() {
   // Phones have no side index, so a small switch pins to the bottom once the big one scrolls away.
   const toggleRef = useRef<HTMLDivElement>(null)
   const [toggleGone, setToggleGone] = useState(false)
+  // How far the pinned switch rises so it stops just above the footer instead of covering it.
+  const [pillLift, setPillLift] = useState(0)
   useEffect(() => {
     const check = () => {
       const el = toggleRef.current
       setToggleGone(Boolean(el && el.getBoundingClientRect().bottom < 0))
+      const footer = document.querySelector('footer[role="contentinfo"]')
+      setPillLift(footer ? Math.max(0, Math.round(window.innerHeight - footer.getBoundingClientRect().top)) : 0)
     }
     check()
     window.addEventListener('scroll', check, { passive: true })
-    return () => window.removeEventListener('scroll', check)
+    window.addEventListener('resize', check)
+    return () => {
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
   }, [encyclopedia])
 
   // The reverse trip: scroll up to the map and light that bag's sticker and state.
@@ -514,7 +522,7 @@ export default function Encyclopedia() {
             <div ref={toggleRef}>
               <ViewToggle view={view} onChange={switchView} />
             </div>
-            {toggleGone && <PhoneViewPill view={view} onChange={switchView} />}
+            {toggleGone && <PhoneViewPill view={view} onChange={switchView} lift={pillLift} />}
 
             {/* One side index for both views, outside the fade, so it never leaves the screen. */}
             <AlphabetScrubber
@@ -647,6 +655,8 @@ export default function Encyclopedia() {
           </>
         )}
       </div>
+      {/* Room for the phone view switch to dock in above the footer. */}
+      {toggleGone && <div aria-hidden className="md:hidden h-14" />}
       <Footer />
     </main>
   )
@@ -883,9 +893,9 @@ function StatNumeral({
   )
 }
 
-function PhoneViewPill({ view, onChange }: { view: EncyclopediaView; onChange: (v: EncyclopediaView) => void }) {
+function PhoneViewPill({ view, onChange, lift }: { view: EncyclopediaView; onChange: (v: EncyclopediaView) => void; lift: number }) {
   return (
-    <div className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center">
+    <div className="md:hidden fixed left-1/2 -translate-x-1/2 z-30 flex items-center" style={{ bottom: `calc(1rem + ${lift}px)` }}>
       <div
         role="tablist"
         aria-label="Encyclopedia view"
@@ -1085,7 +1095,6 @@ function GalleryCard({
 
   return (
     <Link
-      id={`bag-${bag.id}`}
       to={`/encyclopedia/${bag.id}`}
       onPointerEnter={startCycle}
       onPointerLeave={stopCycle}
