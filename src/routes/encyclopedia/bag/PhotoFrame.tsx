@@ -1,9 +1,13 @@
 import { useRef, useState } from 'react'
 import { photoUrl, type Angle } from '../../../bagPhotos'
-import { FRAME_ASPECT, type Item, type Model, angleLabel } from './model'
+import { FRAME_ASPECT, type Item, type Model, angleLabel, stepItem } from './model'
 import { FOCUS, LABEL, PanelGrain } from './ui'
 
-/** The bag photo. With more than one view: ‹ › inside the frame (on hover), arrow keys and swipe change the view. */
+/**
+ * The bag photo. With more than one view: ‹ › change it (inside the frame on hover on desktop,
+ * beside the frame on phones), as do the arrow keys and a swipe that drags the photo with the finger.
+ * A version with a single view steps to the next/previous version instead, when the bag has several.
+ */
 export function PhotoFrame({
   item,
   angle,
@@ -17,7 +21,20 @@ export function PhotoFrame({
   onStep: (dir: 1 | -1) => void
   className?: string
 }) {
-  const touchX = useRef<number | null>(null)
+  // Swipe: the photo follows the finger sideways; a vertical drag is left to the page scroll.
+  const touch = useRef<{ x: number; y: number; axis: 'x' | 'y' | null } | null>(null)
+  const [dragX, setDragX] = useState(0)
+  const [dragging, setDragging] = useState(false)
+  const [ghostX, setGhostX] = useState(0)
+  const endDrag = (dx: number) => {
+    touch.current = null
+    setDragging(false)
+    if (Math.abs(dx) > SWIPE_PX) {
+      setGhostX(dx)
+      onStep(dx < 0 ? 1 : -1)
+    } else setGhostX(0)
+    setDragX(0)
+  }
   const imgRef = useRef<HTMLImageElement>(null)
   const [loupe, setLoupe] = useState<Loupe | null>(null)
   const [zoomOn, setZoomOn] = useState(readZoomPref)
@@ -40,18 +57,34 @@ export function PhotoFrame({
     setGhost(shown)
     setShown(src)
   }
-  const multi = item.angles.length > 1
+  // ‹ › run through every photo: this version's sides, then on into the next version.
+  const multiAngle = item.angles.length > 1 && !!angle
   const pos = angle ? item.angles.indexOf(angle) + 1 : 0
   const n = item.angles.length
+  const prevItem = !multiAngle || pos === 1 ? stepItem(model, item, -1) : undefined
+  const nextItem = !multiAngle || pos === n ? stepItem(model, item, 1) : undefined
+  const multi = multiAngle || !!nextItem
   const alt = `${model.displayName}${model.single ? '' : `, ${item.name}`}${angle ? `, ${angleLabel(item, angle).toLowerCase()} view` : ''}`
+  const noun = model.noun.toLowerCase()
+  const prevLabel = prevItem
+    ? `Previous ${noun}: ${prevItem.name}`
+    : multiAngle ? `Previous view: ${angleLabel(item, item.angles[(pos - 2 + n) % n])}` : ''
+  const nextLabel = nextItem
+    ? `Next ${noun}: ${nextItem.name}`
+    : multiAngle ? `Next view: ${angleLabel(item, item.angles[pos % n])}` : ''
+  const groupLabel = multiAngle
+    ? `${alt}. View ${pos} of ${n}. Left and right arrow keys change the view.`
+    : `${alt}. ${model.noun} ${model.items.indexOf(item) + 1} of ${model.items.length}. Left and right arrow keys change the ${noun}.`
   return (
+    <div className="w-full flex items-center justify-center gap-2 md:block">
+      {multi && <SideArrow dir={-1} label={prevLabel} onClick={() => onStep(-1)} />}
     <div
-      className={`group/frame relative mx-auto w-full bg-[var(--tj-cream-dark)] border-2 border-[var(--tj-ink)] overflow-hidden shadow-[4px_4px_0_var(--tj-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--tj-red)]/50 ${className}`}
-      style={{ aspectRatio: aspect, ['--ar' as string]: aspect }}
+      className={`group/frame relative mx-auto w-full min-w-0 bg-[var(--tj-cream-dark)] border-2 border-[var(--tj-ink)] overflow-hidden shadow-[4px_4px_0_var(--tj-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--tj-red)]/50 ${className}`}
+      style={{ aspectRatio: aspect, ['--ar' as string]: aspect, touchAction: multi ? 'pan-y' : undefined }}
       tabIndex={multi ? 0 : undefined}
       role={multi ? 'group' : undefined}
       aria-roledescription={multi ? 'photo viewer' : undefined}
-      aria-label={multi ? `${alt}. View ${pos} of ${n}. Left and right arrow keys change the view.` : undefined}
+      aria-label={multi ? groupLabel : undefined}
       onKeyDown={(e) => {
         if (!multi) return
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
@@ -60,15 +93,25 @@ export function PhotoFrame({
         }
       }}
       onTouchStart={(e) => {
-        if (multi) touchX.current = e.touches[0].clientX
+        if (multi && e.touches.length === 1) touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, axis: null }
+      }}
+      onTouchMove={(e) => {
+        const t = touch.current
+        if (!t) return
+        const dx = e.touches[0].clientX - t.x
+        const dy = e.touches[0].clientY - t.y
+        if (!t.axis && Math.max(Math.abs(dx), Math.abs(dy)) > 8) {
+          t.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'
+          if (t.axis === 'x') setDragging(true)
+        }
+        if (t.axis === 'x') setDragX(dx)
       }}
       onTouchEnd={(e) => {
-        const x0 = touchX.current
-        touchX.current = null
-        if (x0 == null) return
-        const dx = e.changedTouches[0].clientX - x0
-        if (Math.abs(dx) > 40) onStep(dx < 0 ? 1 : -1)
+        const t = touch.current
+        if (!t) return
+        endDrag(t.axis === 'x' ? e.changedTouches[0].clientX - t.x : 0)
       }}
+      onTouchCancel={() => endDrag(0)}
     >
       <PanelGrain />
       <span className="pointer-events-none absolute inset-2 border border-[var(--tj-ink)]/25 z-10" aria-hidden />
@@ -78,10 +121,15 @@ export function PhotoFrame({
           ref={imgRef}
           onMouseMove={(e) => setLoupe(zoomOn && imgRef.current ? loupeAt(imgRef.current, e.clientX, e.clientY) : null)}
           onMouseLeave={() => setLoupe(null)}
-          style={{ cursor: 'crosshair' }}
+          style={{
+            cursor: 'crosshair',
+            transform: dragX ? `translateX(${dragX}px)` : undefined,
+            opacity: dragX ? Math.max(0.35, 1 - Math.abs(dragX) / 320) : undefined,
+            transition: dragging ? 'none' : 'transform 220ms ease-out, opacity 220ms ease-out',
+          }}
           src={photoUrl(src)}
           alt={alt}
-          className={`relative z-0 w-full h-full object-contain p-6 md:p-8 ${multi ? 'px-14! [@media(hover:none)]:px-6!' : ''} motion-safe:animate-[bag-photo-in_480ms_ease-in-out]`}
+          className={`relative z-0 w-full h-full object-contain p-6 md:p-8 ${multi ? 'md:[@media(hover:hover)]:px-14!' : ''} motion-safe:animate-[bag-photo-in_480ms_ease-in-out]`}
           draggable={false}
         />
       ) : (
@@ -96,11 +144,15 @@ export function PhotoFrame({
           alt=""
           aria-hidden
           draggable={false}
-          onAnimationEnd={() => setGhost(undefined)}
-          className={`pointer-events-none absolute inset-0 z-[1] w-full h-full object-contain p-6 md:p-8 ${multi ? 'px-14! [@media(hover:none)]:px-6!' : ''} animate-[bag-photo-out_480ms_ease-in-out_forwards] motion-reduce:hidden`}
+          onAnimationEnd={() => {
+            setGhost(undefined)
+            setGhostX(0)
+          }}
+          style={ghostX ? { transform: `translateX(${ghostX}px)`, opacity: 0.5 } : undefined}
+          className={`pointer-events-none absolute inset-0 z-[1] w-full h-full object-contain p-6 md:p-8 ${multi ? 'md:[@media(hover:hover)]:px-14!' : ''} animate-[bag-photo-out_480ms_ease-in-out_forwards] motion-reduce:hidden`}
         />
       )}
-      {multi && angle && (
+      {multiAngle && angle && (
         <span className={`${LABEL} absolute z-10 left-3 top-3 bg-[var(--tj-cream)] border border-[var(--tj-ink)] px-2 py-1 text-[0.58rem]`}>
           {angleLabel(item, angle)} · {pos}/{n}
         </span>
@@ -142,15 +194,19 @@ export function PhotoFrame({
           }}
         />
       )}
-      {multi && angle && (
+      {multi && (
         <>
-          <ViewArrow dir={-1} label={`Previous view: ${angleLabel(item, item.angles[(pos - 2 + n) % n])}`} onClick={() => onStep(-1)} />
-          <ViewArrow dir={1} label={`Next view: ${angleLabel(item, item.angles[pos % n])}`} onClick={() => onStep(1)} />
+          <ViewArrow dir={-1} label={prevLabel} onClick={() => onStep(-1)} />
+          <ViewArrow dir={1} label={nextLabel} onClick={() => onStep(1)} />
         </>
       )}
     </div>
+      {multi && <SideArrow dir={1} label={nextLabel} onClick={() => onStep(1)} />}
+    </div>
   )
 }
+
+const SWIPE_PX = 50
 
 const ZOOM_KEY = 'bag-zoom'
 function readZoomPref() {
@@ -218,7 +274,22 @@ function ViewArrow({ dir, label, onClick }: { dir: 1 | -1; label: string; onClic
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`absolute z-20 top-1/2 -translate-y-1/2 ${dir < 0 ? 'left-3' : 'right-3'} h-9 w-9 rounded-full flex items-center justify-center bg-[var(--tj-cream)]/85 border-2 border-[var(--tj-ink)] text-[var(--tj-ink)] text-xl leading-none pb-0.5 shadow-[2px_2px_0_var(--tj-ink)] opacity-0 group-hover/frame:opacity-90 hover:opacity-100! focus-visible:opacity-100 [@media(hover:none)]:hidden hover:bg-[var(--tj-cream)] active:translate-x-px active:shadow-[1px_1px_0_var(--tj-ink)] transition-opacity ${FOCUS}`}
+      className={`absolute z-20 top-1/2 -translate-y-1/2 ${dir < 0 ? 'left-3' : 'right-3'} h-9 w-9 rounded-full flex items-center justify-center bg-[var(--tj-cream)]/85 border-2 border-[var(--tj-ink)] text-[var(--tj-ink)] text-xl leading-none pb-0.5 shadow-[2px_2px_0_var(--tj-ink)] opacity-0 group-hover/frame:opacity-90 hover:opacity-100! focus-visible:opacity-100 max-md:hidden [@media(hover:none)]:hidden hover:bg-[var(--tj-cream)] active:translate-x-px active:shadow-[1px_1px_0_var(--tj-ink)] transition-opacity ${FOCUS}`}
+    >
+      <span aria-hidden>{dir < 0 ? '‹' : '›'}</span>
+    </button>
+  )
+}
+
+/** Phones: ‹ › sit beside the frame, always visible, instead of inside it on hover. */
+function SideArrow({ dir, label, onClick }: { dir: 1 | -1; label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className={`md:hidden shrink-0 h-9 w-9 rounded-full flex items-center justify-center bg-[var(--tj-cream)] border-2 border-[var(--tj-ink)] text-[var(--tj-ink)] text-xl leading-none pb-0.5 shadow-[2px_2px_0_var(--tj-ink)] active:translate-x-px active:translate-y-px active:shadow-[1px_1px_0_var(--tj-ink)] ${FOCUS}`}
     >
       <span aria-hidden>{dir < 0 ? '‹' : '›'}</span>
     </button>

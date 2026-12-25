@@ -22,6 +22,7 @@ import { AngleStrip, PhotoFrame } from './encyclopedia/bag/PhotoFrame'
 import { ColorArrows, VersionShelf } from './encyclopedia/bag/VersionShelf'
 import { EndBar, GUTTERED, MarginNav, useInView } from './encyclopedia/bag/BagNav'
 import { SeeAllSheet, photoCount } from './encyclopedia/bag/SeeAllSheet'
+import { PhotoDots } from './encyclopedia/bag/PhotoDots'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -160,6 +161,7 @@ function BagPage({ model, nb, ownedBag }: { model: Model; nb: Neighbors; ownedBa
         <div className="md:col-span-7">
           <div ref={photoCol} style={{ top: stickyTop }} className="md:sticky flex flex-col items-center">
             {item && <PhotoFrame model={model} item={item} angle={angle} onStep={stepAngle} className={FRAME_SIZING} />}
+            {item && <PhotoDots item={item} angle={angle} />}
             {item && <AngleStrip item={item} angle={angle} onPick={setAngle} />}
             {item && <AngleCaption item={item} angle={angle} className="mt-3 text-center max-w-md" />}
             <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">

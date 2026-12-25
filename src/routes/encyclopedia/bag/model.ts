@@ -236,6 +236,14 @@ export function neighbors(all: EncyclopediaBag[], id: string): Neighbors {
 
 export const shortName = (b: EncyclopediaBag) => b.region ?? b.name
 
+/** The version `dir` away in shelf order, wrapping; undefined when the bag has only one. */
+export function stepItem(model: Model, item: Item, dir: 1 | -1): Item | undefined {
+  const n = model.items.length
+  if (n < 2) return undefined
+  const i = model.items.indexOf(item)
+  return model.items[(i + dir + n) % n]
+}
+
 /* ───────── selection in the URL (?v=version&a=angle) ───────── */
 
 export function useSelection(model: Model) {
@@ -275,13 +283,19 @@ export function useSelection(model: Model) {
 
   const setAngle = useCallback((a: Angle) => item && write(item, a), [item, write])
 
+  /** Next/previous side of this version; a version with one side steps to the next/previous version instead (wrapping). */
   const stepAngle = useCallback(
     (dir: 1 | -1) => {
-      if (!item || !angle || item.angles.length < 2) return
-      const i = item.angles.indexOf(angle)
-      write(item, item.angles[(i + dir + item.angles.length) % item.angles.length])
+      if (!item) return
+      // One run through every photo: the sides of this color, then on into the next color.
+      const i = angle ? item.angles.indexOf(angle) : -1
+      const j = i + dir
+      if (angle && j >= 0 && j < item.angles.length) return write(item, item.angles[j])
+      const to = stepItem(model, item, dir)
+      if (to) return write(to, dir > 0 ? to.angles[0] : to.angles[to.angles.length - 1])
+      if (angle && item.angles.length > 1) write(item, item.angles[(j + item.angles.length) % item.angles.length])
     },
-    [item, angle, write],
+    [item, angle, write, model],
   )
 
   return { item, angle, select, setAngle, stepAngle }
