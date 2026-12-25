@@ -38,12 +38,39 @@ export function useZoom(svgRef: RefObject<SVGSVGElement | null>, ready: boolean)
   /** Pan by a fraction of the current view. */
   const panBy = (fx: number, fy: number) => setView((v) => ({ ...v, x: v.x + fx * v.w, y: v.y + fy * v.h }))
   const reset = () => setView(FULL_VIEW)
-  /** Center the view on a map point at a given zoom. */
-  const flyTo = (x: number, y: number, z: number) => {
+  // Smooth flights between views (skipped when the visitor prefers reduced motion).
+  const anim = useRef(0)
+  const animateTo = (target: View, ms = 900) => {
+    cancelAnimationFrame(anim.current)
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const from = viewRef.current
+    const to = clampView(target, ATLAS_MAX_ZOOM)
+    if (reduce || ms <= 0) {
+      setView(to)
+      return
+    }
+    const t0 = performance.now()
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / ms)
+      const e = ease(t)
+      // Zoom interpolates in log space so the flight feels even.
+      const w = Math.exp(Math.log(from.w) + (Math.log(to.w) - Math.log(from.w)) * e)
+      const cx = from.x + from.w / 2 + (to.x + to.w / 2 - from.x - from.w / 2) * e
+      const cy = from.y + from.h / 2 + (to.y + to.h / 2 - from.y - from.h / 2) * e
+      const h = (w * VIEW_H) / VIEW_W
+      setView({ x: cx - w / 2, y: cy - h / 2, w, h })
+      if (t < 1) anim.current = requestAnimationFrame(step)
+    }
+    anim.current = requestAnimationFrame(step)
+  }
+  /** Center the view on a map point at a given zoom, flying there smoothly. */
+  const flyTo = (x: number, y: number, z: number, ms = 900) => {
     const w = VIEW_W / z
     const h = (w * VIEW_H) / VIEW_W
-    setView({ x: x - w / 2, y: y - h / 2, w, h })
+    animateTo({ x: x - w / 2, y: y - h / 2, w, h }, ms)
   }
+  const flyHome = (ms = 900) => animateTo(FULL_VIEW, ms)
 
   // Wheel and trackpad pinch (ctrl+wheel) zoom around the cursor; iOS gesture
   // events are canceled so a pinch on the map doesn't zoom Safari.
@@ -162,5 +189,5 @@ export function useZoom(svgRef: RefObject<SVGSVGElement | null>, ready: boolean)
     f()
   }
 
-  return { view, setView, zoom, zoomBy, panBy, reset, flyTo, clientToSvg, handlers, onKeyDown, dragging }
+  return { view, setView, zoom, zoomBy, panBy, reset, flyTo, flyHome, clientToSvg, handlers, onKeyDown, dragging }
 }

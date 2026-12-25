@@ -15,7 +15,9 @@ const ToolsBar = forwardRef<HTMLSpanElement, {
   mapPx: number
   ruler: RulerPoints | null
   setRuler: (p: RulerPoints | null) => void
-}>(function ToolsBar({ view, mapPx, ruler, setRuler }, readoutRef) {
+  touring: boolean
+  onTour: () => void
+}>(function ToolsBar({ view, mapPx, ruler, setRuler, touring, onTour }, readoutRef) {
   // Miles per map unit near the middle of the view (Albers is close to true scale across the lower 48).
   const cx = view.x + view.w / 2
   const cy = view.y + view.h / 2
@@ -52,6 +54,14 @@ const ToolsBar = forwardRef<HTMLSpanElement, {
             Clear
           </button>
         )}
+        <button
+          type="button"
+          data-tour-ui
+          onClick={onTour}
+          className={`h-7 px-2.5 border-2 border-[var(--tj-ink)] shadow-[2px_2px_0_var(--tj-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)] ${touring ? 'bg-[var(--tj-ink)] text-[var(--tj-cream)]' : 'bg-[var(--tj-cream)] hover:bg-[var(--tj-ink)] hover:text-[var(--tj-cream)]'}`}
+        >
+          {touring ? '■ Stop tour' : '▶ Tour the bags'}
+        </button>
         <button
           type="button"
           aria-pressed={Boolean(ruler)}

@@ -64,7 +64,7 @@ export default function AtlasMap({
   const { zoom } = z
   const [active, setActive] = useState<Active | null>(null)
   const lastFocusRef = useRef<Element | null>(null)
-  if (apiRef) apiRef.current = { flyTo: z.flyTo, reset: z.reset }
+  if (apiRef) apiRef.current = { flyTo: z.flyTo, flyHome: z.flyHome, reset: z.reset }
 
   useEffect(() => {
     if (initialView) z.setView(initialView)

@@ -78,6 +78,9 @@ export type AtlasTool = {
 
 /** What the page can ask of the map. */
 export type AtlasApi = {
-  flyTo: (x: number, y: number, zoom: number) => void
+  /** Fly (smoothly, unless reduced motion) to a map point at a zoom level. */
+  flyTo: (x: number, y: number, zoom: number, ms?: number) => void
+  /** Fly back out to the whole map. */
+  flyHome: (ms?: number) => void
   reset: () => void
 }

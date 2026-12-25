@@ -7,6 +7,7 @@ import MapKey from '../atlas/MapKey'
 import StatsPanel from '../atlas/StatsPanel'
 import Facts from '../atlas/Facts'
 import DataMethods from '../atlas/DataMethods'
+import { TourCaption, useTour } from '../atlas/Tour'
 import { DEFAULT_OVERLAYS, OVERLAYS, VIEWS } from '../atlas/layers'
 import { useAtlasData } from '../atlas/useAtlasData'
 import { useAtlasUrl } from '../atlas/useAtlasUrl'
@@ -54,6 +55,7 @@ export default function MapPage() {
   const [ruler, setRuler] = useState<RulerPoints | null>(null)
   const readoutRef = useRef<HTMLSpanElement>(null)
   const apiRef = useRef<AtlasApi | null>(null)
+  const tour = useTour(data, apiRef)
   // Escape puts the ruler away.
   useLayoutEffect(() => {
     if (!ruler) return
@@ -122,7 +124,7 @@ export default function MapPage() {
         </h1>
         <div className="flex items-start gap-4">
           <div className="min-w-0 flex-1">
-            <div ref={fitRef} className="mx-auto max-w-full">
+            <div ref={fitRef} className="relative mx-auto max-w-full">
               {data ? (
                 <AtlasMap
                   data={data}
@@ -144,7 +146,20 @@ export default function MapPage() {
                   }}
                 />
               ) : null}
-              {data && <ToolsBar ref={readoutRef} view={mapView} mapPx={mapPx} ruler={ruler} setRuler={setRuler} />}
+              {tour.running && tour.at !== null && tour.stops[tour.at] && (
+                <TourCaption stop={tour.stops[tour.at]} index={tour.at} total={tour.stops.length} onStop={tour.stop} />
+              )}
+              {data && (
+                <ToolsBar
+                  ref={readoutRef}
+                  view={mapView}
+                  mapPx={mapPx}
+                  ruler={ruler}
+                  setRuler={setRuler}
+                  touring={tour.running}
+                  onTour={() => (tour.running ? tour.stop() : (setRuler(null), tour.start()))}
+                />
+              )}
               {!data && (
                 <p className="py-24 text-center font-[var(--tj-body)] italic opacity-70">{error ? "The map couldn't load. Try refreshing." : 'Unrolling the map…'}</p>
               )}

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router'
 import Landing from './routes/Landing'
 import Pantry from './routes/Pantry'
@@ -8,8 +8,10 @@ import BagDetail from './routes/BagDetail'
 import EncyclopediaDetail from './routes/EncyclopediaDetail'
 import About from './routes/About'
 import FrameTuner from './routes/FrameTuner'
-import MapPage from './routes/MapPage'
 import NotFound from './routes/NotFound'
+
+// The atlas is big and only /map uses it, so it loads when that page opens.
+const MapPage = lazy(() => import('./routes/MapPage'))
 
 export default function App() {
   return (
@@ -23,7 +25,14 @@ export default function App() {
         <Route path="/admin" element={<Admin />} />
         <Route path="/about" element={<About />} />
         <Route path="/bags/:slug" element={<BagDetail />} />
-        <Route path="/map" element={<MapPage />} />
+        <Route
+          path="/map"
+          element={
+            <Suspense fallback={<main className="min-h-screen bg-[var(--tj-cream)]" />}>
+              <MapPage />
+            </Suspense>
+          }
+        />
         <Route path="/dev/frames" element={<FrameTuner />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
