@@ -23,6 +23,7 @@ import { ColorArrows, VersionShelf } from './encyclopedia/bag/VersionShelf'
 import { EndBar, GUTTERED, MarginNav, useInView } from './encyclopedia/bag/BagNav'
 import { SeeAllSheet, photoCount } from './encyclopedia/bag/SeeAllSheet'
 import { PhotoDots } from './encyclopedia/bag/PhotoDots'
+import landingStyles from './Landing.module.css'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -51,9 +52,11 @@ export default function EncyclopediaDetail() {
   const ogPhoto = (titleEntry?.referencePhotos ?? titleEntry?.variants?.[0]?.referencePhotos)?.[0]
   const ogImage = ogPhoto ? `https://kayleyseow.github.io/traderparkers/${ogPhoto}` : undefined
   const displayName = titleEntry?.region ?? titleEntry?.name ?? 'Bag'
+  const missing = !!data && !titleEntry
 
   useTitle({
-    title: displayName,
+    title: missing ? 'No Such Tote' : displayName,
+    noindex: missing || undefined,
     description: seoDescription,
     canonical: titleEntry ? canonicalUrl : undefined,
     og: titleEntry
@@ -84,7 +87,7 @@ export default function EncyclopediaDetail() {
   const nb = useMemo(() => (data && entry ? neighbors(data.encyclopedia, entry.id) : {}), [data, entry])
 
   if (!data) return <LoadingState />
-  if (!entry || !model) return <NotInEncyclopedia id={id} />
+  if (!entry || !model) return <NotInEncyclopedia id={id} bags={data.encyclopedia} />
 
   const ownedBag = data.pantry.find((b) => b.encyclopediaId === entry.id)
 
@@ -318,31 +321,133 @@ function LoadingState() {
   )
 }
 
-function NotInEncyclopedia({ id }: { id?: string }) {
+function NotInEncyclopedia({ id, bags }: { id?: string; bags: EncyclopediaBag[] }) {
+  const matches = id ? closestBags(id, bags) : []
+  const scanned = (id ?? 'unknown').slice(0, 40)
   return (
-    <main className="relative min-h-screen bg-[var(--tj-cream)] text-[var(--tj-ink)] overflow-hidden">
+    <main className="relative min-h-screen flex flex-col bg-[var(--tj-cream)] text-[var(--tj-ink)] overflow-hidden">
       <CrumpleOverlay />
-      <div className="relative z-10 max-w-4xl mx-auto px-6 py-16 text-center">
+      <div className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-6 pt-6 md:pt-8">
         <TopNav />
-        <p className="font-[var(--tj-body)] tracking-[0.4em] text-xs uppercase font-semibold border border-[var(--tj-ink)] inline-block px-4 py-1.5 mb-6">
-          Not Found
-        </p>
-        <h1
-          className="text-[var(--tj-red)] text-6xl md:text-7xl leading-none"
-          style={{ fontFamily: 'var(--tj-script)' }}
-        >
-          {id ?? 'Unknown'}
-        </h1>
-        <p className="italic mt-6 opacity-70">
-          No encyclopedia entry by that ID.{' '}
-          <Link to="/encyclopedia" className="underline underline-offset-4">
-            Browse the full encyclopedia
-          </Link>{' '}
-          to find what you’re looking for.
-        </p>
+
+        <div className="max-w-2xl mx-auto">
+          <header className="text-center mb-10">
+            <p className="font-[var(--tj-body)] tracking-[0.4em] text-xs uppercase font-semibold border border-[var(--tj-ink)] inline-block px-4 py-1.5 mb-6">
+              Bag 404
+            </p>
+            <h1 className="text-[var(--tj-red)] text-6xl md:text-7xl leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
+              No Such Tote
+            </h1>
+            <p className="font-[var(--tj-body)] italic text-base md:text-lg mt-4 max-w-xl mx-auto opacity-75">
+              {matches.length
+                ? 'That one didn’t scan, but a few look awfully familiar.'
+                : 'We rang it up twice. The register has never heard of it.'}
+            </p>
+            <div className="mx-auto mt-6 h-px w-32 bg-[var(--tj-ink)]/40" />
+          </header>
+
+          {/* Receipt: the mistyped link rings up as a void, the closest bags as the line items. */}
+          <div className="bg-[var(--tj-kraft)] border-2 border-[var(--tj-ink)] p-6 md:p-8 mb-10 font-mono text-sm shadow-[4px_4px_0_0_var(--tj-ink)]">
+            <p className="tracking-[0.3em] text-center text-xs uppercase font-bold mb-4">✱ ✱ ✱  Encyclopedia Register  ✱ ✱ ✱</p>
+            <p className="flex justify-between gap-4 border-b border-dashed border-[var(--tj-ink)]/40 pb-3 mb-3">
+              <span className="truncate">
+                SCAN <span className="italic">{scanned}</span>
+              </span>
+              <span className="shrink-0 font-bold text-[var(--tj-red)]">VOID</span>
+            </p>
+            {matches.length > 0 ? (
+              <>
+                <p id="did-you-mean" className="tracking-[0.2em] text-xs uppercase font-bold mb-2">
+                  Did you mean
+                </p>
+                <ul aria-labelledby="did-you-mean" className="space-y-1">
+                  {matches.map((b, i) => (
+                    <li key={b.id}>
+                      <Link
+                        to={`/encyclopedia/${b.id}`}
+                        className={`group flex items-baseline gap-2 py-1 hover:text-[var(--tj-red)] ${FOCUS}`}
+                      >
+                        <span className="opacity-60 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="underline underline-offset-4 decoration-[var(--tj-ink)]/40 group-hover:decoration-[var(--tj-red)]">
+                          {(b.region ?? b.name).toUpperCase()}
+                        </span>
+                        {b.design?.subtitle && <span className="hidden sm:inline italic opacity-70 truncate">{b.design.subtitle}</span>}
+                        <span aria-hidden className="flex-1 border-b border-dotted border-[var(--tj-ink)]/40 translate-y-[-0.25em]" />
+                        <span className="shrink-0">{b.year ?? '—'}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <ul className="space-y-1.5 italic">
+                <li>☐ Every state bag, coast to coast</li>
+                <li>☐ The mystery pack (it was a mystery)</li>
+                <li>☐ Inside a bag, inside a bag</li>
+                <li>☐ Behind the canvas tote display</li>
+                <li>☐ The cooler bag, just in case</li>
+              </ul>
+            )}
+            <p className="tracking-[0.3em] text-center text-xs uppercase font-bold mt-5 pt-4 border-t border-dashed border-[var(--tj-ink)]/40">
+              {matches.length ? 'Thank you for shopping the encyclopedia' : 'Subtotal: one missing bag'}
+            </p>
+          </div>
+
+          <div className="text-center space-y-6 mb-6">
+            <p className="font-serif italic text-base opacity-75">Every real bag is still on the shelf.</p>
+            <div className={`${landingStyles.ctaRow} mx-auto`}>
+              <Link className={`${landingStyles.cta} ${landingStyles.ctaGhost}`} to="/encyclopedia">
+                Enter the Encyclopedia
+              </Link>
+              <Link className={`${landingStyles.cta} ${landingStyles.ctaGhost}`} to="/pantry">
+                Peruse Parker's Pantry
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
+      <Footer />
     </main>
   )
+}
+
+const squash = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '')
+const words = (s: string) => s.toLowerCase().normalize('NFD').split(/[^a-z0-9]+/).filter((w) => w.length > 1)
+
+function editDistance(a: string, b: string) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+    prev = cur
+  }
+  return prev[b.length]
+}
+
+/** Up to three bags whose ID, name or nickname looks like the mistyped link, best first. */
+function closestBags(id: string, bags: EncyclopediaBag[]) {
+  const q = squash(id)
+  const qWords = words(id)
+  if (!q) return []
+  const scored = bags.map((b) => {
+    const names = [b.id, b.name, b.region, b.design?.subtitle, b.region && `${b.region} ${b.name}`].filter(Boolean) as string[]
+    let best = 0
+    for (const n of names) {
+      const t = squash(n)
+      if (!t) continue
+      const spelling = 1 - editDistance(q, t) / Math.max(q.length, t.length)
+      const tWords = words(n)
+      const shared = qWords.filter((w) => tWords.some((x) => x === w || (Math.min(w.length, x.length) > 3 && (x.startsWith(w) || w.startsWith(x))))).length
+      // Every word of the link found in the name counts almost as much as a near-exact spelling.
+      const overlap = qWords.length ? (0.9 * shared) / qWords.length : 0
+      best = Math.max(best, spelling, overlap)
+    }
+    return { b, best }
+  })
+  const ranked = scored.filter((s) => s.best >= 0.55).sort((x, y) => y.best - x.best)
+  const top = ranked[0]?.best ?? 0
+  // Only offer runners-up that are nearly as good as the best match.
+  return ranked.filter((s) => s.best >= top - 0.15).slice(0, 3).map((s) => s.b)
 }
 
 function CrumpleOverlay() {

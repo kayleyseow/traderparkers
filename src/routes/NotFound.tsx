@@ -52,15 +52,15 @@ export default function NotFound() {
           <p className="font-serif italic text-base opacity-75">
             But the bazaar is still open. Come on in.
           </p>
-          <div className={landingStyles.ctaRow}>
+          <div className={`${landingStyles.ctaRow} mx-auto`}>
             <Link className={`${landingStyles.cta} ${landingStyles.ctaGhost}`} to="/">
               Hike to Home
             </Link>
             <Link className={`${landingStyles.cta} ${landingStyles.ctaGhost}`} to="/pantry">
-              Peer into Parker's Pantry
+              Peruse Parker's Pantry
             </Link>
             <Link className={`${landingStyles.cta} ${landingStyles.ctaGhost}`} to="/encyclopedia">
-              Explore the Encyclopedia
+              Enter the Encyclopedia
             </Link>
             <Link className={`${landingStyles.cta} ${landingStyles.ctaGhost}`} to="/about">
               About the Bazaar
