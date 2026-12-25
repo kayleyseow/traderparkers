@@ -13,6 +13,8 @@ export type AtlasData = {
   stores: Map<string, Store>
   /** Each store's position on the map canvas, by store number. */
   storePoints: Record<string, [number, number]>
+  /** Store numbers in each state (region id). */
+  storesByRegion: Map<string, string[]>
 }
 
 /** What a layer gets when it draws one copy of the map (main, or the Northeast inset). */
@@ -25,6 +27,8 @@ export type DrawContext = {
   zoom: number
   /** Open a bag's encyclopedia page. */
   openBag: (entryId: string) => void
+  /** Center the main map on a point (map units) at a zoom level. */
+  flyTo: (x: number, y: number, zoom: number) => void
 }
 
 /** A view decides how every state is shaded. Exactly one is on at a time. */

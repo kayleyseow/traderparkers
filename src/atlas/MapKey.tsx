@@ -31,14 +31,13 @@ export default function MapKey({
   /** Extra sections at the bottom (e.g. tools). */
   extra?: ReactNode
 }) {
-  // Open on tall screens; on short ones it starts folded so it doesn't cover the
-  // southwest. A visitor's own choice is remembered.
+  // Starts open; a visitor's own choice is remembered.
   const [open, setOpenState] = useState(() => {
     try {
       const saved = localStorage.getItem(OPEN_KEY)
       if (saved) return saved === '1'
     } catch {}
-    return window.innerHeight >= 860 || window.innerWidth < 768
+    return true
   })
   const setOpen = (f: (o: boolean) => boolean) =>
     setOpenState((o) => {
@@ -70,7 +69,7 @@ export default function MapKey({
           <path d="M1.5 6.5 L5 3 L8.5 6.5" fill="none" stroke="currentColor" strokeWidth={1.6} />
         </svg>
       </button>
-      <div id={bodyId} hidden={!open} className="border-t border-[var(--tj-ink)]/40 px-3 pt-2.5 pb-3 max-h-[min(70vh,34rem)] overflow-y-auto">
+      <div id={bodyId} hidden={!open} className="min-h-0 flex-1 border-t border-[var(--tj-ink)]/40 px-3 pt-2.5 pb-3 overflow-y-auto">
         {views.length > 1 && (
           <fieldset className="mb-3">
             <legend className={`${SMALL_CAPS} opacity-60 mb-1.5`}>View</legend>

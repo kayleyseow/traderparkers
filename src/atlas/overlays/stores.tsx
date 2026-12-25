@@ -1,27 +1,120 @@
-import type { AtlasOverlay } from '../types'
+import { waitingStates } from '../stats'
+import type { AtlasData, AtlasOverlay, DrawContext } from '../types'
 
-/** Every Trader Joe's store as a small dot; hover one for its name. */
-export const storesOverlay: AtlasOverlay = {
-  id: 'stores',
-  label: 'Stores',
-  icon: (
-    <svg aria-hidden width={8} height={8} viewBox="0 0 8 8" className="block shrink-0">
-      <circle cx={4} cy={4} r={3} fill="#fbf5e6" stroke="var(--tj-ink)" strokeWidth={1} />
-    </svg>
-  ),
-  Draw: ({ data, scale, zoom }) => {
-    const k = scale * Math.sqrt(zoom)
-    return (
-      <g aria-hidden className="us-map-stores-in">
-        {Object.entries(data.storePoints).map(([n, [x, y]]) => {
-          const st = data.stores.get(n)
+// About this many screen pixels apart before two stores merge into a cluster.
+const CLUSTER_PX = 13
+
+type Cluster = { x: number; y: number; stores: string[] }
+
+/** Greedy grid clustering in map units; cell size shrinks as the map zooms in. */
+function cluster(d: AtlasData, cell: number): Cluster[] {
+  const cells = new Map<string, Cluster>()
+  for (const [n, [x, y]] of Object.entries(d.storePoints)) {
+    const key = `${Math.floor(x / cell)},${Math.floor(y / cell)}`
+    const c = cells.get(key)
+    if (c) {
+      c.x = (c.x * c.stores.length + x) / (c.stores.length + 1)
+      c.y = (c.y * c.stores.length + y) / (c.stores.length + 1)
+      c.stores.push(n)
+    } else cells.set(key, { x, y, stores: [n] })
+  }
+  return [...cells.values()]
+}
+
+function Draw({ data, scale, zoom, inset, flyTo }: DrawContext) {
+  const k = scale * zoom
+  const groups = cluster(data, CLUSTER_PX / k)
+  const waiting = waitingStates(data)
+  return (
+    <g className="us-map-stores-in">
+      {/* States with stores but no bag yet: a dashed red outline. */}
+      <g className="pointer-events-none" fill="none" stroke="var(--tj-red)" strokeWidth={2 / k} strokeDasharray={`${4 / k} ${2.5 / k}`} strokeLinejoin="round">
+        {waiting.map((r) => (
+          <path key={r.id} d={r.d} />
+        ))}
+      </g>
+      <g aria-hidden>
+        {groups.map((g) => {
+          if (g.stores.length === 1) {
+            const n = g.stores[0]
+            const st = data.stores.get(n)
+            return (
+              <a key={n} href={st?.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} onClick={(e) => e.stopPropagation()} className="group/store">
+                <title>{st ? `${st.name} #${n} · ${st.city}, ${st.state}. Click for its store page.` : `Store #${n}`}</title>
+                <circle
+                  cx={g.x}
+                  cy={g.y}
+                  r={2.8 / k}
+                  fill="var(--tj-ink)"
+                  stroke="#fbf5e6"
+                  strokeWidth={0.9 / k}
+                  className="group-hover/store:fill-[var(--tj-red)]"
+                />
+              </a>
+            )
+          }
+          const r = (5.5 + Math.log2(g.stores.length) * 1.7) / k
+          const cities = [...new Set(g.stores.map((n) => data.stores.get(n)?.city).filter(Boolean))]
           return (
-            <circle key={n} cx={x} cy={y} r={1.7 / k} fill="#fbf5e6" stroke="var(--tj-ink)" strokeWidth={0.45 / k}>
-              {st && <title>{`${st.name} #${n} · ${st.city}, ${st.state}`}</title>}
-            </circle>
+            <g
+              key={g.stores[0]}
+              className="cursor-zoom-in group/cluster"
+              onClick={(e) => {
+                e.stopPropagation()
+                if (!inset) flyTo(g.x, g.y, Math.min(8, zoom * 2.5))
+                else flyTo(g.x, g.y, 6)
+              }}
+            >
+              <title>{`${g.stores.length} stores: ${cities.slice(0, 4).join(', ')}${cities.length > 4 ? '…' : ''}. Click to zoom in.`}</title>
+              <circle cx={g.x} cy={g.y} r={r} fill="var(--tj-ink)" stroke="#fbf5e6" strokeWidth={1 / k} className="group-hover/cluster:fill-[var(--tj-red)]" />
+              <text
+                x={g.x}
+                y={g.y}
+                dy="0.35em"
+                textAnchor="middle"
+                fill="#fbf5e6"
+                className="pointer-events-none font-[var(--tj-body)]"
+                style={{ fontSize: (g.stores.length > 99 ? 6.5 : 7.5) / k, fontWeight: 700 }}
+              >
+                {g.stores.length}
+              </text>
+            </g>
           )
         })}
       </g>
-    )
-  },
+    </g>
+  )
+}
+
+const dot = (
+  <svg aria-hidden width={8} height={8} viewBox="0 0 8 8" className="block shrink-0">
+    <circle cx={4} cy={4} r={3} fill="var(--tj-ink)" stroke="#fbf5e6" strokeWidth={1} />
+  </svg>
+)
+
+/** O1: every Trader Joe's store; nearby ones cluster until you zoom in. */
+export const storesOverlay: AtlasOverlay = {
+  id: 'stores',
+  label: 'Stores',
+  icon: dot,
+  Draw,
+  legend: (d) => (
+    <>
+      <li className="flex items-center gap-2">
+        <svg aria-hidden width={16} height={16} viewBox="0 0 16 16" className="block shrink-0">
+          <circle cx={8} cy={8} r={7} fill="var(--tj-ink)" stroke="#fbf5e6" strokeWidth={1} />
+          <text x={8} y={8} dy="0.35em" textAnchor="middle" fill="#fbf5e6" style={{ fontSize: 7, fontWeight: 700 }}>
+            12
+          </text>
+        </svg>
+        <span>Nearby stores; click to zoom</span>
+      </li>
+      <li className="flex items-center gap-2">
+        <svg aria-hidden width={16} height={10} viewBox="0 0 16 10" className="block shrink-0">
+          <rect x={1} y={1} width={14} height={8} fill="none" stroke="var(--tj-red)" strokeWidth={1.4} strokeDasharray="3 2" />
+        </svg>
+        <span>Stores, no bag yet ({waitingStates(d).length})</span>
+      </li>
+    </>
+  ),
 }

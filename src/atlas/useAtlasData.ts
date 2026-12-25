@@ -34,7 +34,13 @@ export function useAtlasData(): { data: AtlasData | null; error: boolean } {
           bagsByRegion.set(entry.stateCode, list)
         }
         const stores = new Map(storeList.map((st) => [String(st.storeNumber), st]))
-        setData({ map, byId, bagsByRegion, stores, storePoints })
+        const storesByRegion = new Map<string, string[]>()
+        for (const [n, st] of stores) {
+          const list = storesByRegion.get(st.state) ?? []
+          list.push(n)
+          storesByRegion.set(st.state, list)
+        }
+        setData({ map, byId, bagsByRegion, stores, storePoints, storesByRegion })
       })
       .catch(() => live && setError(true))
     return () => {

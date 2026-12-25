@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router'
 import {
   COMPASS,
@@ -33,6 +34,7 @@ export default function AtlasMap({
   overlays,
   initialView,
   onViewChange,
+  controlsTarget,
   children,
 }: {
   data: AtlasData
@@ -42,6 +44,8 @@ export default function AtlasMap({
   initialView?: View
   /** Called after the user zooms or pans (debounced). */
   onViewChange?: (v: View) => void
+  /** Where to put the zoom buttons (e.g. beside the map); under the map if not given. */
+  controlsTarget?: HTMLElement | null
   children?: ReactNode
 }) {
   const navigate = useNavigate()
@@ -146,7 +150,7 @@ export default function AtlasMap({
   const renderCopy = (scale: number) => {
     const inset = scale !== 1
     const k = scale * zoom
-    const ctx: DrawContext = { data, scale, inset, zoom, openBag }
+    const ctx: DrawContext = { data, scale, inset, zoom, openBag, flyTo: z.flyTo }
     const stateProps = (region: MapRegion) => {
       const interactive = view.interactive(region, data)
       return {
@@ -306,7 +310,10 @@ export default function AtlasMap({
         </g>
       </svg>
 
-      <ZoomControls zoom={zoom} onIn={() => z.zoomBy(1.6)} onOut={() => z.zoomBy(1 / 1.6)} onReset={z.reset} />
+      {(() => {
+        const controls = <ZoomControls zoom={zoom} onIn={() => z.zoomBy(1.6)} onOut={() => z.zoomBy(1 / 1.6)} onReset={z.reset} />
+        return controlsTarget ? createPortal(controls, controlsTarget) : controls
+      })()}
 
       <p className="sr-only" aria-live="polite">
         {activeRegion && (active?.pinned || active?.kbd) ? `${activeRegion.name}: ${view.describe(activeRegion, data)}` : ''}
@@ -336,7 +343,7 @@ const CONTROL =
 
 function ZoomControls({ zoom, onIn, onOut, onReset }: { zoom: number; onIn: () => void; onOut: () => void; onReset: () => void }) {
   return (
-    <div className="mt-3 flex justify-center gap-2 md:mt-0 md:absolute md:left-0 md:top-0 md:flex-col md:gap-1.5" role="group" aria-label="Map zoom">
+    <div className="mt-3 flex justify-center gap-2" role="group" aria-label="Map zoom">
       <button type="button" aria-label="Zoom in" onClick={onIn} disabled={zoom >= ATLAS_MAX_ZOOM - 0.01} className={CONTROL}>
         +
       </button>

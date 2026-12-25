@@ -11,7 +11,8 @@ import { useAtlasUrl } from '../atlas/useAtlasUrl'
 // Space kept under the map at the bottom of the window.
 const BOTTOM_GAP = 16
 const MIN_W = 320
-const SMALL_SCREEN = '(max-width: 767px)'
+// Below this width the Map Key sits under the map instead of beside it.
+const SMALL_SCREEN = '(max-width: 1023px)'
 
 /** The atlas: every bag and store on one full-screen map, with switchable views and layers. */
 export default function MapPage() {
@@ -35,12 +36,15 @@ export default function MapPage() {
   // height grows linearly with width, so a few proportional corrections
   // settle on the widest fit.
   const fitRef = useRef<HTMLDivElement>(null)
+  const [availH, setAvailH] = useState<number>()
+  const [controlsEl, setControlsEl] = useState<HTMLDivElement | null>(null)
   useLayoutEffect(() => {
     const el = fitRef.current
     if (!el || !data) return
     const fit = () => {
       const maxW = el.parentElement!.clientWidth
       const avail = window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - BOTTOM_GAP
+      setAvailH(avail)
       let w = maxW
       for (let i = 0; i < 4; i++) {
         el.style.width = `${w}px`
@@ -58,7 +62,7 @@ export default function MapPage() {
       ro.disconnect()
       window.removeEventListener('resize', fit)
     }
-  }, [data])
+  }, [data, small])
 
   const view = VIEWS.find((v) => v.id === url.viewId) ?? VIEWS[0]
   const overlays = OVERLAYS.filter((o) => url.layers.has(o.id))
@@ -71,7 +75,7 @@ export default function MapPage() {
       onView={url.setView}
       on={url.layers}
       onToggle={url.setLayer}
-      className={small ? 'mt-4' : 'absolute left-0 bottom-0 w-60'}
+      className={small ? 'mt-4 mx-auto max-w-xl' : 'flex flex-col min-h-0'}
     />
   )
 
@@ -85,13 +89,28 @@ export default function MapPage() {
         <h1 id="atlas-heading" className="sr-only">
           Bag Map
         </h1>
-        <div ref={fitRef} className="mx-auto max-w-full">
-          {data ? (
-            <AtlasMap data={data} view={view} overlays={overlays} initialView={url.initialView} onViewChange={url.setAt}>
-              {!small && key}
-            </AtlasMap>
-          ) : (
-            <p className="py-24 text-center font-[var(--tj-body)] italic opacity-70">{error ? "The map couldn't load. Try refreshing." : 'Unrolling the map…'}</p>
+        <div className="flex items-start gap-4">
+          <div className="min-w-0 flex-1">
+            <div ref={fitRef} className="mx-auto max-w-full">
+              {data ? (
+                <AtlasMap
+                  data={data}
+                  view={view}
+                  overlays={overlays}
+                  initialView={url.initialView}
+                  onViewChange={url.setAt}
+                  controlsTarget={small ? undefined : controlsEl}
+                />
+              ) : (
+                <p className="py-24 text-center font-[var(--tj-body)] italic opacity-70">{error ? "The map couldn't load. Try refreshing." : 'Unrolling the map…'}</p>
+              )}
+            </div>
+          </div>
+          {!small && data && (
+            <aside className="w-64 shrink-0 flex flex-col" style={{ maxHeight: availH }}>
+              <div ref={setControlsEl} className="mb-3 [&>div]:mt-0 [&>div]:justify-start" />
+              {key}
+            </aside>
           )}
         </div>
         {small && key}
