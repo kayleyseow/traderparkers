@@ -172,12 +172,14 @@ function clip(poly, a, b) {
 }
 const territories = {}
 for (const s of stores) {
-  const others = stores
-    .filter((o) => o !== s && (o.p[0] !== s.p[0] || o.p[1] !== s.p[1]))
-    .sort((a, b) => Math.hypot(a.p[0] - s.p[0], a.p[1] - s.p[1]) - Math.hypot(b.p[0] - s.p[0], b.p[1] - s.p[1]))
-    .slice(0, 60)
+  const dist = (o) => Math.hypot(o.p[0] - s.p[0], o.p[1] - s.p[1])
+  const others = stores.filter((o) => o !== s && (o.p[0] !== s.p[0] || o.p[1] !== s.p[1])).sort((a, b) => dist(a) - dist(b))
   let poly = BBOX
   for (const o of others) {
+    // A store more than twice as far as the cell's farthest corner can't cut it,
+    // and neither can anything farther; stop there (exact, not a nearest-k guess).
+    const reach = Math.max(...poly.map(([x, y]) => Math.hypot(x - s.p[0], y - s.p[1])))
+    if (dist(o) > 2 * reach) break
     poly = clip(poly, s.p, o.p)
     if (poly.length < 3) break
   }

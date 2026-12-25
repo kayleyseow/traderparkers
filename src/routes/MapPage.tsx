@@ -56,6 +56,16 @@ export default function MapPage() {
   const readoutRef = useRef<HTMLSpanElement>(null)
   const apiRef = useRef<AtlasApi | null>(null)
   const tour = useTour(data, apiRef)
+  // No scroll bounce on the map page: overscrolling past the footer showed a
+  // blank strip of plain background, and scroll gestures are busy zooming here.
+  useLayoutEffect(() => {
+    const html = document.documentElement
+    const prev = html.style.overscrollBehaviorY
+    html.style.overscrollBehaviorY = 'none'
+    return () => {
+      html.style.overscrollBehaviorY = prev
+    }
+  }, [])
   // Escape puts the ruler away.
   useLayoutEffect(() => {
     if (!ruler) return
