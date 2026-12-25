@@ -15,6 +15,8 @@ export type AtlasData = {
   storePoints: Record<string, [number, number]>
   /** Store numbers in each state (region id). */
   storesByRegion: Map<string, string[]>
+  /** Each bag's main color, picked from its photo (scripts/build-bag-colors.mjs). */
+  bagColors: Record<string, string>
 }
 
 /** What a layer gets when it draws one copy of the map (main, or the Northeast inset). */

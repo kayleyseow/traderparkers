@@ -22,8 +22,9 @@ export function useAtlasData(): { data: AtlasData | null; error: boolean } {
       getJson<EncyclopediaBag[]>('encyclopedia.json'),
       getJson<Store[]>('stores.json'),
       getJson<Record<string, [number, number]>>('store-points.json'),
+      getJson<Record<string, string>>('bag-colors.json').catch(() => ({})),
     ])
-      .then(([map, entries, storeList, storePoints]) => {
+      .then(([map, entries, storeList, storePoints, bagColors]) => {
         if (!live) return
         const byId = new Map(entries.map((b) => [b.id, b]))
         const bagsByRegion = new Map<string, EncyclopediaBag[]>()
@@ -40,7 +41,7 @@ export function useAtlasData(): { data: AtlasData | null; error: boolean } {
           list.push(n)
           storesByRegion.set(st.state, list)
         }
-        setData({ map, byId, bagsByRegion, stores, storePoints, storesByRegion })
+        setData({ map, byId, bagsByRegion, stores, storePoints, storesByRegion, bagColors })
       })
       .catch(() => live && setError(true))
     return () => {

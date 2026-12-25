@@ -8,6 +8,7 @@ import StatsPanel from '../atlas/StatsPanel'
 import { DEFAULT_OVERLAYS, OVERLAYS, VIEWS } from '../atlas/layers'
 import { useAtlasData } from '../atlas/useAtlasData'
 import { useAtlasUrl } from '../atlas/useAtlasUrl'
+import { useTimeline } from '../atlas/timeline'
 
 // Space kept under the map at the bottom of the window.
 const BOTTOM_GAP = 16
@@ -19,6 +20,8 @@ const SMALL_SCREEN = '(max-width: 1023px)'
 export default function MapPage() {
   useTitle('Bag Map', "Every Trader Joe's state and city bag and store on one map.")
   const { data, error } = useAtlasData()
+  // The release-year view's fill depends on the timeline, so redraw when it moves.
+  useTimeline()
   const url = useAtlasUrl(
     VIEWS.map((v) => v.id),
     OVERLAYS.map((o) => o.id),

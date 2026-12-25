@@ -2,8 +2,11 @@ import { bagsView } from './views/bags'
 import { storesView } from './views/stores'
 import { rarityView } from './views/rarity'
 import { storesBagsView } from './views/storesBags'
+import { yearsView } from './views/years'
+import { colorsView } from './views/colors'
 import { stickersOverlay } from './overlays/stickers'
 import { cityRingsOverlay } from './overlays/cityRings'
+import { landmarksOverlay } from './overlays/landmarks'
 import { storesOverlay } from './overlays/stores'
 import { storeCountsOverlay } from './overlays/storeCounts'
 import { territoriesOverlay } from './overlays/territories'
@@ -11,15 +14,17 @@ import { contoursOverlay } from './overlays/contours'
 import { hexagonsOverlay } from './overlays/hexagons'
 import { hotspotsOverlay } from './overlays/hotspots'
 import { farthestOverlay } from './overlays/farthest'
+import { centerOverlay } from './overlays/center'
 import type { AtlasOverlay, AtlasView } from './types'
 
 /** Every view, in the order the Map Key lists them. The first is the default. */
-export const VIEWS: AtlasView[] = [bagsView, storesView, storesBagsView, rarityView]
+export const VIEWS: AtlasView[] = [bagsView, yearsView, colorsView, storesView, storesBagsView, rarityView]
 
 /** Every overlay, in the order the Map Key lists them (within their group). Drawn in `z` order. */
 export const OVERLAYS: AtlasOverlay[] = [
   stickersOverlay,
   cityRingsOverlay,
+  landmarksOverlay,
   storesOverlay,
   storeCountsOverlay,
   hexagonsOverlay,
@@ -27,6 +32,7 @@ export const OVERLAYS: AtlasOverlay[] = [
   territoriesOverlay,
   contoursOverlay,
   farthestOverlay,
+  centerOverlay,
 ]
 
 /** Overlays that are on when the page opens with no link settings. */
