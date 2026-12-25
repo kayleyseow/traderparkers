@@ -28,16 +28,27 @@ const OUTPUT_PATH = resolve(__dirname, '..', 'public', 'data', 'stores.json')
 const STORE_URL_RE =
   /https:\/\/locations\.traderjoes\.com\/([a-z]{2})\/([^/]+)\/(\d+)\/?/g
 
+// Meta tags carry HTML-escaped text (e.g. "Coeur d&#x27;Alene"); turn it back into plain text.
+function decodeEntities(s) {
+  if (s == null) return s
+  const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) =>
+    e[0] === '#'
+      ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10))
+      : named[e.toLowerCase()] ?? m,
+  )
+}
+
 function extractMeta(html, property) {
   const re = new RegExp(
     `<meta\\s+property=["']${property}["']\\s+content=["']([^"']*)["']`,
     'i',
   )
-  return html.match(re)?.[1] ?? null
+  return decodeEntities(html.match(re)?.[1] ?? null)
 }
 
 function extractTitle(html) {
-  return html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim() ?? null
+  return decodeEntities(html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim() ?? null)
 }
 
 function extractZip(title) {
