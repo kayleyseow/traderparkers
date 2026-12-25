@@ -1,40 +1,39 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { EncyclopediaBag, PantryBag, Store } from '../types'
-import UsMap from '../UsMap'
+import { useLayoutEffect, useRef, useState } from 'react'
 import TopNav from '../TopNav'
 import Footer from '../Footer'
 import { useTitle } from '../useTitle'
+import AtlasMap from '../atlas/AtlasMap'
+import MapKey from '../atlas/MapKey'
+import { DEFAULT_OVERLAYS, OVERLAYS, VIEWS } from '../atlas/layers'
+import { useAtlasData } from '../atlas/useAtlasData'
 
-const BASE = import.meta.env.BASE_URL
-const NO_BAGS: PantryBag[] = []
-// Space kept under the map (and its legend) at the bottom of the window.
+// Space kept under the map at the bottom of the window.
 const BOTTOM_GAP = 16
 const MIN_W = 320
+const SMALL_SCREEN = '(max-width: 767px)'
 
-/** The Encyclopedia's heat map on its own page, with every store and city ring. */
+/** The atlas: every bag and store on one full-screen map, with switchable views and layers. */
 export default function MapPage() {
-  useTitle('Bag Map', "Every Trader Joe's state and city bag on one map.")
-  const [entries, setEntries] = useState<EncyclopediaBag[] | null>(null)
-  const [stores, setStores] = useState(new Map<string, Store>())
-  useEffect(() => {
-    fetch(`${BASE}data/encyclopedia.json`, { cache: 'no-cache' })
-      .then((r) => r.json() as Promise<EncyclopediaBag[]>)
-      .then(setEntries)
-      .catch(() => setEntries([]))
-    fetch(`${BASE}data/stores.json`, { cache: 'no-cache' })
-      .then((r) => r.json() as Promise<Store[]>)
-      .then((list) => setStores(new Map(list.map((st) => [String(st.storeNumber), st]))))
-      .catch(() => {})
+  useTitle('Bag Map', "Every Trader Joe's state and city bag and store on one map.")
+  const { data, error } = useAtlasData()
+  const [viewId, setViewId] = useState(VIEWS[0].id)
+  const [on, setOn] = useState(() => new Set(DEFAULT_OVERLAYS))
+  const [small, setSmall] = useState(() => window.matchMedia?.(SMALL_SCREEN).matches ?? false)
+  useLayoutEffect(() => {
+    const mq = window.matchMedia?.(SMALL_SCREEN)
+    if (!mq) return
+    const onChange = () => setSmall(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
   }, [])
-  const byId = useMemo(() => new Map((entries ?? []).map((b) => [b.id, b])), [entries])
 
-  // Full-screen sizing: the map and its legend fill the window without
-  // scrolling. Their height grows almost linearly with width, so a few
-  // proportional corrections settle on the widest fit.
+  // Full-screen sizing: the map fills the window without scrolling. Its
+  // height grows linearly with width, so a few proportional corrections
+  // settle on the widest fit.
   const fitRef = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const el = fitRef.current
-    if (!el || !entries) return
+    if (!el || !data) return
     const fit = () => {
       const maxW = el.parentElement!.clientWidth
       const avail = window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - BOTTOM_GAP
@@ -47,16 +46,37 @@ export default function MapPage() {
       }
     }
     fit()
-    // Refit when the window changes and when the map grows as its shapes load.
+    // Refit when the window changes size.
     const ro = new ResizeObserver(fit)
     ro.observe(el.parentElement!)
-    ro.observe(el)
     window.addEventListener('resize', fit)
     return () => {
       ro.disconnect()
       window.removeEventListener('resize', fit)
     }
-  }, [entries])
+  }, [data])
+
+  const view = VIEWS.find((v) => v.id === viewId) ?? VIEWS[0]
+  const overlays = OVERLAYS.filter((o) => on.has(o.id))
+  const toggle = (id: string, value: boolean) =>
+    setOn((cur) => {
+      const next = new Set(cur)
+      if (value) next.add(id)
+      else next.delete(id)
+      return next
+    })
+  const key = data && (
+    <MapKey
+      data={data}
+      views={VIEWS}
+      overlays={OVERLAYS}
+      viewId={view.id}
+      onView={setViewId}
+      on={on}
+      onToggle={toggle}
+      className={small ? 'mt-4' : 'absolute left-0 bottom-0 w-60'}
+    />
+  )
 
   return (
     <main className="relative min-h-screen bg-[var(--tj-cream)] text-[var(--tj-ink)] px-4 pt-6 md:pt-8 overflow-hidden">
@@ -64,25 +84,21 @@ export default function MapPage() {
       <div className="relative z-10 max-w-6xl mx-auto">
         <TopNav />
       </div>
-      <div className="relative z-10">
+      <section aria-labelledby="atlas-heading" className="relative z-10">
+        <h1 id="atlas-heading" className="sr-only">
+          Bag Map
+        </h1>
         <div ref={fitRef} className="mx-auto max-w-full">
-          {entries && (
-            <UsMap
-              catalog
-              hideTitle
-              wide
-              bordered={false}
-              allStores
-              cityRings
-              stickerToggle
-              title="Coast to Coast"
-              bags={NO_BAGS}
-              stores={stores}
-              encyclopediaById={byId}
-            />
+          {data ? (
+            <AtlasMap data={data} view={view} overlays={overlays}>
+              {!small && key}
+            </AtlasMap>
+          ) : (
+            <p className="py-24 text-center font-[var(--tj-body)] italic opacity-70">{error ? "The map couldn't load. Try refreshing." : 'Unrolling the map…'}</p>
           )}
         </div>
-      </div>
+        {small && key}
+      </section>
       <div className="relative z-10 max-w-6xl mx-auto">
         <Footer />
       </div>

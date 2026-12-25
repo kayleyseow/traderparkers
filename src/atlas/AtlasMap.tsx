@@ -1,0 +1,353 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useNavigate } from 'react-router'
+import {
+  COMPASS,
+  NE_BOX,
+  NE_BOX_H,
+  NE_CROP,
+  NE_SCALE,
+  NOBAG,
+  VIEW_H,
+  VIEW_W,
+  starPath,
+  type MapRegion,
+  type View,
+} from '../map/geometry'
+import { RegionCard } from '../map/RegionCard'
+import { ATLAS_MAX_ZOOM, useZoom } from './useZoom'
+import type { AtlasData, AtlasOverlay, AtlasView, DrawContext } from './types'
+
+const BASE = import.meta.env.BASE_URL
+
+type Active = { id: string; x: number; y: number; pinned: boolean; kbd?: boolean }
+
+/**
+ * The /map atlas: every state shaded by the current view, overlays drawn on
+ * top (on the main map and again inside the Northeast close-up), with zoom
+ * and pan on every screen size. `children` render over the map's corner
+ * (the Map Key).
+ */
+export default function AtlasMap({
+  data,
+  view,
+  overlays,
+  initialView,
+  onViewChange,
+  children,
+}: {
+  data: AtlasData
+  view: AtlasView
+  overlays: AtlasOverlay[]
+  /** Starting zoom/position, e.g. from the page link. */
+  initialView?: View
+  /** Called after the user zooms or pans (debounced). */
+  onViewChange?: (v: View) => void
+  children?: ReactNode
+}) {
+  const navigate = useNavigate()
+  const svgRef = useRef<SVGSVGElement>(null)
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const z = useZoom(svgRef, true)
+  const { zoom } = z
+  const [active, setActive] = useState<Active | null>(null)
+  const lastFocusRef = useRef<Element | null>(null)
+
+  useEffect(() => {
+    if (initialView) z.setView(initialView)
+    // Only on mount: later link changes come from this map itself.
+  }, [])
+
+  // Report zoom/pan changes once they settle.
+  useEffect(() => {
+    if (!onViewChange) return
+    const t = window.setTimeout(() => onViewChange(z.view), 250)
+    return () => window.clearTimeout(t)
+  }, [z.view.x, z.view.y, z.view.w])
+
+  // A pinned card closes on a tap outside the map or on Escape.
+  useEffect(() => {
+    if (!active?.pinned) return
+    const onDown = (e: PointerEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setActive(null)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setActive(null)
+      ;(lastFocusRef.current as HTMLElement | SVGElement | null)?.focus?.()
+    }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [active?.pinned])
+
+  // Any zoom or pan moves the map out from under an open card.
+  useEffect(() => setActive(null), [z.view.x, z.view.y, z.view.w])
+
+  const pointFor = (e: { clientX: number; clientY: number }) => {
+    const rect = wrapRef.current!.getBoundingClientRect()
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top }
+  }
+  const pointForRegion = (region: MapRegion) => {
+    const rect = svgRef.current!.getBoundingClientRect()
+    const wrap = wrapRef.current!.getBoundingClientRect()
+    const k = rect.width / z.view.w
+    return { x: rect.left - wrap.left + (region.centroid[0] - z.view.x) * k, y: rect.top - wrap.top + (region.centroid[1] - z.view.y) * k }
+  }
+  // Keep a keyboard-focused state on screen while zoomed in.
+  const revealRegion = (region: MapRegion) => {
+    const [cx, cy] = region.centroid
+    const v = z.view
+    if (cx >= v.x && cx <= v.x + v.w && cy >= v.y && cy <= v.y + v.h) return
+    z.setView({ ...v, x: cx - v.w / 2, y: cy - v.h / 2 })
+  }
+
+  const regionProps = (region: MapRegion, inset: boolean) => ({
+    role: inset ? undefined : 'button',
+    tabIndex: inset ? -1 : 0,
+    'aria-label': inset ? undefined : `${region.name}: ${view.describe(region, data)}`,
+    'aria-expanded': inset ? undefined : Boolean(active?.pinned && active.id === region.id),
+    onFocus: (e: React.FocusEvent<SVGElement>) => {
+      if (inset || active?.pinned || !e.currentTarget.matches(':focus-visible')) return
+      revealRegion(region)
+      requestAnimationFrame(() => setActive({ id: region.id, ...pointForRegion(region), pinned: false, kbd: true }))
+    },
+    onBlur: () => {
+      if (!inset && !active?.pinned) setActive((a) => (a?.id === region.id && a.kbd ? null : a))
+    },
+    onPointerMove: (e: React.PointerEvent) => {
+      if (e.pointerType !== 'mouse' || active?.pinned || z.dragging) return
+      setActive({ id: region.id, ...pointFor(e), pinned: false })
+    },
+    onPointerLeave: (e: React.PointerEvent) => {
+      if (e.pointerType === 'mouse' && !active?.pinned) setActive(null)
+    },
+    onClick: (e: React.MouseEvent) => {
+      const same = active?.pinned && active.id === region.id
+      setActive(same ? null : { id: region.id, ...pointFor(e), pinned: true })
+    },
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      e.preventDefault()
+      lastFocusRef.current = e.currentTarget
+      setActive({ id: region.id, ...pointForRegion(region), pinned: true, kbd: true })
+    },
+  })
+
+  const { map } = data
+  const dc = map.regions.find((r) => r.id === 'DC')
+  const activeRegion = active ? map.regions.find((r) => r.id === active.id) : undefined
+  const openBag = (id: string) => navigate(`/encyclopedia/${id}`)
+
+  // One copy of the map; scale > 1 is the Northeast inset, whose strokes are
+  // shrunk so they render at the same visual weight.
+  const renderCopy = (scale: number) => {
+    const inset = scale !== 1
+    const k = scale * zoom
+    const ctx: DrawContext = { data, scale, inset, zoom, openBag }
+    const stateProps = (region: MapRegion) => {
+      const interactive = view.interactive(region, data)
+      return {
+        ...(interactive ? regionProps(region, inset || region.id === 'DC') : { 'aria-hidden': true as const }),
+        className: `${interactive ? 'cursor-pointer hover:brightness-75' : 'pointer-events-none'} outline-none transition-[fill,filter] duration-150`,
+        style: { fill: view.fill(region, data) },
+        stroke: NOBAG.outline,
+        strokeOpacity: NOBAG.outlineOpacity,
+        strokeLinejoin: 'round' as const,
+      }
+    }
+    return (
+      <g>
+        {map.regions.map((region) =>
+          region.id === 'DC' ? null : <path key={region.id} d={region.d} strokeWidth={NOBAG.outlineWidth / k} {...stateProps(region)} />,
+        )}
+        <path d={map.nation} fill="none" className="stroke-[var(--tj-ink)] pointer-events-none" strokeWidth={1.2 / k} strokeLinejoin="round" />
+        {activeRegion && activeRegion.id !== 'DC' && (
+          <>
+            <clipPath id={inset ? 'atlas-active-clip-inset' : 'atlas-active-clip'}>
+              <path d={activeRegion.d} />
+            </clipPath>
+            <path
+              d={activeRegion.d}
+              fill="none"
+              clipPath={`url(#${inset ? 'atlas-active-clip-inset' : 'atlas-active-clip'})`}
+              className="pointer-events-none"
+              stroke={NOBAG.outline}
+              strokeWidth={4 / k}
+              strokeLinejoin="round"
+            />
+          </>
+        )}
+        {dc &&
+          (inset ? (
+            <path d={starPath(dc.centroid[0], dc.centroid[1], 6)} {...stateProps(dc)} strokeWidth={(active?.id === 'DC' ? 2 : 1) / scale} />
+          ) : (
+            <circle cx={dc.centroid[0]} cy={dc.centroid[1]} r={2.6 / zoom} {...stateProps(dc)} strokeWidth={(active?.id === 'DC' ? 2 : 1) / k} />
+          ))}
+        {overlays.map(({ id, Draw }) => (
+          <g key={id} data-overlay={id}>
+            <Draw {...ctx} />
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  return (
+    <div ref={wrapRef} className="relative" onKeyDown={z.onKeyDown}>
+      <svg
+        ref={svgRef}
+        viewBox={`${z.view.x} ${z.view.y} ${z.view.w} ${z.view.h}`}
+        className="w-full h-auto block select-none"
+        role="group"
+        aria-label="Map of US states. Scroll or pinch to zoom, drag to move, tab through the states and press Enter for a state's bags."
+        style={{ touchAction: zoom > 1.01 ? 'none' : 'pan-y', cursor: z.dragging ? 'grabbing' : zoom > 1.01 ? 'grab' : undefined }}
+        {...z.handlers}
+      >
+        <defs>
+          {[
+            ['atlas-sticker', 1],
+            ['atlas-sticker-inset', NE_SCALE],
+          ].map(([id, s]) => {
+            // Sticker border and shadow stay the same on screen at any zoom.
+            const k = (s as number) * Math.pow(zoom, 0.8)
+            return (
+            <filter key={id as string} id={id as string} x="-30%" y="-30%" width="160%" height="160%">
+              <feMorphology in="SourceAlpha" operator="dilate" radius={1.6 / k} result="grow" />
+              <feFlood floodColor="#fbf5e6" result="paper" />
+              <feComposite in="paper" in2="grow" operator="in" result="border" />
+              <feMerge result="sticker">
+                <feMergeNode in="border" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+              <feDropShadow dx={0.8 / k} dy={1.2 / k} stdDeviation={0.8 / k} floodColor="#2a1f14" floodOpacity={0.45} />
+            </filter>
+            )
+          })}
+        </defs>
+        {/* Clicks on empty paper close a pinned card. */}
+        <rect x={0} y={0} width={VIEW_W} height={VIEW_H} fill="transparent" onClick={() => setActive(null)} />
+        {renderCopy(1)}
+
+        <rect
+          x={NE_CROP.x}
+          y={NE_CROP.y}
+          width={NE_CROP.w}
+          height={NE_CROP.h}
+          fill="none"
+          stroke="var(--tj-ink)"
+          strokeWidth={0.8 / zoom}
+          strokeDasharray={`${3 / zoom} ${2 / zoom}`}
+          className="pointer-events-none"
+        />
+        <g stroke="var(--tj-ink)" strokeWidth={0.6 / zoom} strokeDasharray={`${3 / zoom} ${2 / zoom}`} opacity={0.6} className="pointer-events-none">
+          <line x1={NE_CROP.x + NE_CROP.w} y1={NE_CROP.y} x2={NE_BOX.x} y2={NE_BOX.y} />
+          <line x1={NE_CROP.x + NE_CROP.w} y1={NE_CROP.y + NE_CROP.h} x2={NE_BOX.x} y2={NE_BOX.y + NE_BOX_H} />
+        </g>
+        <rect x={NE_BOX.x + 3} y={NE_BOX.y + 3} width={NE_BOX.w} height={NE_BOX_H} fill="var(--tj-ink)" className="pointer-events-none" />
+        <rect x={NE_BOX.x} y={NE_BOX.y} width={NE_BOX.w} height={NE_BOX_H} fill="var(--tj-cream)" stroke="var(--tj-ink)" strokeWidth={1.5} />
+        <text
+          aria-hidden
+          x={NE_BOX.x + NE_BOX.w / 2}
+          y={NE_BOX.y - 8}
+          textAnchor="middle"
+          className="fill-[var(--tj-ink)] font-[var(--tj-body)] uppercase"
+          style={{ fontSize: 10, letterSpacing: '0.3em', fontWeight: 600, opacity: 0.7 }}
+        >
+          Northeast
+        </text>
+        <svg
+          x={NE_BOX.x}
+          y={NE_BOX.y}
+          width={NE_BOX.w}
+          height={NE_BOX_H}
+          viewBox={`${NE_CROP.x} ${NE_CROP.y} ${NE_CROP.w} ${NE_CROP.h}`}
+          overflow="hidden"
+          aria-hidden
+        >
+          {renderCopy(NE_SCALE)}
+        </svg>
+
+        <g
+          role="button"
+          tabIndex={0}
+          aria-label="Show the whole map"
+          className="group/compass cursor-pointer outline-none"
+          onClick={(e) => {
+            e.stopPropagation()
+            z.reset()
+          }}
+          onKeyDown={(e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return
+            e.preventDefault()
+            z.reset()
+          }}
+        >
+          <title>Show the whole map</title>
+          <circle cx={COMPASS.x + COMPASS.size / 2} cy={COMPASS.y + COMPASS.size / 2} r={COMPASS.size / 2} fill="transparent" />
+          <image
+            href={`${BASE}decor/icons/compass-star.png`}
+            x={COMPASS.x}
+            y={COMPASS.y}
+            width={COMPASS.size}
+            height={COMPASS.size}
+            className="transition-opacity duration-150 group-hover/compass:opacity-75 group-focus-visible/compass:opacity-75"
+          />
+          {[
+            ['N', COMPASS.y - 4],
+            ['S', COMPASS.y + COMPASS.size + 24],
+          ].map(([t, y]) => (
+            <text key={t} x={COMPASS.x + COMPASS.size / 2} y={y} textAnchor="middle" fill="var(--tj-red)" style={{ fontFamily: 'var(--tj-script)', fontSize: 26 }}>
+              {t}
+            </text>
+          ))}
+        </g>
+      </svg>
+
+      <ZoomControls zoom={zoom} onIn={() => z.zoomBy(1.6)} onOut={() => z.zoomBy(1 / 1.6)} onReset={z.reset} />
+
+      <p className="sr-only" aria-live="polite">
+        {activeRegion && (active?.pinned || active?.kbd) ? `${activeRegion.name}: ${view.describe(activeRegion, data)}` : ''}
+      </p>
+
+      {activeRegion && wrapRef.current && (
+        <RegionCard
+          focusFirst={Boolean(active?.pinned && active.kbd)}
+          region={activeRegion}
+          list={(data.bagsByRegion.get(activeRegion.id) ?? []).map((entry) => ({ entry }))}
+          stores={data.stores}
+          x={active!.x}
+          y={active!.y}
+          containerLeft={wrapRef.current.getBoundingClientRect().left}
+          containerHeight={wrapRef.current.clientHeight}
+          pinned={active!.pinned}
+          catalog
+        />
+      )}
+      {children}
+    </div>
+  )
+}
+
+const CONTROL =
+  'h-9 w-9 flex items-center justify-center border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] text-[var(--tj-ink)] text-xl leading-none font-semibold shadow-[2px_2px_0_var(--tj-ink)] hover:bg-[var(--tj-ink)] hover:text-[var(--tj-cream)] disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)]'
+
+function ZoomControls({ zoom, onIn, onOut, onReset }: { zoom: number; onIn: () => void; onOut: () => void; onReset: () => void }) {
+  return (
+    <div className="mt-3 flex justify-center gap-2 md:mt-0 md:absolute md:left-0 md:top-0 md:flex-col md:gap-1.5" role="group" aria-label="Map zoom">
+      <button type="button" aria-label="Zoom in" onClick={onIn} disabled={zoom >= ATLAS_MAX_ZOOM - 0.01} className={CONTROL}>
+        +
+      </button>
+      <button type="button" aria-label="Zoom out" onClick={onOut} disabled={zoom <= 1.01} className={CONTROL}>
+        −
+      </button>
+      <button type="button" aria-label="Show the whole map" title="Show the whole map" onClick={onReset} disabled={zoom <= 1.01} className={CONTROL}>
+        <svg aria-hidden viewBox="0 0 16 16" width={15} height={15} fill="none" stroke="currentColor" strokeWidth={1.8}>
+          <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />
+        </svg>
+      </button>
+    </div>
+  )
+}

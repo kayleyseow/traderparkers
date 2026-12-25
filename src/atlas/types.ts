@@ -1,0 +1,58 @@
+import type { ReactNode } from 'react'
+import type { EncyclopediaBag, Store } from '../types'
+import type { MapData, MapRegion } from '../map/geometry'
+
+/** Everything the atlas layers draw from, loaded once for the page. */
+export type AtlasData = {
+  map: MapData
+  /** Every encyclopedia bag, by id. */
+  byId: Map<string, EncyclopediaBag>
+  /** State and city bags, by the state (region id) they belong to. */
+  bagsByRegion: Map<string, EncyclopediaBag[]>
+  /** Trader Joe's stores, by store number. */
+  stores: Map<string, Store>
+  /** Each store's position on the map canvas, by store number. */
+  storePoints: Record<string, [number, number]>
+}
+
+/** What a layer gets when it draws one copy of the map (main, or the Northeast inset). */
+export type DrawContext = {
+  data: AtlasData
+  /** 1 on the main map; NE_SCALE in the inset, whose units are magnified. */
+  scale: number
+  inset: boolean
+  /** How far the main map is zoomed in (1 = whole map). Divide sizes by scale * zoom to keep them constant on screen. */
+  zoom: number
+  /** Open a bag's encyclopedia page. */
+  openBag: (entryId: string) => void
+}
+
+/** A view decides how every state is shaded. Exactly one is on at a time. */
+export type AtlasView = {
+  id: string
+  label: string
+  /** Fill color for a state. */
+  fill: (region: MapRegion, data: AtlasData) => string
+  /** Whether hovering or tapping the state opens its card. */
+  interactive: (region: MapRegion, data: AtlasData) => boolean
+  /** Short status read out for a state, e.g. "2 bags". */
+  describe: (region: MapRegion, data: AtlasData) => string
+  /** Legend entries for the Map Key. */
+  legend: (data: AtlasData) => ReactNode
+  /** One-line finding shown under the legend. */
+  finding?: (data: AtlasData) => string
+}
+
+/** An overlay draws on top of the states. Any number can be on. */
+export type AtlasOverlay = {
+  id: string
+  label: string
+  /** Small swatch or icon beside the overlay's switch in the Map Key. */
+  icon?: ReactNode
+  /** Draws one copy of the overlay; called for the main map and again for the inset. */
+  Draw: (props: DrawContext) => ReactNode
+  /** Extra legend entries shown while the overlay is on. */
+  legend?: (data: AtlasData) => ReactNode
+}
+
+export type Region = MapRegion
