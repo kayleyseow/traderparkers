@@ -418,8 +418,10 @@ export default function UsMap({
     }
   }
 
+  // Fingers pinch and drag; a mouse or pen drags a zoomed-in map with its main button.
   const onPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!canZoom || e.pointerType !== 'touch') return
+    if (!canZoom) return
+    if (e.pointerType !== 'touch' && (e.button !== 0 || zoom <= 1.01)) return
     const g = gestureRef.current
     if (g.pointers.size === 0) g.moved = false
     g.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
@@ -428,7 +430,7 @@ export default function UsMap({
 
   const onPointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const g = gestureRef.current
-    if (e.pointerType !== 'touch' || !g.pointers.has(e.pointerId)) return
+    if (!g.pointers.has(e.pointerId)) return
     g.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
     const pts = [...g.pointers.values()]
     const rect = svgRef.current!.getBoundingClientRect()
@@ -446,6 +448,8 @@ export default function UsMap({
       const dx = pts[0].x - g.origin.x
       const dy = pts[0].y - g.origin.y
       if (!g.moved && Math.hypot(dx, dy) < TAP_SLOP_PX) return
+      // Keep the drag going if the pointer leaves the map; held only once it's a drag, so a plain click still reaches its state.
+      if (!g.moved && e.pointerType !== 'touch') svgRef.current?.setPointerCapture(e.pointerId)
       g.moved = true
       const k = g.startView.w / rect.width
       setView(clampView({ ...g.startView, x: g.startView.x - dx * k, y: g.startView.y - dy * k }))
@@ -1202,7 +1206,12 @@ export default function UsMap({
                 ? "Map of US states by number of Trader Joe's bags. Tab through the states; press Enter to see a state's bags."
                 : "Map of US states by bag status. Tab through the states; press Enter to see a state's bags."
             }
-            style={canZoom ? { touchAction: zoom > 1.01 ? 'none' : 'pan-y' } : undefined}
+            // Unzoomed, pins near the edge (Seattle's on phones) may poke past it instead of being cut off.
+            style={
+              canZoom
+                ? { touchAction: zoom > 1.01 ? 'none' : 'pan-y', cursor: zoom > 1.01 ? 'grab' : undefined, overflow: zoom > 1.01 ? 'hidden' : 'visible' }
+                : { overflow: 'visible' }
+            }
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerEnd}
