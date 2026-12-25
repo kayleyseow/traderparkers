@@ -87,6 +87,8 @@ function Draw({ data, scale, inset, zoom }: DrawContext) {
 export const stickersOverlay: AtlasOverlay = {
   id: 'stickers',
   label: 'Bag stickers',
+  group: 'Bags',
+  z: 30,
   icon: (
     <svg aria-hidden width={12} height={14} viewBox="0 0 12 14" className="block shrink-0">
       <rect x={1.5} y={1.5} width={9} height={11} fill="#cc5f55" stroke="#fbf5e6" strokeWidth={1.4} transform="rotate(-8 6 7)" />

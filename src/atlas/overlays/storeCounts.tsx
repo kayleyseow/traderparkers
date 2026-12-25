@@ -61,6 +61,8 @@ function Draw({ data, scale, zoom, inset }: DrawContext) {
 export const storeCountsOverlay: AtlasOverlay = {
   id: 'counts',
   label: 'Store counts',
+  group: 'Stores',
+  z: 45,
   icon: (
     <span aria-hidden className="inline-block w-3 text-center font-bold text-[0.6rem] leading-none tracking-normal">
       #

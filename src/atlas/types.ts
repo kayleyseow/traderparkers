@@ -51,6 +51,10 @@ export type AtlasView = {
 export type AtlasOverlay = {
   id: string
   label: string
+  /** Heading the Map Key lists it under. */
+  group: 'Bags' | 'Stores' | 'Geography'
+  /** Draw order: lower draws first (underneath). Areas ~10, lines ~20, marks ~30, labels ~40. */
+  z: number
   /** Small swatch or icon beside the overlay's switch in the Map Key. */
   icon?: ReactNode
   /** Draws one copy of the overlay; called for the main map and again for the inset. */

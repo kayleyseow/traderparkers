@@ -4,6 +4,7 @@ import Footer from '../Footer'
 import { useTitle } from '../useTitle'
 import AtlasMap from '../atlas/AtlasMap'
 import MapKey from '../atlas/MapKey'
+import StatsPanel from '../atlas/StatsPanel'
 import { DEFAULT_OVERLAYS, OVERLAYS, VIEWS } from '../atlas/layers'
 import { useAtlasData } from '../atlas/useAtlasData'
 import { useAtlasUrl } from '../atlas/useAtlasUrl'
@@ -65,7 +66,7 @@ export default function MapPage() {
   }, [data, small])
 
   const view = VIEWS.find((v) => v.id === url.viewId) ?? VIEWS[0]
-  const overlays = OVERLAYS.filter((o) => url.layers.has(o.id))
+  const overlays = OVERLAYS.filter((o) => url.layers.has(o.id)).sort((a, b) => a.z - b.z)
   const key = data && (
     <MapKey
       data={data}
@@ -75,6 +76,7 @@ export default function MapPage() {
       onView={url.setView}
       on={url.layers}
       onToggle={url.setLayer}
+      extra={<StatsPanel data={data} />}
       className={small ? 'mt-4 mx-auto max-w-xl' : 'flex flex-col min-h-0'}
     />
   )

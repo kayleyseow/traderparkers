@@ -92,10 +92,11 @@ export default function MapKey({
         <ul className={`${SMALL_CAPS} flex flex-col gap-1.5`}>{view.legend(data)}</ul>
         {finding && <p className="mt-2 font-[var(--tj-body)] italic text-[0.8rem] leading-snug opacity-80">{finding}</p>}
 
-        <fieldset className="mt-3 border-t border-[var(--tj-ink)]/25 pt-2.5">
-          <legend className={`${SMALL_CAPS} opacity-60 mb-1.5 float-left w-full`}>Layers</legend>
+        {(['Bags', 'Stores', 'Geography'] as const).map((group) => (
+        <fieldset key={group} className="mt-3 border-t border-[var(--tj-ink)]/25 pt-2.5">
+          <legend className={`${SMALL_CAPS} opacity-60 mb-1.5 float-left w-full`}>{group}</legend>
           <ul className="clear-both space-y-1.5">
-            {overlays.map((o) => {
+            {overlays.filter((o) => o.group === group).map((o) => {
               const checked = on.has(o.id)
               return (
                 <li key={o.id}>
@@ -120,6 +121,7 @@ export default function MapKey({
             })}
           </ul>
         </fieldset>
+        ))}
         {extra}
       </div>
     </section>

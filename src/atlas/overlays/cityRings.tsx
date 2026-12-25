@@ -12,6 +12,8 @@ const ringIcon = (dashed: boolean) => (
 export const cityRingsOverlay: AtlasOverlay = {
   id: 'cities',
   label: 'City bags',
+  group: 'Bags',
+  z: 40,
   icon: ringIcon(false),
   Draw: ({ scale, zoom, data, openBag }) => <CityRings scale={scale} zoom={zoom} encyclopediaById={data.byId} onOpen={openBag} />,
   legend: () => (

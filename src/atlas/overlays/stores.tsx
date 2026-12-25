@@ -96,6 +96,8 @@ const dot = (
 export const storesOverlay: AtlasOverlay = {
   id: 'stores',
   label: 'Stores',
+  group: 'Stores',
+  z: 32,
   icon: dot,
   Draw,
   legend: (d) => (

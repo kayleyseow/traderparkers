@@ -230,83 +230,96 @@ export default function AtlasMap({
             </filter>
             )
           })}
+          {/* Engraved hatching for the contours' far-away areas; stays even on screen at any zoom. */}
+          {[
+            ['atlas-hatch', zoom],
+            ['atlas-hatch-inset', NE_SCALE * zoom],
+            ['atlas-hatch-legend', 1.6],
+          ].map(([id, k]) => (
+            <pattern key={id as string} id={id as string} patternUnits="userSpaceOnUse" width={4 / (k as number)} height={4 / (k as number)} patternTransform="rotate(45)">
+              <line x1={0} y1={0} x2={0} y2={4 / (k as number)} stroke="var(--tj-ink)" strokeOpacity={0.55} strokeWidth={0.9 / (k as number)} />
+            </pattern>
+          ))}
         </defs>
         {/* Clicks on empty paper close a pinned card. */}
         <rect x={0} y={0} width={VIEW_W} height={VIEW_H} fill="transparent" onClick={() => setActive(null)} />
         {renderCopy(1)}
 
-        <rect
-          x={NE_CROP.x}
-          y={NE_CROP.y}
-          width={NE_CROP.w}
-          height={NE_CROP.h}
-          fill="none"
-          stroke="var(--tj-ink)"
-          strokeWidth={0.8 / zoom}
-          strokeDasharray={`${3 / zoom} ${2 / zoom}`}
-          className="pointer-events-none"
-        />
-        <g stroke="var(--tj-ink)" strokeWidth={0.6 / zoom} strokeDasharray={`${3 / zoom} ${2 / zoom}`} opacity={0.6} className="pointer-events-none">
-          <line x1={NE_CROP.x + NE_CROP.w} y1={NE_CROP.y} x2={NE_BOX.x} y2={NE_BOX.y} />
-          <line x1={NE_CROP.x + NE_CROP.w} y1={NE_CROP.y + NE_CROP.h} x2={NE_BOX.x} y2={NE_BOX.y + NE_BOX_H} />
-        </g>
-        <rect x={NE_BOX.x + 3} y={NE_BOX.y + 3} width={NE_BOX.w} height={NE_BOX_H} fill="var(--tj-ink)" className="pointer-events-none" />
-        <rect x={NE_BOX.x} y={NE_BOX.y} width={NE_BOX.w} height={NE_BOX_H} fill="var(--tj-cream)" stroke="var(--tj-ink)" strokeWidth={1.5} />
-        <text
-          aria-hidden
-          x={NE_BOX.x + NE_BOX.w / 2}
-          y={NE_BOX.y - 8}
-          textAnchor="middle"
-          className="fill-[var(--tj-ink)] font-[var(--tj-body)] uppercase"
-          style={{ fontSize: 10, letterSpacing: '0.3em', fontWeight: 600, opacity: 0.7 }}
-        >
-          Northeast
-        </text>
-        <svg
-          x={NE_BOX.x}
-          y={NE_BOX.y}
-          width={NE_BOX.w}
-          height={NE_BOX_H}
-          viewBox={`${NE_CROP.x} ${NE_CROP.y} ${NE_CROP.w} ${NE_CROP.h}`}
-          overflow="hidden"
-          aria-hidden
-        >
-          {renderCopy(NE_SCALE)}
-        </svg>
-
-        <g
-          role="button"
-          tabIndex={0}
-          aria-label="Show the whole map"
-          className="group/compass cursor-pointer outline-none"
-          onClick={(e) => {
-            e.stopPropagation()
-            z.reset()
-          }}
-          onKeyDown={(e) => {
-            if (e.key !== 'Enter' && e.key !== ' ') return
-            e.preventDefault()
-            z.reset()
-          }}
-        >
-          <title>Show the whole map</title>
-          <circle cx={COMPASS.x + COMPASS.size / 2} cy={COMPASS.y + COMPASS.size / 2} r={COMPASS.size / 2} fill="transparent" />
-          <image
-            href={`${BASE}decor/icons/compass-star.png`}
-            x={COMPASS.x}
-            y={COMPASS.y}
-            width={COMPASS.size}
-            height={COMPASS.size}
-            className="transition-opacity duration-150 group-hover/compass:opacity-75 group-focus-visible/compass:opacity-75"
+        {/* The Northeast close-up and compass belong to the whole-map view; zoomed in, the map itself is the close-up. */}
+        <g className="transition-opacity duration-200" style={zoom > 1.3 ? { opacity: 0, pointerEvents: 'none', visibility: 'hidden' } : undefined}>
+          <rect
+            x={NE_CROP.x}
+            y={NE_CROP.y}
+            width={NE_CROP.w}
+            height={NE_CROP.h}
+            fill="none"
+            stroke="var(--tj-ink)"
+            strokeWidth={0.8 / zoom}
+            strokeDasharray={`${3 / zoom} ${2 / zoom}`}
+            className="pointer-events-none"
           />
-          {[
-            ['N', COMPASS.y - 4],
-            ['S', COMPASS.y + COMPASS.size + 24],
-          ].map(([t, y]) => (
-            <text key={t} x={COMPASS.x + COMPASS.size / 2} y={y} textAnchor="middle" fill="var(--tj-red)" style={{ fontFamily: 'var(--tj-script)', fontSize: 26 }}>
-              {t}
-            </text>
-          ))}
+          <g stroke="var(--tj-ink)" strokeWidth={0.6 / zoom} strokeDasharray={`${3 / zoom} ${2 / zoom}`} opacity={0.6} className="pointer-events-none">
+            <line x1={NE_CROP.x + NE_CROP.w} y1={NE_CROP.y} x2={NE_BOX.x} y2={NE_BOX.y} />
+            <line x1={NE_CROP.x + NE_CROP.w} y1={NE_CROP.y + NE_CROP.h} x2={NE_BOX.x} y2={NE_BOX.y + NE_BOX_H} />
+          </g>
+          <rect x={NE_BOX.x + 3} y={NE_BOX.y + 3} width={NE_BOX.w} height={NE_BOX_H} fill="var(--tj-ink)" className="pointer-events-none" />
+          <rect x={NE_BOX.x} y={NE_BOX.y} width={NE_BOX.w} height={NE_BOX_H} fill="var(--tj-cream)" stroke="var(--tj-ink)" strokeWidth={1.5} />
+          <text
+            aria-hidden
+            x={NE_BOX.x + NE_BOX.w / 2}
+            y={NE_BOX.y - 8}
+            textAnchor="middle"
+            className="fill-[var(--tj-ink)] font-[var(--tj-body)] uppercase"
+            style={{ fontSize: 10, letterSpacing: '0.3em', fontWeight: 600, opacity: 0.7 }}
+          >
+            Northeast
+          </text>
+          <svg
+            x={NE_BOX.x}
+            y={NE_BOX.y}
+            width={NE_BOX.w}
+            height={NE_BOX_H}
+            viewBox={`${NE_CROP.x} ${NE_CROP.y} ${NE_CROP.w} ${NE_CROP.h}`}
+            overflow="hidden"
+            aria-hidden
+          >
+            {renderCopy(NE_SCALE)}
+          </svg>
+
+          <g
+            role="button"
+            tabIndex={0}
+            aria-label="Show the whole map"
+            className="group/compass cursor-pointer outline-none"
+            onClick={(e) => {
+              e.stopPropagation()
+              z.reset()
+            }}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' && e.key !== ' ') return
+              e.preventDefault()
+              z.reset()
+            }}
+          >
+            <title>Show the whole map</title>
+            <circle cx={COMPASS.x + COMPASS.size / 2} cy={COMPASS.y + COMPASS.size / 2} r={COMPASS.size / 2} fill="transparent" />
+            <image
+              href={`${BASE}decor/icons/compass-star.png`}
+              x={COMPASS.x}
+              y={COMPASS.y}
+              width={COMPASS.size}
+              height={COMPASS.size}
+              className="transition-opacity duration-150 group-hover/compass:opacity-75 group-focus-visible/compass:opacity-75"
+            />
+            {[
+              ['N', COMPASS.y - 4],
+              ['S', COMPASS.y + COMPASS.size + 24],
+            ].map(([t, y]) => (
+              <text key={t} x={COMPASS.x + COMPASS.size / 2} y={y} textAnchor="middle" fill="var(--tj-red)" style={{ fontFamily: 'var(--tj-script)', fontSize: 26 }}>
+                {t}
+              </text>
+            ))}
+          </g>
         </g>
       </svg>
 
