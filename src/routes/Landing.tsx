@@ -48,7 +48,11 @@ export default function Landing() {
           </h1>
 
           <div className={styles.parkerQuestion}>
-            <h2 className={styles.parkerQuestionTitle}>Are you Parker?</h2>
+            <h2 className={styles.parkerQuestionTitle}>
+              <span aria-hidden className={styles.parkerQuestionStar}>★</span>
+              <span className={styles.parkerQuestionText}>Are you Parker?</span>
+              <span aria-hidden className={styles.parkerQuestionStar}>★</span>
+            </h2>
             <div className={styles.yesNoRow}>
               <Link
                 className={`${styles.cta} ${styles.ctaParker}`}
@@ -73,8 +77,9 @@ export default function Landing() {
               </Link>
               <button
                 type="button"
+                aria-pressed={revealed}
                 onClick={() => setRevealed(true)}
-                className={`${styles.cta} ${styles.ctaGhost}`}
+                className={`${styles.cta} ${styles.ctaGhost} ${styles.ctaNope}`}
               >
                 Nope, Just Browsing
               </button>
@@ -90,8 +95,8 @@ export default function Landing() {
               </p>
 
               <div className={styles.ctaRow}>
-                <Link className={`${styles.cta} ${styles.ctaGhost}`} to="/pantry">Peer into Parker's Pantry</Link>
-                <Link className={`${styles.cta} ${styles.ctaGhost}`} to="/encyclopedia">Explore the Encyclopedia</Link>
+                <Link className={`${styles.cta} ${styles.ctaGhost}`} to="/pantry">Peruse Parker's Pantry</Link>
+                <Link className={`${styles.cta} ${styles.ctaGhost}`} to="/encyclopedia">Enter the Encyclopedia</Link>
                 <Link className={`${styles.cta} ${styles.ctaGhost}`} to="/about">About the Bazaar</Link>
               </div>
             </>
