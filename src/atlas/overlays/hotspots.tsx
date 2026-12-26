@@ -45,7 +45,7 @@ export function hotspotSummary(d: AtlasData) {
 export const hotspotsOverlay: AtlasOverlay = {
   id: 'hotspots',
   label: 'Hot spots',
-  group: 'Geography',
+  group: 'Fun things',
   z: 12,
   icon: (
     <svg aria-hidden width={12} height={13} viewBox="-6 -6.5 12 13" className="block shrink-0">

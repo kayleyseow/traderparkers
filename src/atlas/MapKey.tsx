@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from 'react'
 import type { AtlasData, AtlasOverlay, AtlasView } from './types'
+import { OVERLAY_GROUPS } from './types'
 
 const OPEN_KEY = 'atlas-key-open'
 const SMALL_CAPS = 'font-[var(--tj-body)] tracking-[0.18em] text-[0.6rem] uppercase font-semibold'
@@ -94,7 +95,7 @@ export default function MapKey({
         <ul className={`${SMALL_CAPS} flex flex-col gap-1.5`}>{view.legend(data)}</ul>
         {finding && <p className="mt-2 font-[var(--tj-body)] italic text-[0.8rem] leading-snug opacity-80">{finding}</p>}
 
-        {(['Bags', 'Stores', 'Geography'] as const).map((group) => (
+        {OVERLAY_GROUPS.map((group) => (
         <fieldset key={group} className="mt-3 border-t border-[var(--tj-ink)]/25 pt-2.5">
           <legend className={`${SMALL_CAPS} opacity-60 mb-1.5 float-left w-full`}>{group}</legend>
           <ul className="clear-both space-y-1.5">

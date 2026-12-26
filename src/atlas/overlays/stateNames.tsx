@@ -74,7 +74,7 @@ function Draw(ctx: DrawContext) {
 export const stateNamesOverlay: AtlasOverlay = {
   id: 'states',
   label: 'State names',
-  group: 'Geography',
+  group: 'Labels',
   z: 43,
   icon: (
     <span aria-hidden className="inline-block w-3 text-center font-bold text-[0.5rem] leading-none tracking-normal">

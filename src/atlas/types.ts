@@ -60,11 +60,14 @@ export type AtlasView = {
 }
 
 /** An overlay draws on top of the states. Any number can be on. */
+/** The Map Key's layer groups, in order: labels last, as they're more settings than layers. */
+export const OVERLAY_GROUPS = ['Bags', 'Stores', 'Geography', 'Fun things', 'Labels'] as const
+
 export type AtlasOverlay = {
   id: string
   label: string
   /** Heading the Map Key lists it under. */
-  group: 'Bags' | 'Stores' | 'Geography'
+  group: (typeof OVERLAY_GROUPS)[number]
   /** Draw order: lower draws first (underneath). Areas ~10, lines ~20, marks ~30, labels ~40. */
   z: number
   /** Small swatch or icon beside the overlay's switch in the Map Key. */

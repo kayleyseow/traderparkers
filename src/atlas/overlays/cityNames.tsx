@@ -190,7 +190,7 @@ function Draw(ctx: DrawContext) {
 export const cityNamesOverlay: AtlasOverlay = {
   id: 'places',
   label: 'City names',
-  group: 'Geography',
+  group: 'Labels',
   z: 44,
   icon: (
     <svg aria-hidden width={12} height={12} viewBox="0 0 12 12" className="block shrink-0">

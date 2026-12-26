@@ -247,7 +247,7 @@ function TourLegend() {
 export const bagTripOverlay: AtlasOverlay = {
   id: 'bag-trip',
   label: 'Bag road trip',
-  group: 'Geography',
+  group: 'Fun things',
   z: 55,
   icon: (
     <svg aria-hidden width={14} height={10} viewBox="0 0 14 10" className="block shrink-0">
@@ -264,7 +264,7 @@ export const bagTripOverlay: AtlasOverlay = {
 export const allStoresTourOverlay: AtlasOverlay = {
   id: 'store-tour',
   label: 'Every-store tour',
-  group: 'Geography',
+  group: 'Fun things',
   z: 25,
   icon: (
     <svg aria-hidden width={14} height={10} viewBox="0 0 14 10" className="block shrink-0">

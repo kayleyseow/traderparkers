@@ -68,7 +68,7 @@ function Draw({ data, scale, zoom, inset, unitPx }: DrawContext) {
 export const neighborsOverlay: AtlasOverlay = {
   id: 'neighbors',
   label: 'Canada & Mexico',
-  group: 'Geography',
+  group: 'Labels',
   z: 2,
   icon: (
     <svg aria-hidden width={14} height={10} viewBox="0 0 14 10" className="block shrink-0">
