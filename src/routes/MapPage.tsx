@@ -183,8 +183,7 @@ export default function MapPage() {
             Every Bag, Every Store
           </h1>
           <p className="font-[var(--tj-body)] italic text-base md:text-lg mt-4 max-w-xl mx-auto opacity-75">
-            Every Trader Joe’s state and city bag and all of its stores, laid out on one sheet of paper.
-            <span className="hidden lg:inline"> Scroll down and the map fills the screen.</span>
+            Geography geek corner; hurry up and scroll!
           </p>
           <div className="mx-auto mt-6 h-px w-32 bg-[var(--tj-ink)]/40" />
         </header>
