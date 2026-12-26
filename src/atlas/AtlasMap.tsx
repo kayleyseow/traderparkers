@@ -162,20 +162,11 @@ export default function AtlasMap({
     tabIndex: inset ? -1 : 0,
     'aria-label': inset ? undefined : `${region.name}: ${view.describe(region, data)}`,
     'aria-expanded': inset ? undefined : Boolean(active?.pinned && active.id === region.id),
+    // Cards open on a click or tap (or Enter), not on hover: on a map this busy,
+    // hover cards popped up constantly. Keyboard focus just keeps the state in view.
     onFocus: (e: React.FocusEvent<SVGElement>) => {
-      if (inset || active?.pinned || !e.currentTarget.matches(':focus-visible')) return
+      if (inset || !e.currentTarget.matches(':focus-visible')) return
       revealRegion(region)
-      requestAnimationFrame(() => setActive({ id: region.id, ...pointForRegion(region), pinned: false, kbd: true }))
-    },
-    onBlur: () => {
-      if (!inset && !active?.pinned) setActive((a) => (a?.id === region.id && a.kbd ? null : a))
-    },
-    onPointerMove: (e: React.PointerEvent) => {
-      if (e.pointerType !== 'mouse' || active?.pinned || z.dragging || tool) return
-      setActive({ id: region.id, ...pointFor(e), pinned: false })
-    },
-    onPointerLeave: (e: React.PointerEvent) => {
-      if (e.pointerType === 'mouse' && !active?.pinned) setActive(null)
     },
     onClick: (e: React.MouseEvent) => {
       const same = active?.pinned && active.id === region.id

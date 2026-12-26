@@ -2,6 +2,7 @@ import { starPath } from '../../map/geometry'
 import { LabelGrid, SIDES, labelScale, inView, sideBox, sideText, textWidth, type Box } from '../labels'
 import { useJson } from '../useJson'
 import { placeStateNames } from './stateNames'
+import { placeLandmarks, type Landmark } from './landmarks'
 import type { AtlasOverlay, DrawContext } from '../types'
 
 /** scripts/build-cities.mjs: t1 = big cities and capitals (p = population in thousands, c = capital); t2 = store towns (k = stores). */
@@ -16,7 +17,7 @@ export const TIER2_ZOOM = 4
 
 type Placed = { key: string; x: number; y: number; size: number; text: string; tx: ReturnType<typeof sideText>; mark: 'dot' | 'star' | 'tiny'; big?: boolean }
 
-function place(cities: Cities, ctx: DrawContext): Placed[] {
+function place(cities: Cities, ctx: DrawContext, landmarks: Landmark[] | null): Placed[] {
   const { scale, zoom, view, unitPx, inset } = ctx
   const eff = scale * zoom
   if (eff < TIER1_ZOOM) return []
@@ -25,6 +26,12 @@ function place(cities: Cities, ctx: DrawContext): Placed[] {
   const grid = new LabelGrid(40 * u)
   // Make room for the state names when they're on.
   if (ctx.layers.has('states')) for (const s of placeStateNames(ctx)) grid.add(s.box)
+  // And for the landmark pins and their names, which go in first.
+  if (landmarks && ctx.layers.has('landmarks')) {
+    const lm = placeLandmarks(landmarks, ctx)
+    lm.pins.forEach((b) => grid.add(b))
+    lm.labels.forEach(({ box }) => grid.add(box))
+  }
   const out: Placed[] = []
   const margin = 60 * u
   const tryPlace = (key: string, x: number, y: number, text: string, sizePx: number, markPx: number, mark: Placed['mark'], big?: boolean) => {
@@ -56,8 +63,9 @@ function place(cities: Cities, ctx: DrawContext): Placed[] {
 
 function Draw(ctx: DrawContext) {
   const cities = useJson<Cities>('cities.json')
+  const landmarks = useJson<Landmark[]>('landmarks.json')
   if (!cities) return null
-  const placed = place(cities, ctx)
+  const placed = place(cities, ctx, landmarks)
   if (!placed.length) return null
   const u = 1 / (ctx.unitPx * ctx.scale * ctx.zoom)
   return (
