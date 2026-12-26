@@ -5,7 +5,7 @@ import { NE_CROP, NOBAG, starPath, type MapRegion, type View } from '../map/geom
 import { ATLAS_H as VIEW_H, ATLAS_W as VIEW_W, JUMPS, LENS, LENS_CLOSED, LENS_SCALE, fromLens } from './canvas'
 import { RegionCard } from '../map/RegionCard'
 import { StoreCard } from './StoreCard'
-import Sea from './Sea'
+import Sea, { SEA_TINT, SEA_TINT_D } from './Sea'
 import Locator from './Locator'
 import { GraticuleLabels, GraticuleLines } from './Graticule'
 import { ATLAS_MAX_ZOOM, useZoom } from './useZoom'
@@ -414,6 +414,7 @@ export default function AtlasMap({
               <rect x={LENS.x + 3} y={LENS.y + 3} width={LENS.w} height={LENS.h} fill="var(--tj-ink)" className="pointer-events-none" />
               <rect x={LENS.x} y={LENS.y} width={LENS.w} height={LENS.h} fill="var(--tj-cream)" stroke="var(--tj-ink)" strokeWidth={1.5} />
               <svg x={LENS.x} y={LENS.y} width={LENS.w} height={LENS.h} viewBox={`${NE_CROP.x} ${NE_CROP.y} ${NE_CROP.w} ${NE_CROP.h}`} overflow="hidden">
+                <path d={SEA_TINT_D} fill={SEA_TINT.fill} fillOpacity={SEA_TINT.opacity} className="pointer-events-none" />
                 {renderCopy(LENS_SCALE)}
               </svg>
               {/* Caption in the box's empty ocean corner. */}

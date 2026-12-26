@@ -12,10 +12,17 @@ const OCEANS = [
   'M478,610 L478,540 L540,470 L760,470 L800,520 L830,610 Z',
   // Atlantic: Florida's east coast up to Maine, south of New Brunswick (reaching
   // inland is fine; it stays east of the Great Lakes).
-  'M790,610 L790,430 L840,330 L880,260 L905,215 L945,185 L955,130 L975,110 L975,610 Z',
+  'M790,610 L790,430 L835,330 L860,250 L885,205 L925,175 L945,130 L962,105 L975,95 L975,610 Z',
   // Around Hawaii.
   'M200,515 L345,515 L345,610 L200,610 Z',
 ]
+
+// The sea's light blue wash covers the whole map behind the land (the lower
+// 48, Alaska and Hawaii are drawn on top), so water reads all the way round,
+// the Great Lakes included, while the paper still shows through. It reaches
+// past the edges so panning or the road trip's extra room never shows a gap.
+export const SEA_TINT_D = 'M-200,-200 H1175 V1100 H-200 Z'
+export const SEA_TINT = { fill: '#7fb0d8', opacity: 0.3 }
 
 // Each ripple: how far out from the coast (map units) and how strong.
 const RIPPLES: [number, number][] = [
@@ -58,6 +65,7 @@ export default function Sea({ map, zoom }: { map: MapData; zoom: number }) {
   const g = 1 / Math.pow(zoom, 0.75)
   return (
     <g aria-hidden className="pointer-events-none">
+      <path d={SEA_TINT_D} fill={SEA_TINT.fill} fillOpacity={SEA_TINT.opacity} />
       <defs>
         <clipPath id="atlas-oceans">
           {OCEANS.map((d) => (
