@@ -83,7 +83,7 @@ export default function DataMethods({ data }: { data: AtlasData }) {
         </ul>
         <p>
           <strong>Sources.</strong> Store addresses, coordinates and hours come from Trader Joe’s public store locator; elevations from the USGS
-          elevation service; bags from this site’s Encyclopedia. This is an unofficial fan copy, not affiliated with Trader Joe’s.
+          elevation service; rivers and lakes from Natural Earth (public domain, naturalearthdata.com); bags from this site’s Encyclopedia. This is an unofficial fan copy, not affiliated with Trader Joe’s.
         </p>
         <p>
           <strong>Map.</strong> Albers equal-area conic (the standard USA layout with Alaska and Hawaii moved in), drawn from the US Census state
