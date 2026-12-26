@@ -1,5 +1,5 @@
 import { starPath } from '../../map/geometry'
-import { LabelGrid, SIDES, inView, sideBox, sideText, textWidth, type Box } from '../labels'
+import { LabelGrid, SIDES, labelScale, inView, sideBox, sideText, textWidth, type Box } from '../labels'
 import { useJson } from '../useJson'
 import { placeStateNames } from './stateNames'
 import type { AtlasOverlay, DrawContext } from '../types'
@@ -21,6 +21,7 @@ function place(cities: Cities, ctx: DrawContext): Placed[] {
   const eff = scale * zoom
   if (eff < TIER1_ZOOM) return []
   const u = 1 / (unitPx * eff) // map units per screen pixel
+  const fit = labelScale(unitPx)
   const grid = new LabelGrid(40 * u)
   // Make room for the state names when they're on.
   if (ctx.layers.has('states')) for (const s of placeStateNames(ctx)) grid.add(s.box)
@@ -28,7 +29,7 @@ function place(cities: Cities, ctx: DrawContext): Placed[] {
   const margin = 60 * u
   const tryPlace = (key: string, x: number, y: number, text: string, sizePx: number, markPx: number, mark: Placed['mark'], big?: boolean) => {
     if (!inView(view, x, y, margin)) return
-    const size = sizePx * u
+    const size = sizePx * fit * u
     const w = textWidth(text, size)
     const h = size * 1.05
     const r = markPx * u

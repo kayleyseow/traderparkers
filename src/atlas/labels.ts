@@ -1,5 +1,8 @@
 import type { View } from '../map/geometry'
 
+/** Labels are set a little smaller on a phone-sized map (unitPx = screen px per map unit at zoom 1). */
+export const labelScale = (unitPx: number) => Math.min(1, Math.max(0.78, Math.sqrt(unitPx) / 1.05))
+
 /** [x0, y0, x1, y1] in map units. */
 export type Box = [number, number, number, number]
 

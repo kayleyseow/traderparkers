@@ -1,5 +1,5 @@
 import { inNeCrop } from '../../map/geometry'
-import { LabelGrid, inView, textWidth, type Box } from '../labels'
+import { LabelGrid, inView, labelScale, textWidth, type Box } from '../labels'
 import { NUDGE, boxes } from './storeCounts'
 import type { AtlasOverlay, DrawContext } from '../types'
 
@@ -15,7 +15,7 @@ export function placeStateNames({ data, scale, zoom, inset, view, unitPx, layers
   const full = eff >= FULL_NAMES_ZOOM
   const b = boxes(data.map)
   // The two-letter codes shrink a little on a phone-sized map so they fit inside their states.
-  const size = (full ? Math.min(13, 9.5 + zoom * 0.5) : Math.max(6.5, Math.min(9, 8.4 * Math.sqrt(unitPx * scale)))) * u
+  const size = (full ? Math.min(13, 9.5 + zoom * 0.5) * labelScale(unitPx) : Math.max(6.5, Math.min(9, 8.4 * Math.sqrt(unitPx * scale)))) * u
   const spacing = full ? 0.22 : 0.08
   // Store counts sit on the same spot; the name moves up out of their way.
   const countsUp = layers.has('counts') ? (10 / (scale * Math.min(zoom, 3))) / 2 + size / 2 + 1.5 * u : 0
@@ -47,7 +47,7 @@ export function placeStateNames({ data, scale, zoom, inset, view, unitPx, layers
 function Draw(ctx: DrawContext) {
   const placed = placeStateNames(ctx)
   return (
-    <g aria-hidden className="pointer-events-none font-[var(--tj-body)]" style={{ fontWeight: 700 }}>
+    <g aria-hidden className="pointer-events-none font-[var(--tj-body)]" style={{ fontWeight: 600 }}>
       {placed.map((p) => (
         <text
           key={p.id}
@@ -57,8 +57,8 @@ function Draw(ctx: DrawContext) {
           textAnchor="middle"
           fill="#3b2e22"
           stroke="#fbf5e6"
-          strokeOpacity={0.6}
-          strokeWidth={p.size * 0.2}
+          strokeOpacity={0.85}
+          strokeWidth={p.size * 0.16}
           strokeLinejoin="round"
           paintOrder="stroke"
           style={{ fontSize: p.size, letterSpacing: `${p.spacing}em` }}
