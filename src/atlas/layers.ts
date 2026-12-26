@@ -18,6 +18,7 @@ import { hotspotsOverlay } from './overlays/hotspots'
 import { farthestOverlay } from './overlays/farthest'
 import { centerOverlay } from './overlays/center'
 import { cityNamesOverlay } from './overlays/cityNames'
+import { stateNamesOverlay } from './overlays/stateNames'
 import { allStoresTourOverlay, bagTripOverlay } from './overlays/routes'
 import type { AtlasOverlay, AtlasView } from './types'
 
@@ -32,6 +33,7 @@ export const OVERLAYS: AtlasOverlay[] = [
   storesOverlay,
   storeCountsOverlay,
   nightOverlay,
+  stateNamesOverlay,
   cityNamesOverlay,
   hexagonsOverlay,
   hotspotsOverlay,
@@ -44,4 +46,4 @@ export const OVERLAYS: AtlasOverlay[] = [
 ]
 
 /** Overlays that are on when the page opens with no link settings. */
-export const DEFAULT_OVERLAYS = ['cities', 'places']
+export const DEFAULT_OVERLAYS = ['cities', 'states', 'places']

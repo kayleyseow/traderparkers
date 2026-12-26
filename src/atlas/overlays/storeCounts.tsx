@@ -3,7 +3,7 @@ import { storeCount } from '../stats'
 import type { AtlasOverlay, DrawContext } from '../types'
 
 // Hand-placed label spots where a state's centroid sits badly (map units).
-const NUDGE: Record<string, [number, number]> = {
+export const NUDGE: Record<string, [number, number]> = {
   FL: [810, 520],
   LA: [588, 470],
   MI: [668, 222],
@@ -16,7 +16,7 @@ const NUDGE: Record<string, [number, number]> = {
 }
 
 const BOXES = new WeakMap<MapData, ReturnType<typeof regionBoxes>>()
-const boxes = (map: MapData) => {
+export const boxes = (map: MapData) => {
   if (!BOXES.has(map)) BOXES.set(map, regionBoxes(map))
   return BOXES.get(map)!
 }

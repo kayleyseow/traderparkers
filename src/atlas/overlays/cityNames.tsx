@@ -1,6 +1,7 @@
 import { starPath } from '../../map/geometry'
 import { LabelGrid, SIDES, inView, sideBox, sideText, textWidth, type Box } from '../labels'
 import { useJson } from '../useJson'
+import { placeStateNames } from './stateNames'
 import type { AtlasOverlay, DrawContext } from '../types'
 
 /** scripts/build-cities.mjs: t1 = big cities and capitals (p = population in thousands, c = capital); t2 = store towns (k = stores). */
@@ -21,6 +22,8 @@ function place(cities: Cities, ctx: DrawContext): Placed[] {
   if (eff < TIER1_ZOOM) return []
   const u = 1 / (unitPx * eff) // map units per screen pixel
   const grid = new LabelGrid(40 * u)
+  // Make room for the state names when they're on.
+  if (ctx.layers.has('states')) for (const s of placeStateNames(ctx)) grid.add(s.box)
   const out: Placed[] = []
   const margin = 60 * u
   const tryPlace = (key: string, x: number, y: number, text: string, sizePx: number, markPx: number, mark: Placed['mark'], big?: boolean) => {
