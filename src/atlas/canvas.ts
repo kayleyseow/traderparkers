@@ -43,9 +43,28 @@ export const LENS_CLOSED = (() => {
   return `translate(${NE_CROP.x - LENS.x * s}px, ${NE_CROP.y - LENS.y * s}px) scale(${s})`
 })()
 
-/** Quick-jump areas (map units) for crowded parts of the map. */
-export const JUMPS: { id: string; label: string; box: [number, number, number, number] }[] = [
-  { id: 'northeast', label: 'Northeast', box: [780, 125, 945, 300] },
-  { id: 'west', label: 'West Coast', box: [20, 25, 205, 455] },
+/**
+ * Quick jumps, west to east. Metros frame their own stores (every store
+ * within `mi` miles of the center), so each lands at a useful zoom; the two
+ * regional ones use a fixed box in map units.
+ */
+export type Jump = { id: string; label: string } & ({ center: [number, number]; mi: number } | { box: [number, number, number, number] })
+export const JUMPS: Jump[] = [
+  { id: 'seattle', label: 'Seattle', center: [-122.3, 47.6], mi: 30 },
+  { id: 'portland', label: 'Portland', center: [-122.7, 45.5], mi: 20 },
+  { id: 'bay', label: 'Bay Area', center: [-122.2, 37.6], mi: 45 },
+  { id: 'la', label: 'Los Angeles', center: [-118.2, 34.05], mi: 45 },
+  { id: 'sd', label: 'San Diego', center: [-117.15, 32.9], mi: 30 },
+  { id: 'phoenix', label: 'Phoenix', center: [-111.95, 33.5], mi: 30 },
+  { id: 'denver', label: 'Denver', center: [-104.95, 39.7], mi: 30 },
+  { id: 'dfw', label: 'Dallas–Fort Worth', center: [-97.0, 32.85], mi: 35 },
+  { id: 'houston', label: 'Houston', center: [-95.45, 29.8], mi: 30 },
+  { id: 'chicago', label: 'Chicago', center: [-87.85, 41.9], mi: 35 },
+  { id: 'atlanta', label: 'Atlanta', center: [-84.35, 33.85], mi: 30 },
   { id: 'florida', label: 'Florida', box: [680, 445, 860, 605] },
+  { id: 'dc', label: 'Washington DC', center: [-77.1, 38.95], mi: 30 },
+  { id: 'philly', label: 'Philadelphia', center: [-75.2, 40.0], mi: 25 },
+  { id: 'nyc', label: 'New York', center: [-73.97, 40.75], mi: 30 },
+  { id: 'boston', label: 'Boston', center: [-71.1, 42.36], mi: 30 },
+  { id: 'northeast', label: 'Northeast', box: [780, 125, 945, 300] },
 ]

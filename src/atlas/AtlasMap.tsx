@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router'
 import { NE_CROP, NOBAG, starPath, type MapRegion, type View } from '../map/geometry'
-import { ATLAS_H as VIEW_H, ATLAS_W as VIEW_W, JUMPS, LENS, LENS_CLOSED, LENS_SCALE, fromLens } from './canvas'
+import { ATLAS_H as VIEW_H, ATLAS_W as VIEW_W, JUMPS, type Jump, LENS, LENS_CLOSED, LENS_SCALE, fromLens } from './canvas'
 import { RegionCard } from '../map/RegionCard'
+import { toMap } from '../map/projection'
 import { StoreCard } from './StoreCard'
 import Sea, { SEA_TINT, SEA_TINT_D } from './Sea'
 import Locator from './Locator'
@@ -443,7 +444,20 @@ export default function AtlasMap({
             onIn={() => z.zoomBy(1.6)}
             onOut={() => z.zoomBy(1 / 1.6)}
             onReset={() => z.flyHome()}
-            onJump={(box) => z.flyToBox(box)}
+            onJump={(j) => {
+              if ('box' in j) return z.flyToBox(j.box)
+              // A metro: frame its stores (within j.mi miles of its center).
+              const c = toMap(j.center)
+              if (!c) return
+              const r = j.mi / 3.05
+              const pts = Object.values(data.storePoints).filter(([x, y]) => Math.hypot(x - c[0], y - c[1]) <= r)
+              const xs = pts.map((p) => p[0])
+              const ys = pts.map((p) => p[1])
+              const box: [number, number, number, number] = pts.length
+                ? [Math.min(...xs) - 2, Math.min(...ys) - 2, Math.max(...xs) + 2, Math.max(...ys) + 2]
+                : [c[0] - r, c[1] - r, c[0] + r, c[1] + r]
+              z.flyToBox(box)
+            }}
             lensOpen={lensOpen}
             onLens={onLens}
           />
@@ -528,7 +542,7 @@ function ZoomControls({
   onIn: () => void
   onOut: () => void
   onReset: () => void
-  onJump: (box: [number, number, number, number]) => void
+  onJump: (j: Jump) => void
   lensOpen: boolean
   onLens?: (open: boolean) => void
 }) {
@@ -547,14 +561,26 @@ function ZoomControls({
           </svg>
         </button>
       </div>
-      <div className={`flex flex-wrap items-center justify-center gap-x-3 gap-y-1 ${SMALL_CAPS}`} role="group" aria-label="Jump to">
-        <span aria-hidden className="opacity-60">Jump to</span>
-        {JUMPS.map((j) => (
-          <button key={j.id} type="button" aria-label={`Jump to ${j.label}`} onClick={() => onJump(j.box)} className="underline underline-offset-4 hover:text-[var(--tj-red)]">
-            {j.label}
-          </button>
-        ))}
-      </div>
+      <label className={`flex items-center gap-2 ${SMALL_CAPS}`}>
+        <span className="opacity-60">Jump to</span>
+        <select
+          value=""
+          onChange={(e) => {
+            const j = JUMPS.find((x) => x.id === e.target.value)
+            if (j) onJump(j)
+          }}
+          className="h-8 border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] px-2 font-[var(--tj-body)] text-sm normal-case tracking-normal shadow-[2px_2px_0_var(--tj-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)]"
+        >
+          <option value="" disabled>
+            Choose a place…
+          </option>
+          {JUMPS.map((j) => (
+            <option key={j.id} value={j.id}>
+              {j.label}
+            </option>
+          ))}
+        </select>
+      </label>
       {onLens && (
         <label className={`flex items-center gap-2 cursor-pointer select-none ${SMALL_CAPS}`}>
           <input type="checkbox" checked={lensOpen} onChange={(e) => onLens(e.target.checked)} className="peer sr-only" />
