@@ -36,7 +36,7 @@ export default function StatsPanel({ data }: { data: AtlasData }) {
 function Headline({ value, children }: { value: ReactNode; children: ReactNode }) {
   return (
     <div className="min-w-0">
-      <div className="text-[var(--tj-red)] text-[2rem] leading-none tabular-nums" style={{ fontFamily: 'var(--tj-label)' }}>
+      <div className="text-[var(--tj-red)] text-[2.1rem] leading-none font-black tracking-[-0.01em] [font-variant-numeric:lining-nums_tabular-nums]" style={{ fontFamily: 'var(--tj-body)' }}>
         {value}
       </div>
       <div className={`${SMALL_CAPS} mt-1 leading-snug`}>{children}</div>
