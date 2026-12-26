@@ -7,6 +7,7 @@ import MapKey from '../atlas/MapKey'
 import StatsPanel from '../atlas/StatsPanel'
 import Facts from '../atlas/Facts'
 import DataMethods from '../atlas/DataMethods'
+import ScrollGate from '../atlas/ScrollGate'
 import { TourCaption, useTour } from '../atlas/Tour'
 import { RoadTripPanel, useRoadTrip } from '../atlas/RoadTrip'
 import Celebration from '../atlas/Celebration'
@@ -220,6 +221,7 @@ export default function MapPage() {
           />
         )}
         {small && key}
+        <ScrollGate anchorRef={fitRef} />
         {/* Facts, numbers and sources: easier to read here than tucked in the Map Key. */}
         {data && (
           <div className="mt-6 grid gap-4 md:grid-cols-3 items-start">
