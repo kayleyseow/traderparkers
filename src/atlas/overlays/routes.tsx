@@ -40,8 +40,18 @@ function BagTrip({ data, scale, zoom, inset }: DrawContext) {
 function AllStores({ scale, zoom }: DrawContext) {
   const r = useRoutes()
   if (!r) return null
-  const k = scale * zoom
-  return <path d={r.allStores.d} fill="none" stroke="var(--tj-ink)" strokeOpacity={0.7} strokeWidth={0.8 / k} strokeLinejoin="round" className="pointer-events-none" />
+  // Drawn like a highway on an old road map: an ink edge, a red road, and a
+  // dashed cream center stripe. Widths stay the same on screen at any zoom
+  // (growing a touch when zoomed so it reads as a road up close).
+  const k = (scale * zoom) / Math.pow(zoom, 0.25)
+  const d = r.allStores.d
+  return (
+    <g className="pointer-events-none" fill="none" strokeLinejoin="round" strokeLinecap="round">
+      <path d={d} stroke="var(--tj-ink)" strokeWidth={4.4 / k} />
+      <path d={d} stroke="var(--tj-red)" strokeWidth={3 / k} />
+      <path d={d} stroke="#fbf5e6" strokeWidth={0.7 / k} strokeDasharray={`${3 / k} ${3 / k}`} />
+    </g>
+  )
 }
 
 function TripLegend() {
@@ -91,7 +101,8 @@ export const allStoresTourOverlay: AtlasOverlay = {
   z: 25,
   icon: (
     <svg aria-hidden width={14} height={10} viewBox="0 0 14 10" className="block shrink-0">
-      <path d="M1 5 L4 2 L7 7 L10 3 L13 6" fill="none" stroke="var(--tj-ink)" strokeWidth={1} />
+      <path d="M1 5 L4 2 L7 7 L10 3 L13 6" fill="none" stroke="var(--tj-ink)" strokeWidth={3.4} strokeLinejoin="round" />
+      <path d="M1 5 L4 2 L7 7 L10 3 L13 6" fill="none" stroke="var(--tj-red)" strokeWidth={2.2} strokeLinejoin="round" />
     </svg>
   ),
   Draw: AllStores,
