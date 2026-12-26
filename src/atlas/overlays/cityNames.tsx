@@ -51,6 +51,9 @@ function place(cities: Cities, ctx: DrawContext, landmarks: Landmark[] | null): 
     lm.pins.forEach((b) => grid.add(b))
     lm.labels.forEach(({ box }) => grid.add(box))
   }
+  // And for the open store's pin (about 22 px wide, 30 tall, standing on the store), so no name runs under it.
+  const pin = ctx.activeStore ? ctx.data.storePoints[ctx.activeStore] : undefined
+  if (pin) grid.add([pin[0] - 11 * u, pin[1] - 32 * u, pin[0] + 11 * u, pin[1] + 5 * u])
   const out: Placed[] = []
   const margin = 60 * u
   const tryPlace = (key: string, x: number, y: number, text: string, state: string, sizePx: number, markPx: number, mark: Placed['mark'], big?: boolean) => {

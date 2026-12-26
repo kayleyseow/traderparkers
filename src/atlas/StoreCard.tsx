@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useLayoutEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useJson } from './useJson'
 import { localClock, timeZoneOf } from './timezones'
@@ -67,6 +67,8 @@ export function StoreCard({
   y,
   containerLeft,
   containerTop,
+  containerWidth,
+  containerHeight,
   focusFirst,
   onClose,
 }: {
@@ -78,6 +80,9 @@ export function StoreCard({
   /** The map's top-left corner on screen. */
   containerLeft: number
   containerTop: number
+  /** The map's size; the card stays inside it. */
+  containerWidth?: number
+  containerHeight?: number
   focusFirst: boolean
   onClose: () => void
 }) {
@@ -107,6 +112,16 @@ export function StoreCard({
   }, [store, ll, hours, storeNumber])
 
   const cardRef = useRef<HTMLDivElement>(null)
+  // The card's real height, measured, so it can slide up or down to fit in the map.
+  const [cardH, setCardH] = useState(0)
+  useLayoutEffect(() => {
+    const el = cardRef.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setCardH(el.offsetHeight))
+    ro.observe(el)
+    setCardH(el.offsetHeight)
+    return () => ro.disconnect()
+  }, [storeNumber])
   useEffect(() => {
     if (focusFirst) cardRef.current?.querySelector<HTMLElement>('button')?.focus()
   }, [focusFirst, storeNumber])
@@ -117,26 +132,27 @@ export function StoreCard({
   const address = [store.streetAddress, [store.city, [store.state, store.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ')].filter(Boolean)
   const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`Trader Joe's, ${address.join(', ')}`)}`
 
-  // Beside the click, flipping left near the screen's right edge, and above or
-  // below it, whichever has more room; on phones, along the bottom of the screen.
+  // Beside the store, inside the map: right of it unless that runs past the map's
+  // right edge, then left; above or below, whichever has more room. On phones,
+  // along the bottom of the screen.
   const viewportW = document.documentElement.clientWidth
   const viewportH = window.innerHeight
   const phone = viewportW < 640
   let style: React.CSSProperties | undefined
   if (!phone) {
-    const width = Math.min(CARD_WIDTH, viewportW - 16)
-    const fitsRight = containerLeft + x + 14 + width <= viewportW - 8
-    const left = fitsRight ? x + 14 : Math.max(8 - containerLeft, x - 14 - width)
-    const roomAbove = containerTop + y - 22
-    const roomBelow = viewportH - (containerTop + y) - 22
-    const above = roomAbove > roomBelow
-    style = {
-      left,
-      width,
-      top: above ? y - 14 : y + 14,
-      transform: above ? 'translateY(-100%)' : undefined,
-      maxHeight: Math.max(240, above ? roomAbove : roomBelow),
-    }
+    // The map's own edges, or the screen's where the map runs past it.
+    const right = Math.min(containerWidth ?? Infinity, viewportW - containerLeft)
+    const bottom = Math.min(containerHeight ?? Infinity, viewportH - containerTop)
+    const top = Math.max(0, -containerTop)
+    const width = Math.min(CARD_WIDTH, right - 16)
+    const fitsRight = x + 14 + width <= right - 8
+    const left = fitsRight ? x + 14 : Math.max(8, x - 14 - width)
+    // Beside the store, its top level with the pin's head, slid up as far as needed
+    // to fit the whole card in the map; it only scrolls if the map is shorter than it.
+    const room = bottom - top - 16
+    const h = Math.min(cardH || 0, room)
+    const cardTop = Math.max(top + 8, Math.min(y - 36, bottom - 8 - h))
+    style = { left, width, top: cardTop, maxHeight: Math.max(200, room) }
   }
 
   const link = 'underline underline-offset-4 hover:text-[var(--tj-red)]'

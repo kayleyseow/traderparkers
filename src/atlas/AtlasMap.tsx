@@ -13,7 +13,9 @@ import type { AtlasApi, AtlasData, AtlasOverlay, AtlasTool, AtlasView, DrawConte
 
 
 // The open card: a state's, or a store's (`id` is then its store number). Only one at a time.
-type Active = { id: string; x: number; y: number; pinned: boolean; kbd?: boolean; kind?: 'store' }
+// A store card is tied to the store's spot on the map (mx, my) and placed beside it on every
+// render, so it stays next to its pin however the map moves; a state card stays where it opened.
+type Active = { id: string; x: number; y: number; pinned: boolean; kbd?: boolean; kind?: 'store'; mx?: number; my?: number }
 
 /**
  * The /map atlas: every state shaded by the current view, overlays drawn on
@@ -119,7 +121,7 @@ export default function AtlasMap({
         window.clearTimeout(openTimer.current)
         openTimer.current = window.setTimeout(() => {
           const p = data.storePoints[n]
-          if (p && svgRef.current && wrapRef.current) setActive({ id: n, ...pointForMap(p[0], p[1]), pinned: true, kind: 'store' })
+          if (p) setActive(storeActive(n, p))
         }, delayMs)
       },
     }
@@ -158,9 +160,17 @@ export default function AtlasMap({
   // Any zoom or pan moves the map out from under an open card; so does picking up a tool.
   // (Only when a card is open: a no-op update on every frame of a flight piles
   // up as nested updates while a trip flies the map around.)
+  // A store card rides along with its store instead, and closes only once the store leaves the view.
+  useEffect(() => {
+    if (!active) return
+    if (active.kind !== 'store' || active.mx === undefined || active.my === undefined) return setActive(null)
+    const v = z.view
+    const out = active.mx < v.x || active.mx > v.x + v.w || active.my < v.y || active.my > v.y + v.h
+    if (out) setActive(null)
+  }, [z.view.x, z.view.y, z.view.w])
   useEffect(() => {
     if (active) setActive(null)
-  }, [z.view.x, z.view.y, z.view.w, tool?.id])
+  }, [tool?.id])
 
   const pointFor = (e: { clientX: number; clientY: number }) => {
     const rect = wrapRef.current!.getBoundingClientRect()
@@ -174,6 +184,7 @@ export default function AtlasMap({
     return { x: rect.left - wrap.left + (mx - z.view.x) * k, y: rect.top - wrap.top + (my - z.view.y) * k }
   }
   const pointForRegion = (region: MapRegion) => pointForMap(region.centroid[0], region.centroid[1])
+  const storeActive = (n: string, p: [number, number], kbd?: boolean): Active => ({ id: n, x: 0, y: 0, mx: p[0], my: p[1], pinned: true, kind: 'store', kbd })
   // A store dot or territory cell was clicked: open its card beside the store
   // itself, not the click, so the card never covers the store's pin (a big
   // territory can be clicked far from its store). A store off screen is
@@ -186,12 +197,12 @@ export default function AtlasMap({
     const v = z.view
     const m = v.w * 0.08
     const onScreen = p[0] > v.x + m && p[0] < v.x + v.w - m && p[1] > v.y + m && p[1] < v.y + v.h - m
-    if (onScreen) return setActive({ id: n, ...pointForMap(p[0], p[1]), pinned: true, kind: 'store' })
+    if (onScreen) return setActive(storeActive(n, p))
     // Any view change closes cards, so slide over first, then open once it lands.
     const ms = reduceMotion ? 0 : 450
     z.flyTo(p[0], p[1], VIEW_W / v.w, ms)
     openTimer.current = window.setTimeout(() => {
-      if (svgRef.current && wrapRef.current) setActive({ id: n, ...pointForMap(p[0], p[1]), pinned: true, kind: 'store' })
+      setActive(storeActive(n, p))
     }, ms + 60)
   }
   // Keep a keyboard-focused state on screen while zoomed in.
@@ -501,14 +512,15 @@ export default function AtlasMap({
           newTab
         />
       )}
-      {active?.kind === 'store' && wrapRef.current && (
+      {active?.kind === 'store' && wrapRef.current && svgRef.current && (
         <StoreCard
           data={data}
           storeNumber={active.id}
-          x={active.x}
-          y={active.y}
+          {...(active.mx !== undefined && active.my !== undefined ? pointForMap(active.mx, active.my) : { x: active.x, y: active.y })}
           containerLeft={wrapRef.current.getBoundingClientRect().left}
           containerTop={wrapRef.current.getBoundingClientRect().top}
+          containerWidth={wrapRef.current.clientWidth}
+          containerHeight={wrapRef.current.clientHeight}
           focusFirst={Boolean(active.kbd)}
           onClose={() => setActive(null)}
         />
@@ -531,6 +543,8 @@ function StorePin({ x, y, k, pulse }: { x: number; y: number; k: number; pulse: 
       )}
       <ellipse cx={x} cy={y} rx={3.2 / k} ry={1.2 / k} fill="var(--tj-ink)" opacity={0.3} />
       <g transform={`translate(${x} ${y}) scale(${s})`}>
+        {/* Ink outside a cream ring, so the pin stands out on red, dark and pale states alike. */}
+        <path d="M0 0 L-4.3 -12.1 A5.2 5.2 0 1 1 4.3 -12.1 Z" fill="none" stroke="var(--tj-ink)" strokeWidth={3.4} strokeLinejoin="round" />
         <path d="M0 0 L-4.3 -12.1 A5.2 5.2 0 1 1 4.3 -12.1 Z" fill="var(--tj-red)" stroke="#fbf5e6" strokeWidth={1.3} strokeLinejoin="round" />
         <circle cx={0} cy={-14.2} r={2.1} fill="#fbf5e6" />
       </g>
