@@ -92,7 +92,9 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
             yTitle="State"
             label={`Stores in the ten states with the most: ${s.states.top.map(([c, n]) => `${name(c)} ${n}`).join(', ')}`}
           />
-          <p className="text-[0.75rem] opacity-80">Just one store: {andList(s.states.singles.map(name))}.</p>
+          <p className="text-[0.75rem] opacity-80">
+            {andList(s.states.singles.map(name))} {s.states.singles.length === 1 ? 'only has' : 'only have'} one store.
+          </p>
         </Panel>
 
         <Panel title="How far to the next one">
@@ -101,6 +103,8 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
           <Columns
             values={bins(s.nearest.bins)}
+            showValues
+            yAxis
             xTitle="Miles to the nearest other Trader Joe’s"
             yTitle="Stores"
             edges={s.nearest.bins.slice(0, -1).map(([, hi]) => String(hi))}
@@ -200,6 +204,8 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
           <Columns
             values={bins(s.elevation.bins)}
+            showValues
+            yAxis
             xTitle="Feet above sea level"
             yTitle="Stores"
             edges={['100', '500', '1k', '2k', '3k', '4k', '5k', '6k']}

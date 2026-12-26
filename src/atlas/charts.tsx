@@ -96,10 +96,13 @@ export function Columns({
   names,
   showValues = false,
   unit = '',
+  yAxis = false,
   xTitle,
   yTitle,
 }: AxisTitles & {
   values: number[]
+  /** A left axis with ticks at 0, half way and the top, rounded. */
+  yAxis?: boolean
   label: string
   /** Labels for the boundaries between columns (values.length - 1 of them). */
   edges?: string[]
@@ -111,13 +114,29 @@ export function Columns({
 }) {
   const W = 220
   const H = 74
-  const pad = { l: 2, r: 2, t: showValues ? 10 : 4, b: 13 }
-  const max = Math.max(...values, 1)
+  const pad = { l: yAxis ? 16 : 2, r: 2, t: showValues ? 10 : 4, b: 13 }
+  // With an axis, the top is a round number so its ticks read cleanly.
+  const step = (m: number) => (m <= 10 ? 2 : m <= 50 ? 10 : m <= 200 ? 25 : m <= 500 ? 50 : 100)
+  const top = Math.max(...values, 1)
+  const max = yAxis ? Math.ceil(top / step(top)) * step(top) : top
   const cw = (W - pad.l - pad.r) / values.length
   const base = H - pad.b
   const sy = (v: number) => base - (v / max) * (base - pad.t)
   return (
-    <Frame W={W} H={H} label={label} xTitle={xTitle} yTitle={yTitle} plotT={pad.t} plotB={base}>
+    <Frame W={W} H={H} label={label} xTitle={xTitle} yTitle={yTitle} plotL={pad.l} plotT={pad.t} plotB={base}>
+      {yAxis && (
+        <g>
+          <line x1={pad.l} x2={pad.l} y1={pad.t} y2={base} stroke="var(--tj-ink)" strokeWidth={0.8} />
+          {[0, max / 2, max].map((t) => (
+            <g key={t}>
+              {t > 0 && <line x1={pad.l} x2={W - pad.r} y1={sy(t)} y2={sy(t)} stroke="var(--tj-ink)" strokeOpacity={0.12} />}
+              <text x={pad.l - 2.5} y={sy(t) + 3} textAnchor="end" {...LABEL} opacity={0.7} className="tabular-nums">
+                {Math.round(t)}
+              </text>
+            </g>
+          ))}
+        </g>
+      )}
       {values.map((v, i) => (
         <g key={i}>
           <rect x={pad.l + i * cw + 0.8} y={sy(v)} width={cw - 1.6} height={base - sy(v)} fill="var(--tj-red)" />
@@ -131,7 +150,8 @@ export function Columns({
       <line x1={pad.l} x2={W - pad.r} y1={base} y2={base} stroke="var(--tj-ink)" strokeWidth={0.8} />
       {edges?.map((e, i) => (
         <text key={e} x={pad.l + (i + 1) * cw} y={H - 3} textAnchor="middle" {...LABEL} opacity={0.7}>
-          {i === edges.length - 1 && unit ? `${e} ${unit}` : e}
+          {/* The axis title already names the unit. */}
+          {i === edges.length - 1 && unit && !xTitle ? `${e} ${unit}` : e}
         </text>
       ))}
       {names?.map((n, i) => (
