@@ -22,6 +22,9 @@ import { stateNamesOverlay } from './overlays/stateNames'
 import { waterOverlay } from './overlays/water'
 import { interstatesOverlay } from './overlays/interstates'
 import { allStoresTourOverlay, bagTripOverlay } from './overlays/routes'
+import { terrainOverlay } from './overlays/terrain'
+import { neighborsOverlay } from './overlays/neighbors'
+import { regionsOverlay } from './overlays/regions'
 import type { AtlasOverlay, AtlasView } from './types'
 
 /** Every view, in the order the Map Key lists them. The first is the default. */
@@ -38,6 +41,9 @@ export const OVERLAYS: AtlasOverlay[] = [
   stateNamesOverlay,
   waterOverlay,
   interstatesOverlay,
+  terrainOverlay,
+  neighborsOverlay,
+  regionsOverlay,
   cityNamesOverlay,
   hexagonsOverlay,
   hotspotsOverlay,
