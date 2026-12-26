@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import TopNav from '../TopNav'
 import Footer from '../Footer'
 import { useTitle } from '../useTitle'
@@ -8,6 +8,7 @@ import StatsPanel from '../atlas/StatsPanel'
 import Facts from '../atlas/Facts'
 import DataMethods from '../atlas/DataMethods'
 import { TourCaption, useTour } from '../atlas/Tour'
+import { RoadTripCaption, useRoadTrip } from '../atlas/RoadTrip'
 import { DEFAULT_OVERLAYS, OVERLAYS, VIEWS } from '../atlas/layers'
 import { useAtlasData } from '../atlas/useAtlasData'
 import { useAtlasUrl } from '../atlas/useAtlasUrl'
@@ -58,6 +59,14 @@ export default function MapPage() {
   const readoutRef = useRef<HTMLSpanElement>(null)
   const apiRef = useRef<AtlasApi | null>(null)
   const tour = useTour(data, apiRef)
+  const trip = useRoadTrip(apiRef)
+  const [tripPending, setTripPending] = useState(false)
+  const tripLayerOn = url.layers.has('bag-trip')
+  useEffect(() => {
+    if (!tripPending || !tripLayerOn) return
+    setTripPending(false)
+    trip.start()
+  }, [tripPending, tripLayerOn])
   // No scroll bounce on the map page: overscrolling past the footer showed a
   // blank strip of plain background, and scroll gestures are busy zooming here.
   useLayoutEffect(() => {
@@ -163,6 +172,9 @@ export default function MapPage() {
               {tour.running && tour.at !== null && tour.stops[tour.at] && (
                 <TourCaption stop={tour.stops[tour.at]} index={tour.at} total={tour.stops.length} onStop={tour.stop} />
               )}
+              {data && trip.trip && trip.caption && (
+                <RoadTripCaption data={data} trip={trip.trip} milesAt={trip.milesAt} caption={trip.caption} onStop={trip.stop} />
+              )}
               {data && (
                 <ToolsBar
                   ref={readoutRef}
@@ -171,7 +183,20 @@ export default function MapPage() {
                   ruler={ruler}
                   setRuler={setRuler}
                   touring={tour.running}
-                  onTour={() => (tour.running ? tour.stop() : (setRuler(null), tour.start()))}
+                  onTour={() => (tour.running ? tour.stop() : (setRuler(null), trip.stop(), tour.start()))}
+                  tripPlaying={trip.running}
+                  onTrip={() => {
+                    if (trip.running) return trip.stop()
+                    // Only one guided mode at a time; the trip needs its layer on.
+                    setRuler(null)
+                    tour.stop()
+                    // Wait for the layer to be on in the link before flying, or the flight's own
+                    // link update can land first and switch the layer back off.
+                    if (!url.layers.has('bag-trip')) {
+                      url.setLayer('bag-trip', true)
+                      setTripPending(true)
+                    } else trip.start()
+                  }}
                 />
               )}
               {!data && (

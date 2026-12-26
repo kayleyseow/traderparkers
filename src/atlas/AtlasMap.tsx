@@ -101,6 +101,7 @@ export default function AtlasMap({
       flyTo: z.flyTo,
       flyToBox: z.flyToBox,
       flyHome: z.flyHome,
+      halt: z.halt,
       reset: z.reset,
       mark: (x, y) => setPing((p) => ({ x, y, n: (p?.n ?? 0) + 1 })),
     }

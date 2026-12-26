@@ -42,6 +42,7 @@ export function useTour(data: AtlasData | null, apiRef: React.RefObject<AtlasApi
 
   const stop = () => {
     window.clearTimeout(timer.current)
+    apiRef.current?.halt()
     setAt(null)
   }
   const start = () => setAt(0)
@@ -61,35 +62,59 @@ export function useTour(data: AtlasData | null, apiRef: React.RefObject<AtlasApi
   }, [at, stops, apiRef])
 
   // Any real interaction ends the tour (ignoring the tour's own buttons).
-  useEffect(() => {
-    if (at === null) return
-    const end = (e: Event) => {
-      if ((e.target as Element | null)?.closest?.('[data-tour-ui]')) return
-      stop()
-    }
-    window.addEventListener('pointerdown', end, true)
-    window.addEventListener('keydown', end, true)
-    window.addEventListener('wheel', end, true)
-    return () => {
-      window.removeEventListener('pointerdown', end, true)
-      window.removeEventListener('keydown', end, true)
-      window.removeEventListener('wheel', end, true)
-    }
-  }, [at])
+  useEndOnInteraction(at !== null, stop)
 
   return { stops, at, start, stop, running: at !== null }
+}
+
+/**
+ * Calls `end` on any click, tap, key or wheel outside `[data-tour-ui]` while
+ * `active`, so a guided mode stops as soon as the visitor takes over.
+ */
+export function useEndOnInteraction(active: boolean, end: () => void) {
+  const endRef = useRef(end)
+  endRef.current = end
+  useEffect(() => {
+    if (!active) return
+    const onAny = (e: Event) => {
+      // Escape always ends it, even from its own buttons.
+      if ((e as KeyboardEvent).key !== 'Escape' && (e.target as Element | null)?.closest?.('[data-tour-ui]')) return
+      endRef.current()
+    }
+    window.addEventListener('pointerdown', onAny, true)
+    window.addEventListener('keydown', onAny, true)
+    window.addEventListener('wheel', onAny, true)
+    return () => {
+      window.removeEventListener('pointerdown', onAny, true)
+      window.removeEventListener('keydown', onAny, true)
+      window.removeEventListener('wheel', onAny, true)
+    }
+  }, [active])
+}
+
+/**
+ * The card a guided mode talks through: over the map's lower-left corner,
+ * or under the map on phones, where it would cover most of it.
+ */
+export function CaptionShell({ children, label }: { children: React.ReactNode; label?: string }) {
+  return (
+    <div
+      data-tour-ui
+      role="status"
+      aria-live="polite"
+      aria-label={label}
+      className="relative mt-2 w-full sm:absolute sm:mt-0 sm:left-2 sm:bottom-12 z-20 sm:w-[min(22rem,calc(100%-1rem))] border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] p-3"
+    >
+      {children}
+    </div>
+  )
 }
 
 /** The caption card shown over the map during the tour. */
 export function TourCaption({ stop, index, total, onStop }: { stop: Stop; index: number; total: number; onStop: () => void }) {
   const main = stop.bags[0]
   return (
-    <div
-      data-tour-ui
-      role="status"
-      aria-live="polite"
-      className="absolute left-2 bottom-12 z-20 w-[min(22rem,calc(100%-1rem))] border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] p-3"
-    >
+    <CaptionShell>
       <div className="flex gap-3">
         <img src={`${BASE}bags/thumbs/${main.id}.webp`} alt="" className="h-20 w-auto shrink-0 object-contain drop-shadow-[0_1px_1px_rgba(42,31,20,0.35)]" />
         <div className="min-w-0">
@@ -113,6 +138,6 @@ export function TourCaption({ stop, index, total, onStop }: { stop: Stop; index:
           Stop tour
         </button>
       </div>
-    </div>
+    </CaptionShell>
   )
 }

@@ -73,6 +73,8 @@ export function useZoom(svgRef: RefObject<SVGSVGElement | null>, ready: boolean)
     animateTo({ x: x - w / 2, y: y - h / 2, w, h }, ms)
   }
   const flyHome = (ms = 900) => animateTo(FULL_VIEW, ms)
+  /** Stop a flight where it is. */
+  const halt = () => cancelAnimationFrame(anim.current)
   /** Fly to fit a box (map units) with a little margin. */
   const flyToBox = ([x0, y0, x1, y1]: [number, number, number, number], ms = 900) => {
     const z = Math.min(VIEW_W / ((x1 - x0) * 1.08), VIEW_H / ((y1 - y0) * 1.08))
@@ -210,5 +212,5 @@ export function useZoom(svgRef: RefObject<SVGSVGElement | null>, ready: boolean)
     f()
   }
 
-  return { view, setView, zoom, zoomBy, panBy, reset, flyTo, flyHome, flyToBox, clientToSvg, handlers, onKeyDown, dragging }
+  return { view, setView, zoom, zoomBy, panBy, reset, flyTo, flyHome, flyToBox, halt, clientToSvg, handlers, onKeyDown, dragging }
 }

@@ -90,5 +90,7 @@ export type AtlasApi = {
   mark: (x: number, y: number) => void
   /** Fly back out to the whole map. */
   flyHome: (ms?: number) => void
+  /** Stop a flight in progress, leaving the map where it is. */
+  halt: () => void
   reset: () => void
 }

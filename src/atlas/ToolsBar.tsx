@@ -18,7 +18,9 @@ const ToolsBar = forwardRef<HTMLSpanElement, {
   setRuler: (p: RulerPoints | null) => void
   touring: boolean
   onTour: () => void
-}>(function ToolsBar({ view, mapPx, ruler, setRuler, touring, onTour }, readoutRef) {
+  tripPlaying: boolean
+  onTrip: () => void
+}>(function ToolsBar({ view, mapPx, ruler, setRuler, touring, onTour, tripPlaying, onTrip }, readoutRef) {
   // Miles per map unit near the middle of the view (Albers is close to true scale across the lower 48).
   const cx = view.x + view.w / 2
   const cy = view.y + view.h / 2
@@ -62,6 +64,23 @@ const ToolsBar = forwardRef<HTMLSpanElement, {
           className={`h-7 px-2.5 border-2 border-[var(--tj-ink)] shadow-[2px_2px_0_var(--tj-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)] ${touring ? 'bg-[var(--tj-ink)] text-[var(--tj-cream)]' : 'bg-[var(--tj-cream)] hover:bg-[var(--tj-ink)] hover:text-[var(--tj-cream)]'}`}
         >
           {touring ? '■ Stop tour' : '▶ Tour the bags'}
+        </button>
+        <button
+          type="button"
+          data-tour-ui
+          onClick={onTrip}
+          aria-label={tripPlaying ? 'Stop the road trip' : 'Play the road trip'}
+          className={`h-7 px-2.5 border-2 border-[var(--tj-ink)] shadow-[2px_2px_0_var(--tj-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)] ${tripPlaying ? 'bg-[var(--tj-ink)] text-[var(--tj-cream)]' : 'bg-[var(--tj-cream)] hover:bg-[var(--tj-ink)] hover:text-[var(--tj-cream)]'}`}
+        >
+          {tripPlaying ? (
+            '■ Stop trip'
+          ) : (
+            <>
+              ▶ <span className="hidden sm:inline">Play the </span>
+              <span className="sm:hidden">Road</span>
+              <span className="hidden sm:inline">road</span> trip
+            </>
+          )}
         </button>
         <button
           type="button"
