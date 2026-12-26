@@ -148,24 +148,31 @@ for (const start of [0, Math.floor(n / 3), Math.floor((2 * n) / 3)]) {
 const allTour = bestAll.t
 console.log(`All stores: ${Math.round(bestAll.L).toLocaleString()} miles round trip`)
 
-// ── One store per bag state ───────────────────────────────────────────────
-const byState = new Map()
-for (const b of bags) (byState.get(b.stateCode) ?? byState.set(b.stateCode, []).get(b.stateCode)).push(b)
-const regions = [...byState.entries()]
-  .map(([state, list]) => {
-    const current = list.filter((b) => !b.retired)
-    if (!current.length) return null
-    // A state whose only current bag is a city bag: stop in that city.
-    const city = current.every((b) => b.type === 'state' && /-/.test(b.id) && b.id !== state.toLowerCase()) && current.length === 1 ? current[0].name : null
+// ── One stop per bag you can still buy ────────────────────────────────────
+// Where each current bag is sold (our best reading; the data doesn't say):
+// - a state bag: any store in its state
+// - a city bag (Boston, Chicago, Philadelphia, Portland): stores in that city
+// - California's two bags: Northern California from stores clearly in the
+//   north, Southern California from stores clearly in the south; the
+//   ambiguous middle of the state (Fresno to San Luis Obispo) is left out.
+const CA_SPLIT = { 'ca-norcal': (lat) => lat >= 37.0, 'ca-socal': (lat) => lat <= 34.6 }
+const regions = bags
+  .filter((b) => !b.retired)
+  .map((b) => {
+    const state = b.stateCode
     let options = all.map((s, i) => ({ s, i })).filter(({ s }) => s.state === state)
-    if (city) {
-      const inCity = options.filter(({ s }) => s.city.toLowerCase() === city.toLowerCase())
+    let city = null
+    if (CA_SPLIT[b.id]) options = options.filter(({ i }) => CA_SPLIT[b.id](ll[i][1]))
+    else if (b.id !== state.toLowerCase()) {
+      city = b.name
+      const inCity = options.filter(({ s }) => s.city.toLowerCase() === b.name.toLowerCase())
       if (inCity.length) options = inCity
+      else console.warn(`No store in ${b.name} for ${b.id}; using any ${state} store`)
     }
-    return { state, city, bags: current.map((b) => b.id), options: options.map((o) => o.i) }
+    return { state, city, bags: [b.id], options: options.map((o) => o.i) }
   })
-  .filter((r) => r && r.options.length)
-console.log(`${regions.length} bag states with stores`)
+  .filter((r) => r.options.length)
+console.log(`${regions.length} bags you can still buy, each with stores that sell it`)
 
 // Start each state at the store nearest the average of all states' stores, then
 // alternate: route the chosen stops, re-pick each state's store given its neighbors.
@@ -204,8 +211,15 @@ for (let round = 0; round < 8; round++) {
   pick = next
   if (!changed) break
 }
-const tripStops = order.map((r) => ({ store: all[pick[r]].storeNumber, state: regions[r].state, bags: regions[r].bags }))
-const tripLl = order.map((r) => ll[pick[r]])
+// Two bags from the same store (if a route ever lands that way) make one stop.
+const tripStops = []
+for (const r of order) {
+  const store = all[pick[r]].storeNumber
+  const last = tripStops[tripStops.length - 1]
+  if (last && last.store === store) last.bags.push(...regions[r].bags)
+  else tripStops.push({ store, state: regions[r].state, bags: [...regions[r].bags] })
+}
+const tripLl = tripStops.map((t) => coords[t.store])
 const tripMiles = tripLl.slice(1).reduce((s, p, i) => s + miles(tripLl[i], p), 0)
 console.log(`Bag trip: ${tripStops.length} stops, ${Math.round(tripMiles).toLocaleString()} miles, ${tripStops[0].state} to ${tripStops.at(-1).state}`)
 

@@ -60,8 +60,9 @@ function TripLegend() {
   const s = r.bagTrip.stops
   return (
     <li className="normal-case tracking-normal font-normal italic">
-      One store in each of the {s.length} states with a current bag, in the shortest order found: {r.bagTrip.miles.toLocaleString('en-US')} miles as the crow
-      flies, {s[0].state} to {s[s.length - 1].state}. Driving is longer.
+      One stop for each of the {s.reduce((n, t) => n + t.bags.length, 0)} bags you can still buy, in the shortest order found:{' '}
+      {r.bagTrip.miles.toLocaleString('en-US')} miles as the crow flies, {s[0].state} to {s[s.length - 1].state}. California’s two bags take two stops,
+      north and south; city bags stop in their city. Driving is longer.
     </li>
   )
 }
