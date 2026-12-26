@@ -4,6 +4,7 @@ import { hotspotSummary } from './overlays/hotspots'
 import { andList, clock, useAtlasStats, type AtlasStats } from './atlasStats'
 import { Columns, HBars, Lines, SHARE_FILLS, Scatter, ShareBar } from './charts'
 import { SMALL_CAPS } from './Disclosure'
+import { Cite, type SourceKey } from './sources'
 import type { AtlasData } from './types'
 
 const fmt = (n: number) => n.toLocaleString('en-US')
@@ -23,7 +24,7 @@ export default function StatsPanel({ data }: { data: AtlasData }) {
           For map nerds
         </h3>
         <div className="mt-3">
-          <Panel title="How clustered are the stores?">
+          <Panel title="How clustered are the stores?" cite={['locator', 'usatlas']}>
             <Numbers data={data} />
           </Panel>
         </div>
@@ -44,10 +45,13 @@ function Headline({ value, children }: { value: ReactNode; children: ReactNode }
   )
 }
 
-function Panel({ title, children }: { title: string; children: ReactNode }) {
+function Panel({ title, cite, children }: { title: string; cite?: SourceKey[]; children: ReactNode }) {
   return (
     <div className="min-w-0 border-t-2 border-[var(--tj-ink)] pt-2">
-      <h4 className={`${SMALL_CAPS} text-[var(--tj-red)]`}>{title}</h4>
+      <h4 className={`${SMALL_CAPS} text-[var(--tj-red)]`}>
+        {title}
+        {cite && <Cite to={cite} />}
+      </h4>
       <div className="mt-1.5 font-[var(--tj-body)] text-[0.8rem] leading-snug space-y-1.5">{children}</div>
     </div>
   )
@@ -71,17 +75,22 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
   return (
     <div className="mt-3">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-3">
-        <Headline value={fmt(s.stores)}>stores on the map</Headline>
+        <Headline value={fmt(s.stores)}>
+          stores on the map
+          <Cite to="locator" />
+        </Headline>
         <Headline value={`${s.states.withStores} + DC`}>states with a Trader Joe’s</Headline>
         <Headline value={s.states.none.length}>
           states with none: <span className="normal-case tracking-normal font-normal">{s.states.none.join(', ')}</span>
         </Headline>
         <Headline value={`${fmt(s.routes.everyStore)} mi`}>to visit every store in one loop</Headline>
-        <Headline value={`${fmt(s.routes.bagTrip)} mi`}>road trip to every state bag ({s.routes.bagStops} stops)</Headline>
+        <Headline value={`${fmt(s.routes.bagTrip)} mi`}>road trip to every state bag ({s.routes.bagStops} stops)
+          <Cite to={['locator', 'encyclopedia']} />
+        </Headline>
       </div>
 
       <div className="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-        <Panel title="Where the stores are">
+        <Panel title="Where the stores are" cite={['locator']}>
           <p>
             California alone has <strong>{s.states.top[0][1]}</strong> stores, {s.states.caShare}% of them: more than the {s.states.caBeatsBottom.states} smallest states
             put together ({s.states.caBeatsBottom.stores}). The top three hold {s.states.top3Share}%.
@@ -97,7 +106,7 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
         </Panel>
 
-        <Panel title="How far to the next one">
+        <Panel title="How far to the next one" cite={['locator']}>
           <p>
             Half of all stores have another Trader Joe’s within <strong>{s.nearest.median} miles</strong>. {s.nearest.within['2']}% have one within 2 miles, {s.nearest.within['10']}% within 10; {s.nearest.over25} are more than 25 miles from the next.
           </p>
@@ -125,7 +134,7 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
         </Panel>
 
-        <Panel title="Big cities">
+        <Panel title="Big cities" cite={['cities', 'census', 'locator']}>
           <p>
             <strong>{s.cities.within10}</strong> of the {s.cities.listed} biggest cities and state capitals have a Trader Joe’s within 10 miles. The biggest in the
             lower 48 with none within 25:
@@ -145,7 +154,7 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
         </Panel>
 
-        <Panel title="Opening hours">
+        <Panel title="Opening hours" cite={['locator']}>
           <p>
             {s.hours.allCloseAt ? (
               <>
@@ -174,7 +183,7 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           )}
         </Panel>
 
-        <Panel title="Time zones">
+        <Panel title="Time zones" cite={['locator', 'bts']}>
           <p>
             <strong>{pct(zones.Pacific, s.stores)}%</strong> of stores run on Pacific time, more than on Eastern ({pct(zones.Eastern, s.stores)}%). Arizona’s {s.arizona} stay on
             standard time all year.
@@ -197,7 +206,7 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
         </Panel>
 
-        <Panel title="Elevation">
+        <Panel title="Elevation" cite={['usgs']}>
           <p>
             The typical store stands <strong>{fmt(s.elevation.median)} feet</strong> above sea level. {s.elevation.under100Share}% are under 100 feet; {s.elevation.over5000} are over
             5,000 ({andList(s.elevation.highStates.map(([c, n]) => `${n} in ${name(c)}`))}).
@@ -220,7 +229,7 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           )}
         </Panel>
 
-        <Panel title="Bags and stores">
+        <Panel title="Bags and stores" cite={['encyclopedia', 'locator']}>
           <p>
             <strong>{s.bags.total}</strong> state and city bags since {s.bags.firstYear} ({s.bags.current} current, {s.bags.retired} retired). {s.bags.peak[0]} was the big year, with{' '}
             {s.bags.peak[1]}.
@@ -239,7 +248,7 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
         </Panel>
 
-        <Panel title="On the road">
+        <Panel title="On the road" cite={['naturalearth', 'locator']}>
           <p>
             <strong>{s.interstates.within3}%</strong> of stores are within 3 miles of an Interstate, {s.interstates.within10}% within 10.
             {roadFar && ` The farthest from one is ${roadFar.name}, ${roadFar.state}, about ${s.interstates.farthest.miles} miles.`}
@@ -272,7 +281,7 @@ function People({ data, s }: { data: AtlasData; s: AtlasStats }) {
   const far = p.farPlaces[0]
   const farStore = far && data.stores.get(far.store)
   return (
-    <Panel title="Who lives near one">
+    <Panel title="Who lives near one" cite={['census', 'locator']}>
       <p>
         <strong>{millions(p.within['10'])}</strong> Americans, {Math.round(p.share['10'])}% of everyone, live within 10 miles of a Trader Joe’s. {millions(p.within['5'])} (
         {Math.round(p.share['5'])}%) live within 5 miles, and {millions(p.within['25'])} ({Math.round(p.share['25'])}%) within 25.
@@ -326,7 +335,7 @@ function Density({ data, s }: { data: AtlasData; s: AtlasStats }) {
   const name = (code: string) => data.map.regions.find((r) => r.id === code)?.name ?? code
   const beatCA = d.byArea.slice(0, d.caRank.area - 1).map(([c]) => name(c))
   return (
-    <Panel title="Stores per square mile, and per person">
+    <Panel title="Stores per square mile, and per person" cite={['census', 'locator']}>
       <p>
         Per square mile, <strong>{name(d.byArea[0][0])}</strong> is the most packed, with {d.byArea[0][1]} stores per 10,000 square miles of land
         {d.caRank.area > 1 && <>; {andList(beatCA)} all beat California, which comes {ordinal(d.caRank.area)}</>}. Per person, California is{' '}
@@ -409,7 +418,7 @@ function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
   const lower48 = data.map.regions.filter((r) => r.id !== 'AK' && r.id !== 'HI')
   return (
     <div className="mt-5 grid gap-x-6 gap-y-5 md:grid-cols-2">
-      <Panel title="How near is the nearest store?">
+      <Panel title="How near is the nearest store?" cite={['locator', 'census']}>
         <p>
           <strong>Far nearer than chance.</strong> {at(10)?.[1]}% of stores have another within 10 miles; scattered at random over the lower 48, only {at(10)?.[2]}% would.
         </p>
@@ -438,7 +447,7 @@ function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
         </Method>
       </Panel>
 
-      <Panel title="The shortest network joining them">
+      <Panel title="The shortest network joining them" cite={['locator']}>
         {cut25 && (
           <p>
             <strong>
@@ -476,7 +485,7 @@ function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
         </Method>
       </Panel>
 
-      <Panel title="How big is each store’s territory?">
+      <Panel title="How big is each store’s territory?" cite={['locator', 'usatlas']}>
         <p>
           <strong>Very unequal.</strong> The typical store is the nearest for {fmt(v.median)} square miles, but{' '}
           {big ? `${big.name}, ${big.state}` : 'the biggest'} is the nearest for {fmt(v.biggest.sqMi)}
@@ -510,7 +519,7 @@ function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
         </Method>
       </Panel>
 
-      <Panel title="Stores against people">
+      <Panel title="Stores against people" cite={['census', 'locator']}>
         <p>
           <strong>Spread unevenly.</strong> The {L.lowHalf.people}% of Americans in the states with the fewest stores per person get {L.lowHalf.stores}% of the stores.
         </p>
@@ -543,7 +552,7 @@ function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
         </Method>
       </Panel>
 
-      <Panel title="Do neighboring states look alike?">
+      <Panel title="Do neighboring states look alike?" cite={['census', 'usatlas']}>
         <p>
           <strong>Yes.</strong> A state’s stores per person tend to match its neighbors’: the well-served West Coast sits together, and so do the states with none.
         </p>
@@ -571,7 +580,7 @@ function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
         </Method>
       </Panel>
 
-      <Panel title="How spread out are they?">
+      <Panel title="How spread out are they?" cite={['locator', 'usatlas']}>
         <p>
           <strong>Out to the edges, and thin in the middle.</strong> The outline around every store takes in {sp.hullShare}% of the lower 48, yet half the stores are more than{' '}
           {fmt(sp.medianRadius)} miles from their center of gravity.

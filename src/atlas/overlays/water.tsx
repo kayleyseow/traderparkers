@@ -1,6 +1,7 @@
 import { labelScale } from '../labels'
 import { useJson } from '../useJson'
 import type { AtlasOverlay, DrawContext } from '../types'
+import { Cite } from '../sources'
 
 /** scripts/build-atlas-water.mjs (Natural Earth): rivers and lakes as paths, plus where to name them. */
 type Water = {
@@ -82,5 +83,5 @@ export const waterOverlay: AtlasOverlay = {
     </svg>
   ),
   Draw,
-  legend: () => <li className="normal-case tracking-normal font-normal italic">The big rivers and lakes; river names show as you zoom in.</li>,
+  legend: () => <li className="normal-case tracking-normal font-normal italic">The big rivers and lakes; river names show as you zoom in.<Cite to="naturalearth" /></li>,
 }

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Cite, type SourceKey } from './sources'
 import { useGeo } from './useGeo'
 import { useJson } from './useJson'
 import { milesBetween } from '../map/projection'
@@ -35,6 +36,19 @@ export function sunriseUtcMinutes(lat: number, lng: number, date: Date) {
 }
 
 /** T12: a rotating line of odd facts, each with a button that flies the map there. */
+/** Which sources a fact rests on, by what it's about (first match wins). */
+const FACT_SOURCES: [RegExp, SourceKey[]][] = [
+  [/sun rises/, ['usno', 'locator']],
+  [/Highest store|Lowest store/, ['usgs', 'locator']],
+  [/biggest city/, ['cities', 'census', 'locator']],
+  [/million Americans|best-served state/, ['census', 'locator']],
+  [/Interstate/, ['naturalearth', 'locator']],
+  [/Pacific time/, ['locator', 'bts']],
+  [/middle of all the bag states/, ['encyclopedia', 'usatlas']],
+  [/farthest from any|longest link|center of gravity/, ['locator', 'usatlas']],
+]
+const citesFor = (text: string): SourceKey[] => FACT_SOURCES.find(([re]) => re.test(text))?.[1] ?? ['locator']
+
 export default function Facts({ data, apiRef, onLayer }: { data: AtlasData; apiRef: React.RefObject<AtlasApi | null>; onLayer?: (id: string) => void }) {
   const geo = useGeo()
   const coords = useJson<Record<string, [number, number]>>('store-coords.json')
@@ -220,6 +234,7 @@ export default function Facts({ data, apiRef, onLayer }: { data: AtlasData; apiR
       {/* Tall enough for a three-line fact, so the controls don't hop as facts change. */}
       <p className="mt-2.5 mx-auto max-w-2xl min-h-[4.2em] flex items-center justify-center font-[var(--tj-body)] text-[1.05rem] sm:text-[1.15rem] leading-snug text-balance" aria-live="polite">
         {fact.text}
+        <Cite to={citesFor(fact.text)} />
       </p>
       <div className="mt-2 flex items-center justify-center gap-4">
         <div className="flex items-center gap-1">

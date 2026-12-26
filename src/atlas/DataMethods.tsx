@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useJson } from './useJson'
+import { SourceList } from './sources'
 import Disclosure, { SMALL_CAPS } from './Disclosure'
 import type { AtlasData } from './types'
 
@@ -23,51 +24,6 @@ function download(name: string, type: string, body: string) {
 
 const BUTTON =
   'h-8 px-2.5 border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[2px_2px_0_var(--tj-ink)] hover:bg-[var(--tj-ink)] hover:text-[var(--tj-cream)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)] disabled:opacity-40 disabled:pointer-events-none'
-
-/** Where every piece of the atlas comes from: who, what it supplies, and a link. */
-const SOURCES: [string, string, string?][] = [
-  [
-    'Trader Joe’s store locator',
-    'Every store’s name, address, phone, coordinates and opening hours (traderjoes.com, read December 2026).',
-    'https://locations.traderjoes.com/',
-  ],
-  ['This site’s Encyclopedia', 'The state and city bags, their years and photos; each photo is credited on its bag’s page.'],
-  ['Landmarks', 'Spotted in each bag’s artwork, all five sides, and placed on the map by hand.'],
-  [
-    'US Census Bureau, 2020 Census',
-    'Population: the center of population and count for all 84,414 census tracts in the 50 states and DC, the 2020 Gazetteer files (tract land areas and city locations) and the April 2020 population base for cities. Also the four Census regions.',
-    'https://www.census.gov/geographies/reference-files/time-series/geo/centers-population.html',
-  ],
-  [
-    'US Census Bureau, through us-atlas',
-    'State and county shapes, from the Census cartographic boundary files as packaged by Mike Bostock’s us-atlas (ISC license).',
-    'https://github.com/topojson/us-atlas',
-  ],
-  [
-    'City names',
-    'The biggest US cities and every state capital, compiled from Census population figures; every town with a store comes from the store addresses.',
-  ],
-  [
-    'USGS, The National Map',
-    'Each store’s ground elevation, from the Elevation Point Query Service (3D Elevation Program).',
-    'https://apps.nationalmap.gov/epqs/',
-  ],
-  [
-    'Natural Earth',
-    'Rivers, lakes, Interstates, the shaded relief, and Canada, Mexico and the Great Lakes.',
-    'https://www.naturalearthdata.com/',
-  ],
-  [
-    'US DOT, Bureau of Transportation Statistics',
-    'Time zone boundaries and Amtrak routes, from the National Transportation Atlas Database.',
-    'https://www.bts.gov/ntad',
-  ],
-  [
-    'US Naval Observatory',
-    'The sun’s position for day and night, from its approximate solar coordinates formula, worked out for this moment (checked against NOAA’s solar calculator).',
-    'https://aa.usno.navy.mil/faq/sun_approx',
-  ],
-]
 
 function Term({ term, children }: { term: string; children: ReactNode }) {
   return (
@@ -231,23 +187,7 @@ export default function DataMethods({ data }: { data: AtlasData }) {
             </dl>
           </Disclosure>
           <Disclosure title="Sources">
-            <ul className="max-w-3xl space-y-1.5">
-              {SOURCES.map(([who, what, href]) => (
-                <li key={who}>
-                  <strong>
-                    {href ? (
-                      <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--tj-red)]">
-                        {who}
-                      </a>
-                    ) : (
-                      who
-                    )}
-                    .
-                  </strong>{' '}
-                  {what}
-                </li>
-              ))}
-            </ul>
+            <SourceList link="underline underline-offset-2 hover:text-[var(--tj-red)]" />
             <p className="max-w-3xl mt-2 opacity-80">
               Government sources are public domain; Natural Earth is public domain too. Trader Joe’s names and store details belong to Trader Joe’s; this is an
               unofficial fan project, not affiliated with them. Store data was last read in December 2026.

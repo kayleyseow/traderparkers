@@ -3,6 +3,7 @@ import { LabelGrid, inView, labelScale, textWidth, type Box } from '../labels'
 import { useJson } from '../useJson'
 import { placeStateNames } from './stateNames'
 import type { AtlasData, AtlasOverlay, DrawContext } from '../types'
+import { Cite } from '../sources'
 
 /** The four US Census Bureau regions, by state (DC is in the South). Kept in step with scripts/build-atlas-regions.mjs. */
 const REGIONS = [
@@ -113,7 +114,7 @@ export const regionsOverlay: AtlasOverlay = {
           </span>
         </li>
       ))}
-      <li className="normal-case tracking-normal font-normal italic">The US Census Bureau’s four regions (DC counts in the South).</li>
+      <li className="normal-case tracking-normal font-normal italic">The US Census Bureau’s four regions (DC counts in the South).<Cite to={['census', 'locator']} /></li>
     </>
   ),
 }

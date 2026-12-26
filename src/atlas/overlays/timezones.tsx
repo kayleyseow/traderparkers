@@ -4,6 +4,7 @@ import { placeStateNames } from './stateNames'
 import { placeRegionLabels } from './regions'
 import { placeTerrainLabels } from './terrain'
 import type { AtlasOverlay, DrawContext } from '../types'
+import { Cite } from '../sources'
 
 /**
  * scripts/build-atlas-timezones.mjs (US Census county shapes via us-atlas, each
@@ -139,6 +140,7 @@ export const timeZonesOverlay: AtlasOverlay = {
   legend: () => (
     <li className="normal-case tracking-normal font-normal italic">
       Pacific, Mountain, Central and Eastern, plus Alaska and Hawaii. The lines follow county lines, as the real ones do.
+      <Cite to={['bts', 'usatlas']} />
     </li>
   ),
 }

@@ -9,6 +9,7 @@ import { placeLandmarks, type Landmark } from './landmarks'
 import { useStoreTourPoints } from './routes'
 import { storeTourPlay } from '../tripPlay'
 import type { AtlasOverlay, DrawContext } from '../types'
+import { Cite } from '../sources'
 
 /** scripts/build-cities.mjs: t1 = big cities and capitals (p = population in thousands, c = capital); t2 = store towns (k = stores). */
 export type Cities = {
@@ -205,7 +206,7 @@ export const cityNamesOverlay: AtlasOverlay = {
         </svg>
         <span>State capital</span>
       </li>
-      <li className="normal-case tracking-normal font-normal italic">Big cities show as you zoom in; every town with a Trader Joe’s at 4×.</li>
+      <li className="normal-case tracking-normal font-normal italic">Big cities show as you zoom in; every town with a Trader Joe’s at 4×.<Cite to={['cities', 'locator']} /></li>
     </>
   ),
 }

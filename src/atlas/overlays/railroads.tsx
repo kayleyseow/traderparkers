@@ -5,6 +5,7 @@ import { placeStateNames } from './stateNames'
 import { placeRegionLabels } from './regions'
 import { placeTerrainLabels } from './terrain'
 import type { AtlasOverlay, DrawContext } from '../types'
+import { Cite } from '../sources'
 
 /** scripts/build-atlas-rails.mjs (US DOT NTAD Amtrak Routes): the network as one path, and stretches to name the long-distance trains along. */
 type Rails = { d: string; labels: { n: string; d: string }[] }
@@ -109,5 +110,5 @@ export const railroadsOverlay: AtlasOverlay = {
     </svg>
   ),
   Draw,
-  legend: () => <li className="normal-case tracking-normal font-normal italic">Amtrak’s passenger routes; the long-distance trains are named as you zoom in.</li>,
+  legend: () => <li className="normal-case tracking-normal font-normal italic">Amtrak’s passenger routes; the long-distance trains are named as you zoom in.<Cite to="bts" /></li>,
 }

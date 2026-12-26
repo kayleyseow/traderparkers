@@ -2,6 +2,7 @@ import { LabelGrid, SIDES, inView, labelScale, sideBox, sideText, textWidth, typ
 import { useJson } from '../useJson'
 import { placeStateNames } from './stateNames'
 import type { AtlasData, AtlasOverlay, DrawContext } from '../types'
+import { Cite } from '../sources'
 
 export type Landmark = { bag: string; name: string; where: string; x: number; y: number }
 
@@ -122,5 +123,5 @@ export const landmarksOverlay: AtlasOverlay = {
     </svg>
   ),
   Draw,
-  legend: () => <li className="normal-case tracking-normal font-normal italic">Places pictured on the bags. Hover a pin for which bag and panel; click to open the bag.</li>,
+  legend: () => <li className="normal-case tracking-normal font-normal italic">Places pictured on the bags. Hover a pin for which bag and panel; click to open the bag.<Cite to={['landmarks', 'encyclopedia']} /></li>,
 }

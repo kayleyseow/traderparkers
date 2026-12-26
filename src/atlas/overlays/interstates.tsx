@@ -1,6 +1,7 @@
 import { LabelGrid, inView, labelScale, type Box } from '../labels'
 import { useJson } from '../useJson'
 import type { AtlasOverlay, DrawContext } from '../types'
+import { Cite } from '../sources'
 
 /** scripts/build-atlas-roads.mjs (Natural Earth): one path per Interstate, and spots for route shields. */
 type Roads = { roads: { n: string; d: string }[]; shields: { n: string; x: number; y: number }[] }
@@ -73,5 +74,5 @@ export const interstatesOverlay: AtlasOverlay = {
     </svg>
   ),
   Draw,
-  legend: () => <li className="normal-case tracking-normal font-normal italic">Interstate highways; route numbers show as you zoom in.</li>,
+  legend: () => <li className="normal-case tracking-normal font-normal italic">Interstate highways; route numbers show as you zoom in.<Cite to="naturalearth" /></li>,
 }

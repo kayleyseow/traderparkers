@@ -2,6 +2,7 @@ import { toMap } from '../../map/projection'
 import { LabelGrid, inView, labelScale, textWidth, type Box } from '../labels'
 import { placeRegionLabels } from './regions'
 import type { AtlasOverlay, DrawContext } from '../types'
+import { Cite } from '../sources'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -151,5 +152,5 @@ export const terrainOverlay: AtlasOverlay = {
     </svg>
   ),
   Draw,
-  legend: () => <li className="normal-case tracking-normal font-normal italic">Shaded relief, with the big ranges, plateaus and deserts named.</li>,
+  legend: () => <li className="normal-case tracking-normal font-normal italic">Shaded relief, with the big ranges, plateaus and deserts named.<Cite to="naturalearth" /></li>,
 }

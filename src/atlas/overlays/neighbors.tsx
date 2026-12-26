@@ -1,5 +1,6 @@
 import { useJson } from '../useJson'
 import type { AtlasOverlay, DrawContext } from '../types'
+import { Cite } from '../sources'
 
 /**
  * scripts/build-atlas-neighbors.mjs (Natural Earth 1:50m countries, public
@@ -76,5 +77,5 @@ export const neighborsOverlay: AtlasOverlay = {
     </svg>
   ),
   Draw,
-  legend: () => <li className="normal-case tracking-normal font-normal italic">Canada and Mexico, faintly, with the border across the Great Lakes.</li>,
+  legend: () => <li className="normal-case tracking-normal font-normal italic">Canada and Mexico, faintly, with the border across the Great Lakes.<Cite to="naturalearth" /></li>,
 }

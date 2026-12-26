@@ -3,6 +3,7 @@ import { geoAlbers, geoCircle, geoConicEqualArea, geoPath, type ConicProjection 
 import { useNightClock } from '../night'
 import { antisolarPoint } from '../sun'
 import type { AtlasData, AtlasOverlay, DrawContext } from '../types'
+import { Cite } from '../sources'
 
 // geoAlbersUsa is three conics stitched together and only projects points,
 // so the night is drawn through each of its parts separately: the lower 48's
@@ -128,5 +129,5 @@ export const dayNightOverlay: AtlasOverlay = {
     </svg>
   ),
   Draw,
-  legend: () => <li className="normal-case tracking-normal font-normal italic">Night right now, with twilight at its edge.</li>,
+  legend: () => <li className="normal-case tracking-normal font-normal italic">Night right now, with twilight at its edge.<Cite to="usno" /></li>,
 }

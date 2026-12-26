@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { AtlasOverlay, DrawContext } from '../types'
+import { Cite } from '../sources'
 
 const BASE = import.meta.env.BASE_URL
 const OVERVIEW = `${BASE}data/atlas-population.webp`
@@ -101,7 +102,7 @@ export const populationOverlay: AtlasOverlay = {
   Draw,
   legend: () => (
     <li className="normal-case tracking-normal font-normal">
-      <span className="italic">People per square mile, 2020 Census, from every census tract. Clearest on the Plain view.</span>
+      <span className="italic">People per square mile, 2020 Census, from every census tract. Clearest on the Plain view.<Cite to="census" /></span>
       <span aria-hidden className="mt-1 block h-2 w-full max-w-[11rem] border border-[var(--tj-ink)]/40" style={{ background: SCALE }} />
       {/* On the bar's log scale (10 to ~32,000): 100, 1k and 10k sit 29%, 57% and 86% along. */}
       <span className="relative mt-0.5 block h-3 w-full max-w-[11rem] text-[0.6rem] tabular-nums opacity-75">
