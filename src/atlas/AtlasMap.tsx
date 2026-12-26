@@ -6,6 +6,7 @@ import { ATLAS_H as VIEW_H, ATLAS_W as VIEW_W, JUMPS, LENS, LENS_CLOSED, LENS_SC
 import { RegionCard } from '../map/RegionCard'
 import Sea from './Sea'
 import Locator from './Locator'
+import { GraticuleLabels, GraticuleLines } from './Graticule'
 import { ATLAS_MAX_ZOOM, useZoom } from './useZoom'
 import type { AtlasApi, AtlasData, AtlasOverlay, AtlasTool, AtlasView, DrawContext } from './types'
 
@@ -320,7 +321,9 @@ export default function AtlasMap({
         {/* Clicks on empty paper close a pinned card. */}
         <rect x={0} y={0} width={VIEW_W} height={VIEW_H} fill="transparent" onClick={() => setActive(null)} />
         <Sea map={data.map} zoom={zoom} />
+        <GraticuleLines map={data.map} zoom={zoom} unitPx={unitPx} />
         {renderCopy(1)}
+        <GraticuleLabels view={z.view} zoom={zoom} unitPx={unitPx} />
         {ping && (
           <g key={ping.n} aria-hidden className="pointer-events-none">
             <circle
