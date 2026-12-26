@@ -164,11 +164,25 @@ export default function AtlasMap({
     return { x: rect.left - wrap.left + (mx - z.view.x) * k, y: rect.top - wrap.top + (my - z.view.y) * k }
   }
   const pointForRegion = (region: MapRegion) => pointForMap(region.centroid[0], region.centroid[1])
-  // A store dot or territory cell was clicked: open its card there (or close it if it's already open).
+  // A store dot or territory cell was clicked: open its card beside the store
+  // itself, not the click, so the card never covers the store's pin (a big
+  // territory can be clicked far from its store). A store off screen is
+  // brought into view first. Clicking the open store again closes it.
   const openStore = (n: string, e: { clientX: number; clientY: number }) => {
     window.clearTimeout(openTimer.current)
-    const same = active?.kind === 'store' && active.id === n
-    setActive(same ? null : { id: n, ...pointFor(e), pinned: true, kind: 'store' })
+    if (active?.kind === 'store' && active.id === n) return setActive(null)
+    const p = data.storePoints[n]
+    if (!p) return setActive({ id: n, ...pointFor(e), pinned: true, kind: 'store' })
+    const v = z.view
+    const m = v.w * 0.08
+    const onScreen = p[0] > v.x + m && p[0] < v.x + v.w - m && p[1] > v.y + m && p[1] < v.y + v.h - m
+    if (onScreen) return setActive({ id: n, ...pointForMap(p[0], p[1]), pinned: true, kind: 'store' })
+    // Any view change closes cards, so slide over first, then open once it lands.
+    const ms = reduceMotion ? 0 : 450
+    z.flyTo(p[0], p[1], VIEW_W / v.w, ms)
+    openTimer.current = window.setTimeout(() => {
+      if (svgRef.current && wrapRef.current) setActive({ id: n, ...pointForMap(p[0], p[1]), pinned: true, kind: 'store' })
+    }, ms + 60)
   }
   // Keep a keyboard-focused state on screen while zoomed in.
   const revealRegion = (region: MapRegion) => {

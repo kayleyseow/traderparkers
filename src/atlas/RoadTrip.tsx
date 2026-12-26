@@ -10,10 +10,11 @@ import { StorePhoto } from './StorePhoto'
 import type { AtlasApi, AtlasData } from './types'
 
 const BASE = import.meta.env.BASE_URL
-// Close enough to see the stop and the streets of its town.
-const STOP_ZOOM = 4
-const FLY_MS = 1000
-const HOLD_MS = 4200
+// Each leg is framed by its own size: short hops (Portland to Vancouver, WA)
+// zoom right in so both stops read apart; long drives pull back.
+const LEG_MAX_ZOOM = 24
+const FLY_MS = 900
+const HOLD_MS = 2200
 const SMALL_CAPS = 'font-[var(--tj-body)] tracking-[0.18em] text-[0.6rem] uppercase font-semibold'
 
 type Caption = { kind: 'stop'; i: number; driving?: boolean } | { kind: 'end' }
@@ -107,22 +108,15 @@ export function useRoadTrip(apiRef: React.RefObject<AtlasApi | null>) {
         const s = stops[i]
         if (i > 0) {
           setCaption({ kind: 'stop', i: i - 1, driving: true })
-          // Pull back far enough to see the whole leg, drawing it on the way; then drop in on the stop.
-          const leg = legs[i - 1]
-          const box = fit(leg, STOP_ZOOM)
-          const ms = Math.min(2400, Math.max(1100, (milesAt[i] - milesAt[i - 1]) * 2.2))
-          if (box.zoom >= STOP_ZOOM - 0.01) {
-            fly(s.xy[0], s.xy[1], STOP_ZOOM, ms)
-            await draw(i - 1, ms)
-          } else {
-            fly(box.x, box.y, box.zoom, FLY_MS)
-            await draw(i - 1, Math.max(ms, FLY_MS))
-            if (!alive()) return
-            fly(s.xy[0], s.xy[1], STOP_ZOOM, FLY_MS)
-            await wait(reduce ? 0 : FLY_MS)
-          }
+          // Frame the whole leg, both ends on screen, and draw it on the way there.
+          const box = fit(legs[i - 1], LEG_MAX_ZOOM)
+          const ms = Math.min(1600, Math.max(700, (milesAt[i] - milesAt[i - 1]) * 1.2))
+          fly(box.x, box.y, box.zoom, Math.max(ms, FLY_MS))
+          await draw(i - 1, Math.max(ms, FLY_MS))
         } else {
-          fly(s.xy[0], s.xy[1], STOP_ZOOM, FLY_MS * 1.4)
+          // Start framed on the first leg, so stop 1 shows where stop 2 is.
+          const box = fit(legs[0] ?? [s.xy], LEG_MAX_ZOOM)
+          fly(box.x, box.y, box.zoom, FLY_MS * 1.4)
           await wait(reduce ? 0 : FLY_MS * 1.4)
         }
         if (!alive()) return
