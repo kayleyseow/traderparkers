@@ -44,7 +44,18 @@ export const OVERLAYS: AtlasOverlay[] = [
   storesOverlay,
   storeCountsOverlay,
   nightOverlay,
-  // Geography: the land, then people, then getting around, then time
+  // Store geography: the stores' own patterns, from each store's patch to where they bunch up to their middle
+  territoriesOverlay,
+  contoursOverlay,
+  farthestOverlay,
+  hexagonsOverlay,
+  hotspotsOverlay,
+  centerOverlay,
+  // Fun things: the trips, and the live day and night
+  bagTripOverlay,
+  allStoresTourOverlay,
+  dayNightOverlay,
+  // The atlas: the land, then people, then getting around, then time
   terrainOverlay,
   waterOverlay,
   regionsOverlay,
@@ -52,16 +63,6 @@ export const OVERLAYS: AtlasOverlay[] = [
   interstatesOverlay,
   railroadsOverlay,
   timeZonesOverlay,
-  dayNightOverlay,
-  // Fun things: where stores bunch up, how far apart they are, their middle, then the trips
-  hexagonsOverlay,
-  hotspotsOverlay,
-  territoriesOverlay,
-  contoursOverlay,
-  farthestOverlay,
-  centerOverlay,
-  bagTripOverlay,
-  allStoresTourOverlay,
   // Labels: biggest to smallest
   stateNamesOverlay,
   cityNamesOverlay,

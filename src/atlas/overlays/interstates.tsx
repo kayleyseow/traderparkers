@@ -65,7 +65,7 @@ function Draw({ scale, zoom, inset, view, unitPx }: DrawContext) {
 export const interstatesOverlay: AtlasOverlay = {
   id: 'interstates',
   label: 'Interstates',
-  group: 'Geography',
+  group: 'The atlas',
   z: 18,
   icon: (
     <svg aria-hidden width={12} height={12} viewBox="-8 -9 16 18" className="block shrink-0">

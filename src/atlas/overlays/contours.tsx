@@ -58,7 +58,7 @@ function Draw({ data, scale, zoom, inset }: DrawContext) {
 export const contoursOverlay: AtlasOverlay = {
   id: 'contours',
   label: 'Distance contours',
-  group: 'Fun things',
+  group: 'Store geography',
   z: 20,
   icon: (
     <svg aria-hidden width={14} height={12} viewBox="0 0 14 12" className="block shrink-0">

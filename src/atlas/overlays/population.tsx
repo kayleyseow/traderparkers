@@ -89,7 +89,7 @@ function Draw(ctx: DrawContext) {
 export const populationOverlay: AtlasOverlay = {
   id: 'population',
   label: 'Population',
-  group: 'Geography',
+  group: 'The atlas',
   // Over the terrain and state colors, under the region tints, names and stores.
   z: 5,
   icon: (

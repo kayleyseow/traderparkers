@@ -60,8 +60,12 @@ export type AtlasView = {
 }
 
 /** An overlay draws on top of the states. Any number can be on. */
-/** The Map Key's layer groups, in order: labels last, as they're more settings than layers. */
-export const OVERLAY_GROUPS = ['Bags', 'Stores', 'Geography', 'Fun things', 'Labels'] as const
+/**
+ * The Map Key's layer groups, in order: the bags and stores, then the patterns
+ * the stores make, then the moving and playful layers, then the reference map
+ * behind it all, and labels last, as they're more settings than layers.
+ */
+export const OVERLAY_GROUPS = ['Bags', 'Stores', 'Store geography', 'Fun things', 'The atlas', 'Labels'] as const
 
 export type AtlasOverlay = {
   id: string

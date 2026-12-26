@@ -47,7 +47,7 @@ function HexTitles({ hexes }: { hexes: Hex[] }) {
 export const hexagonsOverlay: AtlasOverlay = {
   id: 'hexagons',
   label: 'Store hexagons',
-  group: 'Fun things',
+  group: 'Store geography',
   z: 10,
   icon: (
     <svg aria-hidden width={12} height={13} viewBox="-6 -6.5 12 13" className="block shrink-0">

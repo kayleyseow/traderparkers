@@ -101,7 +101,7 @@ function Draw(ctx: DrawContext) {
 export const railroadsOverlay: AtlasOverlay = {
   id: 'railroads',
   label: 'Amtrak routes',
-  group: 'Geography',
+  group: 'The atlas',
   z: 19,
   icon: (
     <svg aria-hidden width={14} height={10} viewBox="0 0 14 10" className="block shrink-0">

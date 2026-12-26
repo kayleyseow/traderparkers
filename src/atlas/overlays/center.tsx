@@ -101,7 +101,7 @@ function Draw({ data, scale, zoom, inset }: DrawContext) {
 export const centerOverlay: AtlasOverlay = {
   id: 'center',
   label: 'Center of gravity',
-  group: 'Fun things',
+  group: 'Store geography',
   z: 52,
   icon: (
     <svg aria-hidden width={12} height={12} viewBox="-6 -6 12 12" className="block shrink-0">

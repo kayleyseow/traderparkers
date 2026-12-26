@@ -75,7 +75,7 @@ function Draw({ scale, zoom, inset, unitPx }: DrawContext) {
 export const waterOverlay: AtlasOverlay = {
   id: 'water',
   label: 'Rivers & lakes',
-  group: 'Geography',
+  group: 'The atlas',
   z: 15,
   icon: (
     <svg aria-hidden width={14} height={10} viewBox="0 0 14 10" className="block shrink-0">

@@ -55,7 +55,7 @@ function Draw({ data, scale, zoom, inset, openStore, activeStore }: DrawContext)
 export const territoriesOverlay: AtlasOverlay = {
   id: 'territories',
   label: 'Store territories',
-  group: 'Fun things',
+  group: 'Store geography',
   z: 15,
   icon: (
     <svg aria-hidden width={14} height={12} viewBox="0 0 14 12" className="block shrink-0">

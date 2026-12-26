@@ -143,7 +143,7 @@ function Draw(ctx: DrawContext) {
 export const terrainOverlay: AtlasOverlay = {
   id: 'terrain',
   label: 'Terrain',
-  group: 'Geography',
+  group: 'The atlas',
   z: 4,
   icon: (
     <svg aria-hidden width={14} height={10} viewBox="0 0 14 10" className="block shrink-0">

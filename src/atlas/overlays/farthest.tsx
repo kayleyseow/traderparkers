@@ -47,7 +47,7 @@ function Draw({ data, scale, zoom, inset }: DrawContext) {
 export const farthestOverlay: AtlasOverlay = {
   id: 'farthest',
   label: 'Farthest point',
-  group: 'Fun things',
+  group: 'Store geography',
   z: 50,
   icon: (
     <svg aria-hidden width={12} height={12} viewBox="0 0 12 12" className="block shrink-0">

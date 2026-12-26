@@ -128,7 +128,7 @@ function Draw(ctx: DrawContext) {
 export const timeZonesOverlay: AtlasOverlay = {
   id: 'timezones',
   label: 'Time zones',
-  group: 'Geography',
+  group: 'The atlas',
   z: 22,
   icon: (
     <svg aria-hidden width={12} height={12} viewBox="0 0 12 12" className="block shrink-0">

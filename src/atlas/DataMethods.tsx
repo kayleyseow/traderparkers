@@ -123,7 +123,7 @@ export default function DataMethods({ data }: { data: AtlasData }) {
               • <strong>Click a state</strong> for its bags, or <strong>a store</strong> for its card: address, today’s hours and the bags it sells.
             </li>
             <li>
-              • <strong>The Map Key</strong> picks one view to color the states and any number of layers on top, grouped as Bags, Stores, Geography, Fun things and Labels.
+              • <strong>The Map Key</strong> picks one view to color the states and any number of layers on top, grouped as Bags, Stores, Store geography, Fun things, The atlas and Labels.
             </li>
             <li>
               • <strong>Three tours</strong> under the map: Tour the bags (state by state, west to east), the road trip to every state bag, and the every-store tour.
