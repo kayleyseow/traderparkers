@@ -6,7 +6,9 @@
  *   every state with a current (not retired) bag; for a state whose only
  *   current bag is a city bag, the stop is in that city. An open path.
  * - allStores: a near-shortest round trip through all the stores (the
- *   traveling-salesman problem).
+ *   traveling-salesman problem), with `order`, the store numbers in visiting
+ *   order. It starts and ends at the Arroyo Parkway store in Pasadena, the
+ *   first Trader Joe's.
  *
  * Both use great-circle miles: nearest-neighbor start, then 2-opt and Or-opt
  * improvement; the bag trip also swaps which store it uses in each state.
@@ -145,7 +147,10 @@ for (const start of [0, Math.floor(n / 3), Math.floor((2 * n) / 3)]) {
   const L = length(t, D, true)
   if (!bestAll || L < bestAll.L) bestAll = { t, L }
 }
-const allTour = bestAll.t
+// A round trip has no start; begin it in Pasadena (store 51, the first Trader Joe's).
+const START_STORE = '51'
+const startAt = Math.max(0, bestAll.t.findIndex((i) => all[i].storeNumber === START_STORE))
+const allTour = [...bestAll.t.slice(startAt), ...bestAll.t.slice(0, startAt)]
 console.log(`All stores: ${Math.round(bestAll.L).toLocaleString()} miles round trip`)
 
 // ── One stop per bag you can still buy ────────────────────────────────────
@@ -232,6 +237,7 @@ const out = {
   allStores: {
     miles: Math.round(bestAll.L),
     stores: allTour.length,
+    order: allTour.map((i) => all[i].storeNumber),
     d: pathOf([...allTour, allTour[0]].map((i) => ll[i])),
   },
 }
