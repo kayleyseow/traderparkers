@@ -15,7 +15,8 @@ import { useTimeline } from '../atlas/timeline'
 import ToolsBar from '../atlas/ToolsBar'
 import { rulerTool, type RulerPoints } from '../atlas/tools/ruler'
 import type { AtlasApi } from '../atlas/types'
-import { FULL_VIEW, fromInset, type View } from '../map/geometry'
+import type { View } from '../map/geometry'
+import { ATLAS_FULL as FULL_VIEW } from '../atlas/canvas'
 import { formatLngLat, toLngLat } from '../map/projection'
 
 // Space kept under the map at the bottom of the window.
@@ -148,10 +149,12 @@ export default function MapPage() {
                   controlsTarget={small ? undefined : controlsEl}
                   tool={ruler ? rulerTool(ruler, setRuler) : null}
                   apiRef={apiRef}
+                  lensOpen={url.lens}
+                  onLens={url.setLens}
                   onHover={(pt) => {
                     const el = readoutRef.current
                     if (!el) return
-                    const ll = pt && toLngLat(...fromInset(pt.x, pt.y))
+                    const ll = pt && toLngLat(pt.x, pt.y)
                     el.textContent = ll ? formatLngLat(ll) : ''
                   }}
                 />

@@ -1,5 +1,6 @@
 import { forwardRef } from 'react'
-import { VIEW_W, type View } from '../map/geometry'
+import type { View } from '../map/geometry'
+import { ATLAS_W as VIEW_W } from './canvas'
 import { milesBetween, toLngLat } from '../map/projection'
 import { fmtMi, legs, type RulerPoints } from './tools/ruler'
 

@@ -1,4 +1,3 @@
-import { fromInset } from '../../map/geometry'
 import { greatCirclePath, milesBetween, toLngLat } from '../../map/projection'
 import type { AtlasTool, DrawContext } from '../types'
 
@@ -23,7 +22,7 @@ export function legs(points: RulerPoints) {
 export function rulerTool(points: RulerPoints, setPoints: (p: RulerPoints) => void): AtlasTool {
   return {
     id: 'ruler',
-    onClick: (x, y) => setPoints([...points, fromInset(x, y)]),
+    onClick: (x, y) => setPoints([...points, [x, y]]),
     Draw: ({ scale, zoom }: DrawContext) => {
       const k = scale * zoom
       const ll = points.map(([x, y]) => toLngLat(x, y))

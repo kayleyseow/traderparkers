@@ -22,7 +22,7 @@ export type AtlasData = {
 /** What a layer gets when it draws one copy of the map (main, or the Northeast inset). */
 export type DrawContext = {
   data: AtlasData
-  /** 1 on the main map; NE_SCALE in the inset, whose units are magnified. */
+  /** 1 on the main map; LENS_SCALE in the Northeast close-up, whose units are magnified. */
   scale: number
   inset: boolean
   /** How far the main map is zoomed in (1 = whole map). Divide sizes by scale * zoom to keep them constant on screen. */
@@ -70,7 +70,7 @@ export type Region = MapRegion
 /** A tool that takes over clicks on the map (e.g. the ruler). */
 export type AtlasTool = {
   id: string
-  /** Called with the clicked spot in map units, instead of opening a state's card. */
+  /** Called with the clicked spot in main-map units (a click in the close-up is converted), instead of opening a state's card. */
   onClick: (x: number, y: number) => void
   /** Drawn on top of everything, on the main map only. */
   Draw?: (props: DrawContext) => ReactNode

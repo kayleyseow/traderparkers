@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { VIEW_H, VIEW_W, regionBoxes } from '../map/geometry'
+import { regionBoxes } from '../map/geometry'
+import { ATLAS_H as VIEW_H, ATLAS_W as VIEW_W } from './canvas'
 import type { EncyclopediaBag } from '../types'
 import type { AtlasApi, AtlasData } from './types'
 

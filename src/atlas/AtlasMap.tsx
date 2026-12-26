@@ -1,24 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router'
-import {
-  COMPASS,
-  NE_BOX,
-  NE_BOX_H,
-  NE_CROP,
-  NE_SCALE,
-  NOBAG,
-  VIEW_H,
-  VIEW_W,
-  starPath,
-  type MapRegion,
-  type View,
-} from '../map/geometry'
+import { NE_CROP, NOBAG, starPath, type MapRegion, type View } from '../map/geometry'
+import { ATLAS_H as VIEW_H, ATLAS_W as VIEW_W, JUMPS, LENS, LENS_CLOSED, LENS_SCALE, fromLens } from './canvas'
 import { RegionCard } from '../map/RegionCard'
+import Sea from './Sea'
 import { ATLAS_MAX_ZOOM, useZoom } from './useZoom'
 import type { AtlasApi, AtlasData, AtlasOverlay, AtlasTool, AtlasView, DrawContext } from './types'
 
-const BASE = import.meta.env.BASE_URL
 
 type Active = { id: string; x: number; y: number; pinned: boolean; kbd?: boolean }
 
@@ -38,6 +27,8 @@ export default function AtlasMap({
   tool,
   onHover,
   apiRef,
+  lensOpen = false,
+  onLens,
   children,
 }: {
   data: AtlasData
@@ -55,6 +46,9 @@ export default function AtlasMap({
   onHover?: (pt: { x: number; y: number } | null) => void
   /** Filled with controls the page can call (fly to a spot, show the whole map). */
   apiRef?: React.MutableRefObject<AtlasApi | null>
+  /** Whether the Northeast close-up is up. */
+  lensOpen?: boolean
+  onLens?: (open: boolean) => void
   children?: ReactNode
 }) {
   const navigate = useNavigate()
@@ -63,6 +57,20 @@ export default function AtlasMap({
   const z = useZoom(svgRef, true)
   const { zoom } = z
   const [active, setActive] = useState<Active | null>(null)
+  const [reduceMotion] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
+  // The close-up mounts closed (shrunk onto its crop) and rises on the next
+  // frame; closing sinks it back, then it unmounts.
+  const [lensMounted, setLensMounted] = useState(lensOpen)
+  const [lensUp, setLensUp] = useState(lensOpen)
+  useEffect(() => {
+    if (lensOpen) {
+      setLensMounted(true)
+      const r = requestAnimationFrame(() => requestAnimationFrame(() => setLensUp(true)))
+      return () => cancelAnimationFrame(r)
+    }
+    setLensUp(false)
+    if (reduceMotion) setLensMounted(false)
+  }, [lensOpen, reduceMotion])
   const lastFocusRef = useRef<Element | null>(null)
   if (apiRef) apiRef.current = { flyTo: z.flyTo, flyHome: z.flyHome, reset: z.reset }
 
@@ -216,6 +224,9 @@ export default function AtlasMap({
 
   return (
     <div ref={wrapRef} className="relative" onKeyDown={z.onKeyDown}>
+      {/* A double ink neatline frames the map, like an engraved map's border. */}
+      <div className="border-2 border-[var(--tj-ink)] p-[3px] shadow-[3px_3px_0_var(--tj-ink)]">
+      <div className="border border-[var(--tj-ink)]/60">
       <svg
         ref={svgRef}
         viewBox={`${z.view.x} ${z.view.y} ${z.view.w} ${z.view.h}`}
@@ -226,24 +237,28 @@ export default function AtlasMap({
         {...z.handlers}
         onPointerMove={(e) => {
           z.handlers.onPointerMove(e)
-          if (onHover && e.pointerType === 'mouse') onHover(z.clientToSvg(e.clientX, e.clientY))
+          if (onHover && e.pointerType === 'mouse') {
+            const p = z.clientToSvg(e.clientX, e.clientY)
+            const [x, y] = fromLens(p.x, p.y, lensUp)
+            onHover({ x, y })
+          }
         }}
         onPointerLeave={() => onHover?.(null)}
         onClickCapture={(e) => {
           z.handlers.onClickCapture(e)
           if (e.defaultPrevented || !tool) return
-          // A tool takes the click instead of the state under it (UI inside the map, like the compass, still works).
+          // A tool takes the click instead of the state under it (UI inside the map, like the close-up, still works).
           if ((e.target as Element).closest('[data-keep-click]')) return
           e.stopPropagation()
           e.preventDefault()
           const p = z.clientToSvg(e.clientX, e.clientY)
-          tool.onClick(p.x, p.y)
+          tool.onClick(...fromLens(p.x, p.y, lensUp))
         }}
       >
         <defs>
           {[
             ['atlas-sticker', 1],
-            ['atlas-sticker-inset', NE_SCALE],
+            ['atlas-sticker-inset', LENS_SCALE],
           ].map(([id, s]) => {
             // Sticker border and shadow stay the same on screen at any zoom.
             const k = (s as number) * Math.pow(zoom, 0.8)
@@ -263,7 +278,7 @@ export default function AtlasMap({
           {/* Engraved hatching for the contours' far-away areas; stays even on screen at any zoom. */}
           {[
             ['atlas-hatch', zoom],
-            ['atlas-hatch-inset', NE_SCALE * zoom],
+            ['atlas-hatch-inset', LENS_SCALE * zoom],
             ['atlas-hatch-legend', 1.6],
           ].map(([id, k]) => (
             <pattern key={id as string} id={id as string} patternUnits="userSpaceOnUse" width={4 / (k as number)} height={4 / (k as number)} patternTransform="rotate(45)">
@@ -273,9 +288,13 @@ export default function AtlasMap({
         </defs>
         {/* Clicks on empty paper close a pinned card. */}
         <rect x={0} y={0} width={VIEW_W} height={VIEW_H} fill="transparent" onClick={() => setActive(null)} />
+        <Sea map={data.map} zoom={zoom} />
         {renderCopy(1)}
 
-        {/* The Northeast close-up and compass belong to the whole-map view; zoomed in, the map itself is the close-up. */}
+        {/* The Northeast close-up: rises out of its dashed crop rectangle over the
+            Atlantic when switched on, and sinks back in when switched off. Zoomed
+            in, the map itself is the close-up, so it steps aside. (No compass on the
+            atlas: the zoom controls' "show the whole map" button does its job.) */}
         <g className="transition-opacity duration-200" style={zoom > 1.3 ? { opacity: 0, pointerEvents: 'none', visibility: 'hidden' } : undefined}>
           <rect
             x={NE_CROP.x}
@@ -286,75 +305,65 @@ export default function AtlasMap({
             stroke="var(--tj-ink)"
             strokeWidth={0.8 / zoom}
             strokeDasharray={`${3 / zoom} ${2 / zoom}`}
-            className="pointer-events-none"
+            className={`transition-opacity duration-500 ${lensUp ? 'opacity-100' : 'opacity-0'} pointer-events-none`}
           />
-          <g stroke="var(--tj-ink)" strokeWidth={0.6 / zoom} strokeDasharray={`${3 / zoom} ${2 / zoom}`} opacity={0.6} className="pointer-events-none">
-            <line x1={NE_CROP.x + NE_CROP.w} y1={NE_CROP.y} x2={NE_BOX.x} y2={NE_BOX.y} />
-            <line x1={NE_CROP.x + NE_CROP.w} y1={NE_CROP.y + NE_CROP.h} x2={NE_BOX.x} y2={NE_BOX.y + NE_BOX_H} />
-          </g>
-          <rect x={NE_BOX.x + 3} y={NE_BOX.y + 3} width={NE_BOX.w} height={NE_BOX_H} fill="var(--tj-ink)" className="pointer-events-none" />
-          <rect x={NE_BOX.x} y={NE_BOX.y} width={NE_BOX.w} height={NE_BOX_H} fill="var(--tj-cream)" stroke="var(--tj-ink)" strokeWidth={1.5} />
-          <text
-            aria-hidden
-            x={NE_BOX.x + NE_BOX.w / 2}
-            y={NE_BOX.y - 8}
-            textAnchor="middle"
-            className="fill-[var(--tj-ink)] font-[var(--tj-body)] uppercase"
-            style={{ fontSize: 10, letterSpacing: '0.3em', fontWeight: 600, opacity: 0.7 }}
-          >
-            Northeast
-          </text>
-          <svg
-            x={NE_BOX.x}
-            y={NE_BOX.y}
-            width={NE_BOX.w}
-            height={NE_BOX_H}
-            viewBox={`${NE_CROP.x} ${NE_CROP.y} ${NE_CROP.w} ${NE_CROP.h}`}
-            overflow="hidden"
-            aria-hidden
-          >
-            {renderCopy(NE_SCALE)}
-          </svg>
-
           <g
-            role="button"
-            tabIndex={0}
-            aria-label="Show the whole map"
-            className="group/compass cursor-pointer outline-none"
-            onClick={(e) => {
-              e.stopPropagation()
-              z.reset()
-            }}
-            onKeyDown={(e) => {
-              if (e.key !== 'Enter' && e.key !== ' ') return
-              e.preventDefault()
-              z.reset()
-            }}
+            stroke="var(--tj-ink)"
+            strokeWidth={0.6 / zoom}
+            strokeDasharray={`${3 / zoom} ${2 / zoom}`}
+            className={`pointer-events-none transition-opacity duration-500 ${lensUp ? 'opacity-60 delay-300' : 'opacity-0'}`}
           >
-            <title>Show the whole map</title>
-            <circle cx={COMPASS.x + COMPASS.size / 2} cy={COMPASS.y + COMPASS.size / 2} r={COMPASS.size / 2} fill="transparent" />
-            <image
-              href={`${BASE}decor/icons/compass-star.png`}
-              x={COMPASS.x}
-              y={COMPASS.y}
-              width={COMPASS.size}
-              height={COMPASS.size}
-              className="transition-opacity duration-150 group-hover/compass:opacity-75 group-focus-visible/compass:opacity-75"
-            />
-            {[
-              ['N', COMPASS.y - 4],
-              ['S', COMPASS.y + COMPASS.size + 24],
-            ].map(([t, y]) => (
-              <text key={t} x={COMPASS.x + COMPASS.size / 2} y={y} textAnchor="middle" fill="var(--tj-red)" style={{ fontFamily: 'var(--tj-script)', fontSize: 26 }}>
-                {t}
-              </text>
-            ))}
+            <line x1={NE_CROP.x} y1={NE_CROP.y + NE_CROP.h} x2={LENS.x} y2={LENS.y} />
+            <line x1={NE_CROP.x + NE_CROP.w} y1={NE_CROP.y + NE_CROP.h} x2={LENS.x + LENS.w} y2={LENS.y} />
           </g>
+          {lensMounted && (
+            <g
+              aria-hidden
+              data-keep-click
+              style={{
+                transformBox: 'view-box',
+                transformOrigin: '0 0',
+                transform: lensUp ? 'none' : LENS_CLOSED,
+                opacity: lensUp ? 1 : 0,
+                transition: reduceMotion ? 'none' : 'transform 520ms cubic-bezier(.2,.9,.25,1.12), opacity 360ms ease',
+              }}
+              onTransitionEnd={() => !lensOpen && setLensMounted(false)}
+            >
+              <rect x={LENS.x + 3} y={LENS.y + 3} width={LENS.w} height={LENS.h} fill="var(--tj-ink)" className="pointer-events-none" />
+              <rect x={LENS.x} y={LENS.y} width={LENS.w} height={LENS.h} fill="var(--tj-cream)" stroke="var(--tj-ink)" strokeWidth={1.5} />
+              <svg x={LENS.x} y={LENS.y} width={LENS.w} height={LENS.h} viewBox={`${NE_CROP.x} ${NE_CROP.y} ${NE_CROP.w} ${NE_CROP.h}`} overflow="hidden">
+                {renderCopy(LENS_SCALE)}
+              </svg>
+              {/* Caption in the box's empty ocean corner. */}
+              <text
+                x={LENS.x + LENS.w - 8}
+                y={LENS.y + LENS.h - 9}
+                textAnchor="end"
+                className="fill-[var(--tj-ink)] font-[var(--tj-body)] uppercase pointer-events-none"
+                style={{ fontSize: 8.5, letterSpacing: '0.3em', fontWeight: 600, opacity: 0.75 }}
+              >
+                Northeast
+              </text>
+            </g>
+          )}
+
         </g>
       </svg>
+      </div>
+      </div>
 
       {(() => {
-        const controls = <ZoomControls zoom={zoom} onIn={() => z.zoomBy(1.6)} onOut={() => z.zoomBy(1 / 1.6)} onReset={z.reset} />
+        const controls = (
+          <ZoomControls
+            zoom={zoom}
+            onIn={() => z.zoomBy(1.6)}
+            onOut={() => z.zoomBy(1 / 1.6)}
+            onReset={() => z.flyHome()}
+            onJump={(box) => z.flyToBox(box)}
+            lensOpen={lensOpen}
+            onLens={onLens}
+          />
+        )
         return controlsTarget ? createPortal(controls, controlsTarget) : controls
       })()}
 
@@ -384,20 +393,64 @@ export default function AtlasMap({
 const CONTROL =
   'h-9 w-9 flex items-center justify-center border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] text-[var(--tj-ink)] text-xl leading-none font-semibold shadow-[2px_2px_0_var(--tj-ink)] hover:bg-[var(--tj-ink)] hover:text-[var(--tj-cream)] disabled:opacity-35 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)]'
 
-function ZoomControls({ zoom, onIn, onOut, onReset }: { zoom: number; onIn: () => void; onOut: () => void; onReset: () => void }) {
+const SMALL_CAPS = 'font-[var(--tj-body)] tracking-[0.18em] text-[0.6rem] uppercase font-semibold'
+
+function ZoomControls({
+  zoom,
+  onIn,
+  onOut,
+  onReset,
+  onJump,
+  lensOpen,
+  onLens,
+}: {
+  zoom: number
+  onIn: () => void
+  onOut: () => void
+  onReset: () => void
+  onJump: (box: [number, number, number, number]) => void
+  lensOpen: boolean
+  onLens?: (open: boolean) => void
+}) {
   return (
-    <div className="mt-3 flex justify-center gap-2" role="group" aria-label="Map zoom">
-      <button type="button" aria-label="Zoom in" onClick={onIn} disabled={zoom >= ATLAS_MAX_ZOOM - 0.01} className={CONTROL}>
-        +
-      </button>
-      <button type="button" aria-label="Zoom out" onClick={onOut} disabled={zoom <= 1.01} className={CONTROL}>
-        −
-      </button>
-      <button type="button" aria-label="Show the whole map" title="Show the whole map" onClick={onReset} disabled={zoom <= 1.01} className={CONTROL}>
-        <svg aria-hidden viewBox="0 0 16 16" width={15} height={15} fill="none" stroke="currentColor" strokeWidth={1.8}>
-          <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />
-        </svg>
-      </button>
+    <div className="mt-3 flex flex-col items-center gap-2" role="group" aria-label="Map zoom">
+      <div className="flex gap-2">
+        <button type="button" aria-label="Zoom in" onClick={onIn} disabled={zoom >= ATLAS_MAX_ZOOM - 0.01} className={CONTROL}>
+          +
+        </button>
+        <button type="button" aria-label="Zoom out" onClick={onOut} disabled={zoom <= 1.01} className={CONTROL}>
+          −
+        </button>
+        <button type="button" aria-label="Show the whole map" title="Show the whole map" onClick={onReset} disabled={zoom <= 1.01} className={CONTROL}>
+          <svg aria-hidden viewBox="0 0 16 16" width={15} height={15} fill="none" stroke="currentColor" strokeWidth={1.8}>
+            <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />
+          </svg>
+        </button>
+      </div>
+      <div className={`flex flex-wrap items-center justify-center gap-x-3 gap-y-1 ${SMALL_CAPS}`} role="group" aria-label="Jump to">
+        <span aria-hidden className="opacity-60">Jump to</span>
+        {JUMPS.map((j) => (
+          <button key={j.id} type="button" aria-label={`Jump to ${j.label}`} onClick={() => onJump(j.box)} className="underline underline-offset-4 hover:text-[var(--tj-red)]">
+            {j.label}
+          </button>
+        ))}
+      </div>
+      {onLens && (
+        <label className={`flex items-center gap-2 cursor-pointer select-none ${SMALL_CAPS}`}>
+          <input type="checkbox" checked={lensOpen} onChange={(e) => onLens(e.target.checked)} className="peer sr-only" />
+          <span
+            aria-hidden
+            className="inline-flex h-3 w-3 shrink-0 items-center justify-center border border-[var(--tj-ink)] bg-[var(--tj-cream)] peer-checked:bg-[var(--tj-red)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--tj-red)]"
+          >
+            {lensOpen && (
+              <svg viewBox="0 0 10 10" width={9} height={9}>
+                <path d="M1.6 5.2 L4 7.6 L8.4 2.4" fill="none" stroke="#fbf5e6" strokeWidth={1.6} strokeLinecap="square" />
+              </svg>
+            )}
+          </span>
+          Northeast close-up
+        </label>
+      )}
     </div>
   )
 }

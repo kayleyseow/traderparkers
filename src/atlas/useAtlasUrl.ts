@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
-import { FULL_VIEW, VIEW_H, VIEW_W, clampView, type View } from '../map/geometry'
+import type { View } from '../map/geometry'
+import { ATLAS_FULL as FULL_VIEW, ATLAS_H as VIEW_H, ATLAS_W as VIEW_W, clampAtlas as clampView } from './canvas'
 import { ATLAS_MAX_ZOOM } from './useZoom'
 
 /**
@@ -21,6 +22,7 @@ export function useAtlasUrl(viewIds: string[], overlayIds: string[], defaultOver
     [layersParam],
   )
   const initialView = useMemo(() => parseAt(params.get('at')), [])
+  const lens = params.get('lens') === '1'
 
   const update = (patch: Record<string, string | null>, replace: boolean) =>
     setParams(
@@ -49,7 +51,9 @@ export function useAtlasUrl(viewIds: string[], overlayIds: string[], defaultOver
     update({ at: zoom <= 1.01 ? null : `${Math.round(v.x + v.w / 2)},${Math.round(v.y + v.h / 2)},${+zoom.toFixed(2)}` }, true)
   }
 
-  return { viewId, layers, initialView, setView, setLayer, setAt }
+  const setLens = (open: boolean) => update({ lens: open ? '1' : null }, false)
+
+  return { viewId, layers, initialView, setView, setLayer, setAt, lens, setLens }
 }
 
 function parseAt(at: string | null): View | undefined {

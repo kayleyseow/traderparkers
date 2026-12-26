@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { FULL_VIEW, VIEW_H, VIEW_W, clampView, type View } from '../map/geometry'
+import type { View } from '../map/geometry'
+import { ATLAS_FULL as FULL_VIEW, ATLAS_H as VIEW_H, ATLAS_W as VIEW_W, clampAtlas as clampView } from './canvas'
 
 export const ATLAS_MAX_ZOOM = 8
 const TAP_SLOP_PX = 6
@@ -71,6 +72,11 @@ export function useZoom(svgRef: RefObject<SVGSVGElement | null>, ready: boolean)
     animateTo({ x: x - w / 2, y: y - h / 2, w, h }, ms)
   }
   const flyHome = (ms = 900) => animateTo(FULL_VIEW, ms)
+  /** Fly to fit a box (map units) with a little margin. */
+  const flyToBox = ([x0, y0, x1, y1]: [number, number, number, number], ms = 900) => {
+    const z = Math.min(VIEW_W / ((x1 - x0) * 1.08), VIEW_H / ((y1 - y0) * 1.08))
+    flyTo((x0 + x1) / 2, (y0 + y1) / 2, Math.min(ATLAS_MAX_ZOOM, Math.max(1, z)), ms)
+  }
 
   // Wheel and trackpad pinch (ctrl+wheel) zoom around the cursor; iOS gesture
   // events are canceled so a pinch on the map doesn't zoom Safari.
@@ -189,5 +195,5 @@ export function useZoom(svgRef: RefObject<SVGSVGElement | null>, ready: boolean)
     f()
   }
 
-  return { view, setView, zoom, zoomBy, panBy, reset, flyTo, flyHome, clientToSvg, handlers, onKeyDown, dragging }
+  return { view, setView, zoom, zoomBy, panBy, reset, flyTo, flyHome, flyToBox, clientToSvg, handlers, onKeyDown, dragging }
 }
