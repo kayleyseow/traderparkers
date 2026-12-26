@@ -7,6 +7,7 @@ import MapKey from '../atlas/MapKey'
 import StatsPanel from '../atlas/StatsPanel'
 import Facts from '../atlas/Facts'
 import DataMethods from '../atlas/DataMethods'
+import { SHOW_NOTES } from '../atlas/sources'
 import ScrollGate from '../atlas/ScrollGate'
 import { TourPanel, useTour } from '../atlas/Tour'
 import { RoadTripPanel, useRoadTrip } from '../atlas/RoadTrip'
@@ -302,8 +303,8 @@ export default function MapPage() {
             <div className="mx-auto max-w-3xl">
               <Facts data={data} apiRef={apiRef} onLayer={(id) => url.setLayer(id, true)} />
             </div>
-            <StatsPanel data={data} />
-            <DataMethods data={data} />
+            {SHOW_NOTES && <StatsPanel data={data} />}
+            {SHOW_NOTES && <DataMethods data={data} />}
           </div>
         )}
       </section>

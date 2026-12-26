@@ -58,6 +58,13 @@ export const SOURCES = [
 ] as const
 
 export type SourceKey = (typeof SOURCES)[number]['key']
+
+/**
+ * By the numbers and About this map are still being worked on: they show in
+ * development only, not on the live site, and neither do the citation markers
+ * that point into About's Sources. Set to true to publish them.
+ */
+export const SHOW_NOTES = import.meta.env.DEV
 const numberOf = (key: SourceKey) => SOURCES.findIndex((s) => s.key === key) + 1
 // "source-" and "cite-" ids pick up the site's footnote flash styles (index.css).
 export const sourceId = (key: SourceKey) => `source-atlas-${numberOf(key)}`
@@ -94,6 +101,7 @@ function toClaim(n: number) {
 
 /** A citation: [n] in small type, as on the site's About page, linking to source n. Several sources: <Cite to={['census', 'locator']} />. */
 export function Cite({ to }: { to: SourceKey | SourceKey[] }) {
+  if (!SHOW_NOTES) return null
   const keys = Array.isArray(to) ? to : [to]
   return (
     <sup className="ml-0.5 whitespace-nowrap">
