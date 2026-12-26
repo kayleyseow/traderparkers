@@ -83,16 +83,30 @@ export function useZoom(svgRef: RefObject<SVGSVGElement | null>, ready: boolean)
   useEffect(() => {
     const el = svgRef.current
     if (!el || !ready) return
+    // Wheel events arrive faster than frames; fold them into one zoom per frame
+    // so the map redraws once per frame instead of once per event.
+    let pending = 1
+    let at = { x: 0, y: 0 }
+    let frame = 0
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
       const speed = e.ctrlKey ? 100 : e.deltaMode === 1 ? 8 : 400
-      zoomBy(Math.exp(-e.deltaY / speed), clientToSvg(e.clientX, e.clientY))
+      pending *= Math.exp(-e.deltaY / speed)
+      at = clientToSvg(e.clientX, e.clientY)
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const f = pending
+        pending = 1
+        zoomBy(f, at)
+      })
     }
     const stop = (e: Event) => e.preventDefault()
     el.addEventListener('wheel', onWheel, { passive: false })
     el.addEventListener('gesturestart', stop)
     el.addEventListener('gesturechange', stop)
     return () => {
+      cancelAnimationFrame(frame)
       el.removeEventListener('wheel', onWheel)
       el.removeEventListener('gesturestart', stop)
       el.removeEventListener('gesturechange', stop)

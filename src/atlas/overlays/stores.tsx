@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { waitingStates } from '../stats'
 import type { AtlasData, AtlasOverlay, DrawContext } from '../types'
 
@@ -23,7 +24,11 @@ function cluster(d: AtlasData, cell: number): Cluster[] {
 
 function Draw({ data, scale, zoom, inset, flyTo }: DrawContext) {
   const k = scale * zoom
-  const groups = cluster(data, CLUSTER_PX / k)
+  // Group on fixed zoom levels (1x, 2x, 4x, 8x), not the exact zoom: regrouping at
+  // every wheel step reshuffled most clusters and made them jump. Between levels
+  // the groups hold still and just spread apart as the map zooms.
+  const level = Math.pow(2, Math.floor(Math.log2(Math.max(1, zoom)) + 1e-9))
+  const groups = useMemo(() => cluster(data, CLUSTER_PX / (scale * level)), [data, scale, level])
   const waiting = waitingStates(data)
   return (
     <g className="us-map-stores-in">
