@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { useNavigate } from 'react-router'
 import { NE_CROP, NOBAG, starPath, type MapRegion, type View } from '../map/geometry'
 import { ATLAS_H as VIEW_H, ATLAS_W as VIEW_W, JUMPS, type Jump, LENS, LENS_CLOSED, LENS_SCALE, fromLens } from './canvas'
 import { RegionCard } from '../map/RegionCard'
@@ -59,7 +58,6 @@ export default function AtlasMap({
   hideLocator?: boolean
   children?: ReactNode
 }) {
-  const navigate = useNavigate()
   const svgRef = useRef<SVGSVGElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const z = useZoom(svgRef, true)
@@ -222,7 +220,8 @@ export default function AtlasMap({
   const { map } = data
   const dc = map.regions.find((r) => r.id === 'DC')
   const activeRegion = active && !active.kind ? map.regions.find((r) => r.id === active.id) : undefined
-  const openBag = (id: string) => navigate(`/encyclopedia/${id}`)
+  // On the atlas, bag pages open in a new tab so the map stays where it is.
+  const openBag = (id: string) => window.open(`${import.meta.env.BASE_URL}encyclopedia/${id}`, '_blank', 'noopener')
 
   // One copy of the map; scale > 1 is the Northeast inset, whose strokes are
   // shrunk so they render at the same visual weight.
@@ -485,6 +484,7 @@ export default function AtlasMap({
             const n = data.storesByRegion.get(activeRegion.id)?.length ?? 0
             return n ? `${n} Trader Joe’s store${n === 1 ? '' : 's'}` : 'No Trader Joe’s stores'
           })()}
+          newTab
         />
       )}
       {active?.kind === 'store' && wrapRef.current && (

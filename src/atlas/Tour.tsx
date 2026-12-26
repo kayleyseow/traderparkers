@@ -131,7 +131,7 @@ export function TourCaption({ stop, index, total, onStop }: { stop: Stop; index:
         </div>
       </div>
       <div className="mt-2 flex justify-between font-[var(--tj-body)] tracking-[0.18em] text-[0.6rem] uppercase font-semibold">
-        <Link to={`/encyclopedia/${main.id}`} className="underline underline-offset-4 hover:text-[var(--tj-red)]">
+        <Link to={`/encyclopedia/${main.id}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[var(--tj-red)]">
           Open this bag
         </Link>
         <button type="button" onClick={onStop} className="underline underline-offset-4 hover:text-[var(--tj-red)]">

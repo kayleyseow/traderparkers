@@ -307,7 +307,7 @@ export function RoadTripCaption({
       <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1.5">
         {bags.map((b) => (
           <li key={b.id}>
-            <Link to={`/encyclopedia/${b.id}`} className="group flex items-center gap-2">
+            <Link to={`/encyclopedia/${b.id}`} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2">
               <img src={`${BASE}bags/thumbs/${b.id}.webp`} alt="" className="h-12 w-9 shrink-0 object-contain drop-shadow-[0_1px_1px_rgba(42,31,20,0.35)]" />
               <span className="font-[var(--tj-body)] font-semibold text-sm leading-tight group-hover:text-[var(--tj-red)] underline-offset-2 group-hover:underline">
                 {b.name}

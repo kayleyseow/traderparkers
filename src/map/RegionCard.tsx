@@ -27,10 +27,13 @@ export function RegionCard({
   focusFirst,
   catalog = false,
   note,
+  newTab = false,
 }: {
   catalog?: boolean
   /** A short line under the state's name (the atlas shows its store count). */
   note?: string
+  /** Open bag pages in a new tab (the atlas, so the map stays put). */
+  newTab?: boolean
   focusFirst: boolean
   region: MapRegion
   list: RegionBag[]
@@ -90,6 +93,7 @@ export function RegionCard({
               <li key={entry.id}>
                 <Link
                   to={owned && !catalog ? `/bags/${owned.slug}` : `/encyclopedia/${entry.id}`}
+                  {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)]"
                   tabIndex={pinned ? 0 : -1}
                 >
