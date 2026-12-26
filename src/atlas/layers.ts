@@ -23,6 +23,7 @@ import { waterOverlay } from './overlays/water'
 import { interstatesOverlay } from './overlays/interstates'
 import { allStoresTourOverlay, bagTripOverlay } from './overlays/routes'
 import { terrainOverlay } from './overlays/terrain'
+import { populationOverlay } from './overlays/population'
 import { neighborsOverlay } from './overlays/neighbors'
 import { regionsOverlay } from './overlays/regions'
 import { timeZonesOverlay } from './overlays/timezones'
@@ -46,6 +47,7 @@ export const OVERLAYS: AtlasOverlay[] = [
   interstatesOverlay,
   railroadsOverlay,
   terrainOverlay,
+  populationOverlay,
   neighborsOverlay,
   regionsOverlay,
   timeZonesOverlay,

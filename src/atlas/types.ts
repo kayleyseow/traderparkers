@@ -41,6 +41,8 @@ export type DrawContext = {
   unitPx: number
   /** Ids of the overlays that are on, so labels can make room for each other. */
   layers: Set<string>
+  /** The id of the view shading the states (e.g. 'plain', 'bags'). */
+  viewId: string
 }
 
 /** A view decides how every state is shaded. Exactly one is on at a time. */

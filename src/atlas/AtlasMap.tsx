@@ -248,7 +248,7 @@ export default function AtlasMap({
   const renderCopy = (scale: number) => {
     const inset = scale !== 1
     const k = scale * zoom
-    const ctx: DrawContext = { data, scale, inset, zoom, openBag, openStore, activeStore: active?.kind === 'store' ? active.id : undefined, flyTo: z.flyTo, view: inset ? NE_CROP : z.view, unitPx, layers: layerIds }
+    const ctx: DrawContext = { data, scale, inset, zoom, openBag, openStore, activeStore: active?.kind === 'store' ? active.id : undefined, flyTo: z.flyTo, view: inset ? NE_CROP : z.view, unitPx, layers: layerIds, viewId: view.id }
     const stateProps = (region: MapRegion) => {
       // This is the whole map, so every state answers, bag or not.
       const interactive = true
