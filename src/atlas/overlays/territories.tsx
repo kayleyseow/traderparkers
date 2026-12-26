@@ -1,7 +1,7 @@
 import { useGeo } from '../useGeo'
 import type { AtlasOverlay, DrawContext } from '../types'
 
-function Draw({ data, scale, zoom, inset, openStore }: DrawContext) {
+function Draw({ data, scale, zoom, inset, openStore, activeStore }: DrawContext) {
   const geo = useGeo()
   if (!geo) return null
   const k = scale * zoom
@@ -35,6 +35,17 @@ function Draw({ data, scale, zoom, inset, openStore }: DrawContext) {
             />
           )
         })}
+        {/* The open store's cell, outlined boldly so the store and its area read together. */}
+        {activeStore && geo.territories[activeStore] && (
+          <path
+            d={geo.territories[activeStore]}
+            fill="rgba(251,245,230,0.55)"
+            stroke="var(--tj-red)"
+            strokeWidth={2 / k}
+            strokeLinejoin="round"
+            className="pointer-events-none"
+          />
+        )}
       </g>
     </g>
   )

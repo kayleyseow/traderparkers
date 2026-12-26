@@ -211,7 +211,7 @@ export default function AtlasMap({
   const renderCopy = (scale: number) => {
     const inset = scale !== 1
     const k = scale * zoom
-    const ctx: DrawContext = { data, scale, inset, zoom, openBag, openStore, flyTo: z.flyTo, view: inset ? NE_CROP : z.view, unitPx, layers: layerIds }
+    const ctx: DrawContext = { data, scale, inset, zoom, openBag, openStore, activeStore: active?.kind === 'store' ? active.id : undefined, flyTo: z.flyTo, view: inset ? NE_CROP : z.view, unitPx, layers: layerIds }
     const stateProps = (region: MapRegion) => {
       // This is the whole map, so every state answers, bag or not.
       const interactive = true
@@ -257,6 +257,10 @@ export default function AtlasMap({
             <Draw {...ctx} />
           </g>
         ))}
+        {/* The store whose card is open gets a red pin, whatever opened it and even with Stores off. */}
+        {active?.kind === 'store' && data.storePoints[active.id] && (
+          <StorePin x={data.storePoints[active.id][0]} y={data.storePoints[active.id][1]} k={scale * zoom} pulse={!reduceMotion} />
+        )}
         {tool?.Draw && !inset && (
           <g data-tool={tool.id}>
             <tool.Draw {...ctx} />
@@ -465,6 +469,26 @@ export default function AtlasMap({
       )}
       {children}
     </div>
+  )
+}
+
+/** A map pin standing on the open store, with a soft pulse at its foot. Stays the same size on screen. */
+function StorePin({ x, y, k, pulse }: { x: number; y: number; k: number; pulse: boolean }) {
+  const s = 1.45 / k
+  return (
+    <g className="pointer-events-none" aria-hidden>
+      {pulse && (
+        <circle cx={x} cy={y} r={3 / k} fill="none" stroke="var(--tj-red)" strokeWidth={1.4 / k}>
+          <animate attributeName="r" values={`${3 / k};${14 / k}`} dur="1.6s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.8;0" dur="1.6s" repeatCount="indefinite" />
+        </circle>
+      )}
+      <ellipse cx={x} cy={y} rx={3.2 / k} ry={1.2 / k} fill="var(--tj-ink)" opacity={0.3} />
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        <path d="M0 0 L-4.3 -12.1 A5.2 5.2 0 1 1 4.3 -12.1 Z" fill="var(--tj-red)" stroke="#fbf5e6" strokeWidth={1.3} strokeLinejoin="round" />
+        <circle cx={0} cy={-14.2} r={2.1} fill="#fbf5e6" />
+      </g>
+    </g>
   )
 }
 

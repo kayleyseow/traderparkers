@@ -31,6 +31,8 @@ export type DrawContext = {
   openBag: (entryId: string) => void
   /** Open a store's card at the click (store number). */
   openStore: (storeNumber: string, e: { clientX: number; clientY: number }) => void
+  /** The store whose card is open, if any (store number). */
+  activeStore?: string
   /** Center the main map on a point (map units) at a zoom level. */
   flyTo: (x: number, y: number, zoom: number) => void
   /** The part of the map this copy shows, in main-map units (the close-up's crop in the inset). */
