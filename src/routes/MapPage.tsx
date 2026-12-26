@@ -257,7 +257,7 @@ export default function MapPage() {
           />
         )}
         {small && key}
-        <ScrollGate anchorRef={fitRef} />
+        <ScrollGate anchorRef={fitRef} small={small} />
         {/* Facts, numbers and sources: easier to read here than tucked in the Map Key. */}
         {data && (
           <div className="mt-6 grid gap-4 md:grid-cols-3 items-start">
