@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 const COLORS = ['#c8102e', '#fbf5e6', '#c9a26b', '#f0a81c', '#2a1f14', '#7fb0d8']
 const FALL_MS = 3400
 const BANNER_DELAY_MS = 700
+// The banner stays this long, then slides back up and away.
+const BANNER_STAY_MS = 25000
+const SLIDE_MS = 700
 
 type Piece = { x: number; y: number; w: number; h: number; vy: number; sway: number; phase: number; spin: number; rot: number; color: string; round: boolean }
 
@@ -15,11 +18,22 @@ type Piece = { x: number; y: number; w: number; h: number; vy: number; sway: num
 export default function Celebration({ stops, miles }: { stops: number; miles: number }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [reduce] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
-  const [banner, setBanner] = useState(reduce)
+  // hidden → down (slid in) → up (sliding away) → gone
+  const [banner, setBanner] = useState<'hidden' | 'down' | 'up' | 'gone'>(reduce ? 'down' : 'hidden')
+  useEffect(() => {
+    if (banner !== 'down') return
+    const t = window.setTimeout(() => setBanner(reduce ? 'gone' : 'up'), BANNER_STAY_MS)
+    return () => window.clearTimeout(t)
+  }, [banner, reduce])
+  useEffect(() => {
+    if (banner !== 'up') return
+    const t = window.setTimeout(() => setBanner('gone'), SLIDE_MS)
+    return () => window.clearTimeout(t)
+  }, [banner])
 
   useEffect(() => {
     if (reduce) return
-    const t = window.setTimeout(() => setBanner(true), BANNER_DELAY_MS)
+    const t = window.setTimeout(() => setBanner('down'), BANNER_DELAY_MS)
     const el = canvas.current
     const ctx = el?.getContext('2d')
     if (!el || !ctx) return () => window.clearTimeout(t)
@@ -90,29 +104,42 @@ export default function Celebration({ stops, miles }: { stops: number; miles: nu
   }, [reduce])
 
   return (
-    <div aria-hidden={!banner} className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
+    <div aria-hidden={banner !== 'down'} className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
       <style>{`
-        @keyframes atlas-banner-pop {
-          0% { opacity: 0; transform: translate(-50%, 0) scale(0.55) rotate(-4deg); }
-          60% { opacity: 1; transform: translate(-50%, 0) scale(1.06) rotate(1deg); }
-          100% { opacity: 1; transform: translate(-50%, 0) scale(1) rotate(0deg); }
+        @keyframes atlas-banner-down {
+          0% { transform: translate(-50%, -180%); }
+          70% { transform: translate(-50%, 8%); }
+          100% { transform: translate(-50%, 0); }
+        }
+        @keyframes atlas-banner-up {
+          0% { transform: translate(-50%, 0); }
+          100% { transform: translate(-50%, -180%); }
         }
       `}</style>
       {!reduce && <canvas ref={canvas} className="absolute inset-0 h-full w-full" />}
-      {banner && (
+      {(banner === 'down' || banner === 'up') && (
+        // Just under the map's top edge, over the northern border, where the route never goes.
         <div
           role="status"
-          className="absolute left-1/2 top-[16%] w-[min(30rem,calc(100%-2rem))] text-center"
-          style={{ transform: 'translate(-50%, 0)', animation: reduce ? undefined : 'atlas-banner-pop 650ms cubic-bezier(.2,.9,.25,1.15) both' }}
+          className="absolute left-1/2 top-1.5 w-[min(28rem,calc(100%-2rem))] text-center"
+          style={{
+            transform: 'translate(-50%, 0)',
+            animation: reduce
+              ? undefined
+              : banner === 'down'
+                ? `atlas-banner-down ${SLIDE_MS}ms cubic-bezier(.2,.8,.3,1) both`
+                : `atlas-banner-up ${SLIDE_MS}ms cubic-bezier(.5,0,.75,0) both`,
+          }}
         >
-          <div className="relative border-2 border-[var(--tj-ink)] bg-[var(--tj-red)] px-6 py-3.5 shadow-[4px_4px_0_var(--tj-ink)]">
+          <div className="relative border-2 border-[var(--tj-ink)] bg-[var(--tj-red)] px-6 py-[clamp(0.35rem,1.1vh,0.625rem)] shadow-[4px_4px_0_var(--tj-ink)]">
             {/* Ribbon tails, like the site's engraved banners. */}
             <span aria-hidden className="absolute -left-3 top-2 -z-10 h-full w-6 border-2 border-[var(--tj-ink)] bg-[#9a0d24] [clip-path:polygon(0_0,100%_0,100%_100%,0_100%,45%_50%)]" />
             <span aria-hidden className="absolute -right-3 top-2 -z-10 h-full w-6 border-2 border-[var(--tj-ink)] bg-[#9a0d24] [clip-path:polygon(0_0,100%_0,55%_50%,100%_100%,0_100%)]" />
-            <p className="text-[#fbf5e6] text-3xl sm:text-4xl leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
+            {/* Lettering shrinks on short screens, where the map (and its room up top) is smaller. */}
+            <p className="text-[#fbf5e6] text-[clamp(1.35rem,3.3vh,1.875rem)] leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
               Road Trip Complete!
             </p>
-            <p className="mt-1.5 font-[var(--tj-body)] tracking-[0.2em] text-[0.6rem] sm:text-[0.65rem] uppercase font-semibold text-[#fbf5e6]/90">
+            <p className="mt-1 font-[var(--tj-body)] tracking-[0.2em] text-[0.6rem] sm:text-[0.65rem] uppercase font-semibold text-[#fbf5e6]/90">
               {stops} stops · {Math.round(miles).toLocaleString('en-US')} miles · every bag
             </p>
           </div>
