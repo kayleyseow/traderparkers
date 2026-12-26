@@ -1,10 +1,11 @@
-import { useMemo } from 'react'
+import { memo, useMemo } from 'react'
 import { ATLAS_W as VIEW_W } from './canvas'
-import { useRoutes, useStoreTourPoints } from './overlays/routes'
+import { ToteMarker, tourHead, useRoutes, useStoreTourPoints } from './overlays/routes'
+import { useStoreGroups, type Cluster } from './overlays/stores'
 import { storeTourPlay } from './tripPlay'
 import { CaptionShell } from './Tour'
 import { SMALL_CAPS, TripPanel, fit, useMilesAt, useTrip, type Caption, type Pt, type TripRoute } from './RoadTrip'
-import type { AtlasApi, AtlasData } from './types'
+import type { AtlasApi, AtlasData, DrawContext } from './types'
 
 // Pace at 1×: a hop across town takes about a fifth of a second, a long
 // interstate leg up to 0.8 s, with a blink at each store. 671 stores take
@@ -84,14 +85,11 @@ export function useStoreTour(apiRef: React.RefObject<AtlasApi | null>, data: Atl
     }
   }, [points, milesAt])
   const trip = useTrip(apiRef, route)
-  const index = trip.index
   return {
     ...trip,
     order,
     milesAt,
     miles: routes?.allStores.miles ?? 0,
-    /** The store the tour is at (or just left, while driving). */
-    store: index !== null ? order[index] : undefined,
   }
 }
 
@@ -137,6 +135,74 @@ function StoreTourCaption({ data, tour, caption }: { data: AtlasData; tour: Stor
         {st ? `${st.city}, ${st.state} · ` : ''}Store #{n}
       </p>
     </CaptionShell>
+  )
+}
+
+const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+
+/**
+ * The stores already visited, ticked off: a red center on a store's dot, or
+ * a red ring round a cluster once all its stores are done. Redrawn only when
+ * the tour reaches a new stop (or the grouping changes), not every frame.
+ */
+const VisitedMarks = memo(function VisitedMarks({ groups, done, k }: { groups: Cluster[]; done: Set<string>; k: number }) {
+  return (
+    <g className="pointer-events-none" aria-hidden>
+      {groups.map((g) => {
+        if (!g.stores.every((n) => done.has(n))) return null
+        if (g.stores.length === 1) return <circle key={g.stores[0]} cx={g.x} cy={g.y} r={1.4 / k} fill="var(--tj-red)" />
+        const r = (5.5 + Math.log2(g.stores.length) * 1.7 + 1.2) / k
+        return <circle key={g.stores[0]} cx={g.x} cy={g.y} r={r} fill="none" stroke="var(--tj-red)" strokeWidth={1.3 / k} />
+      })}
+    </g>
+  )
+})
+
+/**
+ * Drawn over the map while the every-store tour plays: visited stores
+ * ticked off, a glow on the store (or cluster) it's heading for from the
+ * moment the leg starts, brightening as it arrives, and the tote riding the
+ * head of the line. All of it follows the same progress the line draws from.
+ */
+export function StoreTourMarks({ data, scale, zoom, unitPx, layers }: DrawContext) {
+  const play = storeTourPlay.use()
+  const { order, points } = useStoreTourPoints(data)
+  const groups = useStoreGroups(data, scale, zoom)
+  const groupOf = useMemo(() => {
+    const m = new Map<string, Cluster>()
+    for (const g of groups) for (const n of g.stores) m.set(n, g)
+    return m
+  }, [groups])
+  const target = play?.target ?? null
+  const done = useMemo(() => new Set(order.slice(0, target ?? 0)), [order, target])
+  if (!play || target === null || !points[target]) return null
+  const k = scale * zoom
+  const px = unitPx * zoom
+  const still = reduceMotion()
+  const head = tourHead(points, play)
+  // Halfway bright when the leg sets off, full on arrival.
+  const glow = play.leg < target ? 0.45 + 0.55 * play.t : 1
+  const g = layers.has('stores') ? groupOf.get(order[target]) : undefined
+  const [gx, gy] = g ? [g.x, g.y] : points[target]
+  const core = g && g.stores.length > 1 ? 5.5 + Math.log2(g.stores.length) * 1.7 : 2.8
+  return (
+    <g>
+      {layers.has('stores') && <VisitedMarks groups={groups} done={done} k={k} />}
+      <g className="pointer-events-none" aria-hidden data-tour-target={order[target]}>
+        <circle cx={gx} cy={gy} r={(core + 9) / k} fill="#f0a81c" opacity={0.35 * glow} />
+        <g opacity={glow}>
+          <circle cx={gx} cy={gy} r={(core + 3.5) / k} fill="none" stroke="var(--tj-ink)" strokeWidth={3.6 / k} />
+          <circle cx={gx} cy={gy} r={(core + 3.5) / k} fill="none" stroke="#f0a81c" strokeWidth={2 / k} />
+        </g>
+        {play.paused && !still && (
+          <circle cx={gx} cy={gy} r={(core + 3.5) / k} fill="none" stroke="#f0a81c" strokeWidth={1.6 / k}>
+            <animate attributeName="r" values={`${(core + 3.5) / k};${(core + 14) / k}`} dur="1.6s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.8;0" dur="1.6s" repeatCount="indefinite" />
+          </circle>
+        )}
+      </g>
+      {head && <ToteMarker x={head.at[0]} y={head.at[1]} dir={head.dir} k={px} idle={Boolean(play.paused)} still={still} />}
+    </g>
   )
 }
 

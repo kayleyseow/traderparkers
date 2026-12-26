@@ -34,8 +34,7 @@ export default function AtlasMap({
   lensOpen = false,
   onLens,
   hideLocator = false,
-  pinStore,
-  pinPulse = true,
+  guide,
   children,
 }: {
   data: AtlasData
@@ -58,10 +57,8 @@ export default function AtlasMap({
   onLens?: (open: boolean) => void
   /** Hide the corner locator (the road trip's bottom band covers that corner). */
   hideLocator?: boolean
-  /** A store to mark with the red pin, e.g. the stop a guided trip is at (store number). */
-  pinStore?: string
-  /** Whether that pin pulses (off while a trip ticks through stores quickly). */
-  pinPulse?: boolean
+  /** Drawn over the layers on the main map while a guided trip plays (e.g. its moving marker). */
+  guide?: AtlasOverlay['Draw'] | null
   children?: ReactNode
 }) {
   const svgRef = useRef<SVGSVGElement>(null)
@@ -236,6 +233,7 @@ export default function AtlasMap({
 
   // One copy of the map; scale > 1 is the Northeast inset, whose strokes are
   // shrunk so they render at the same visual weight.
+  const Guide = guide
   const renderCopy = (scale: number) => {
     const inset = scale !== 1
     const k = scale * zoom
@@ -289,9 +287,10 @@ export default function AtlasMap({
         {active?.kind === 'store' && data.storePoints[active.id] && (
           <StorePin x={data.storePoints[active.id][0]} y={data.storePoints[active.id][1]} k={scale * zoom} pulse={!reduceMotion} />
         )}
-        {/* So does the store a guided trip is at. */}
-        {pinStore && pinStore !== (active?.kind === 'store' ? active.id : undefined) && data.storePoints[pinStore] && (
-          <StorePin x={data.storePoints[pinStore][0]} y={data.storePoints[pinStore][1]} k={scale * zoom} pulse={pinPulse && !reduceMotion} />
+        {Guide && !inset && (
+          <g data-guide>
+            <Guide {...ctx} />
+          </g>
         )}
         {tool?.Draw && !inset && (
           <g data-tool={tool.id}>

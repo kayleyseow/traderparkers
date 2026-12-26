@@ -6,7 +6,7 @@ import type { AtlasData, AtlasOverlay, DrawContext } from '../types'
 // About this many screen pixels apart before two stores merge into a cluster.
 const CLUSTER_PX = 13
 
-type Cluster = { x: number; y: number; stores: string[] }
+export type Cluster = { x: number; y: number; stores: string[] }
 
 /** Greedy grid clustering in map units; cell size shrinks as the map zooms in. */
 function cluster(d: AtlasData, cell: number): Cluster[] {
@@ -23,13 +23,20 @@ function cluster(d: AtlasData, cell: number): Cluster[] {
   return [...cells.values()]
 }
 
+/**
+ * The stores as this layer groups them at this zoom. Groups change on fixed
+ * zoom levels (1x, 2x, 4x, 8x), not the exact zoom: regrouping at every wheel
+ * step reshuffled most clusters and made them jump. Between levels the groups
+ * hold still and just spread apart as the map zooms.
+ */
+export function useStoreGroups(data: AtlasData, scale: number, zoom: number) {
+  const level = Math.pow(2, Math.floor(Math.log2(Math.max(1, zoom)) + 1e-9))
+  return useMemo(() => cluster(data, CLUSTER_PX / (scale * level)), [data, scale, level])
+}
+
 function Draw({ data, scale, zoom, inset, flyTo, openStore }: DrawContext) {
   const k = scale * zoom
-  // Group on fixed zoom levels (1x, 2x, 4x, 8x), not the exact zoom: regrouping at
-  // every wheel step reshuffled most clusters and made them jump. Between levels
-  // the groups hold still and just spread apart as the map zooms.
-  const level = Math.pow(2, Math.floor(Math.log2(Math.max(1, zoom)) + 1e-9))
-  const groups = useMemo(() => cluster(data, CLUSTER_PX / (scale * level)), [data, scale, level])
+  const groups = useStoreGroups(data, scale, zoom)
   // Off for now: the dashed red outline on states with stores but no bag yet.
   // const waiting = waitingStates(data)
   return (

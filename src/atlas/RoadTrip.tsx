@@ -140,7 +140,7 @@ export function useTrip(apiRef: React.RefObject<AtlasApi | null>, route: TripRou
       const step = (now: number) => {
         if (!alive()) return done()
         const t = Math.min(1, (now - t0) / ms)
-        route.play.set(t < 1 ? { leg, t: 1 - (1 - t) ** 2 } : { leg: leg + 1, t: 0 })
+        route.play.set(t < 1 ? { leg, t: 1 - (1 - t) ** 2, target: leg + 1 } : { leg: leg + 1, t: 0, target: leg + 1 })
         if (t < 1) frame.current = requestAnimationFrame(step)
         else done()
       }
@@ -163,15 +163,15 @@ export function useTrip(apiRef: React.RefObject<AtlasApi | null>, route: TripRou
       const sp = speedRef.current
       if (drive && i > 0) {
         setCaption({ kind: 'stop', i: i - 1, driving: true })
-        route.play.set({ leg: i - 1, t: 0 })
+        route.play.set({ leg: i - 1, t: 0, target: i })
         const ms = route.driveMs(i) / sp
         aim(i, true, ms)
         if (reduce()) {
           await wait((route.reducedMs?.(i) ?? 0) / sp)
-          if (alive()) route.play.set({ leg: i, t: 0 })
+          if (alive()) route.play.set({ leg: i, t: 0, target: i })
         } else await draw(i - 1, ms, alive)
       } else {
-        route.play.set({ leg: i, t: 0 })
+        route.play.set({ leg: i, t: 0, target: i, paused: pausedRef.current })
         const ms = i === 0 && drive ? FLY_MS * 1.4 : JUMP_MS
         aim(i, false, ms)
         await wait(reduce() ? 0 : ms)
@@ -236,6 +236,8 @@ export function useTrip(apiRef: React.RefObject<AtlasApi | null>, route: TripRou
     else {
       clearTimers()
       run.current++
+      const p = route?.play.get()
+      if (p) route?.play.set({ ...p, paused: true })
     }
   }
   const play = () => {

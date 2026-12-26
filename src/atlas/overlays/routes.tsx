@@ -62,10 +62,55 @@ function RedRoad({ d, k }: { d: string; k: number }) {
   )
 }
 
+/**
+ * Where a playing tour's line ends: `t` of the way along the leg from stop
+ * `leg` to the next. The line and the tote marker both use this, so they
+ * never come apart.
+ */
+export function tourHead(points: [number, number][], play: { leg: number; t: number }): { at: [number, number]; dir: [number, number] } | null {
+  const a = points[play.leg]
+  if (!a) return null
+  const b = points[play.leg + 1] ?? a
+  return { at: [a[0] + (b[0] - a[0]) * play.t, a[1] + (b[1] - a[1]) * play.t], dir: [b[0] - a[0], b[1] - a[1]] }
+}
+
+/**
+ * The trip's marker in place of a car: a little kraft-paper Trader Joe's
+ * bag with a red band and a cream handle, outlined in ink so it reads on
+ * every state's color, centered on the head of the line, leaning the way it's going with
+ * speed lines behind it. Paused (`idle`), it bobs gently; never with reduced
+ * motion. `k` keeps it the same size on screen.
+ */
+export function ToteMarker({ x, y, dir, k, idle, still }: { x: number; y: number; dir: [number, number]; k: number; idle: boolean; still: boolean }) {
+  const len = Math.hypot(dir[0], dir[1])
+  const [ux, uy] = len ? [dir[0] / len, dir[1] / len] : [0, 0]
+  const lean = 18 * ux
+  return (
+    <g transform={`translate(${x} ${y}) scale(${1.3 / k})`} className="pointer-events-none" aria-hidden data-tour-head={`${x},${y}`}>
+      {!idle && len > 0 && (
+        <g stroke="var(--tj-ink)" strokeOpacity={0.55} strokeWidth={1.1} strokeLinecap="round">
+          {[-3.5, 0, 3.5].map((o) => (
+            <line key={o} x1={-ux * 9 - uy * o} y1={-uy * 9 + ux * o} x2={-ux * (o ? 13 : 15) - uy * o} y2={-uy * (o ? 13 : 15) + ux * o} />
+          ))}
+        </g>
+      )}
+      <g transform={`rotate(${lean})`}>
+        {idle && !still && <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -1.6;0 0" dur="1.1s" repeatCount="indefinite" />}
+        <ellipse cx={0} cy={7} rx={5} ry={1.3} fill="var(--tj-ink)" opacity={0.3} />
+        <path d="M-3.1 -4.6 C-3.1 -10.4 3.1 -10.4 3.1 -4.6" fill="none" stroke="var(--tj-ink)" strokeWidth={3} strokeLinecap="round" />
+        <path d="M-3.1 -4.6 C-3.1 -10.4 3.1 -10.4 3.1 -4.6" fill="none" stroke="#fbf5e6" strokeWidth={1.3} strokeLinecap="round" />
+        <path d="M-6 -4.6 L6 -4.6 L5 6 L-5 6 Z" fill="#c9a26b" stroke="var(--tj-ink)" strokeWidth={1.2} strokeLinejoin="round" />
+        <path d="M-5.6 -1.2 L5.6 -1.2" stroke="var(--tj-red)" strokeWidth={2.4} />
+        <path d="M-6 -4.6 L6 -4.6 L5 6 L-5 6 Z" fill="none" stroke="var(--tj-ink)" strokeWidth={1.2} strokeLinejoin="round" />
+      </g>
+    </g>
+  )
+}
+
 /** Road widths stay the same on screen at any zoom, growing a touch when zoomed so it reads as a road up close. */
 const roadK = (scale: number, zoom: number) => (scale * zoom) / Math.pow(zoom, 0.25)
 
-function BagTrip({ data, scale, zoom, inset }: DrawContext) {
+function BagTrip({ data, scale, zoom, inset, unitPx }: DrawContext) {
   const r = useRoutes()
   const play = bagTripPlay.use()
   const legs = useMemo(() => (r ? tripLegs(r.bagTrip) : []), [r])
@@ -74,9 +119,16 @@ function BagTrip({ data, scale, zoom, inset }: DrawContext) {
   const stops = r.bagTrip.stops
   // While the trip plays, only the driven legs are drawn as road; the rest is a faint pencil line.
   let driven = r.bagTrip.d
+  let tote: { at: [number, number]; dir: [number, number] } | null = null
   if (play) {
     const pts = legs.slice(0, play.leg).flatMap((leg, i) => (i ? leg.slice(1) : leg))
-    if (play.leg < legs.length) pts.push(...partOf(legs[play.leg], play.t).slice(play.leg ? 1 : 0))
+    if (play.leg < legs.length) {
+      const part = partOf(legs[play.leg], play.t)
+      pts.push(...part.slice(play.leg ? 1 : 0))
+      // The tote rides the head of the road while a leg is being driven.
+      const [a, b] = [part[part.length - 2], part[part.length - 1]]
+      if (play.t > 0 && a && b) tote = { at: b, dir: [b[0] - a[0], b[1] - a[1]] }
+    }
     driven = pts.length > 1 ? pathOf(pts) : ''
   }
   const reached = play ? play.leg + (play.t >= 1 ? 1 : 0) : stops.length
@@ -110,6 +162,7 @@ function BagTrip({ data, scale, zoom, inset }: DrawContext) {
           </g>
         )
       })}
+      {tote && !inset && <ToteMarker x={tote.at[0]} y={tote.at[1]} dir={tote.dir} k={unitPx * zoom} idle={false} still={false} />}
     </g>
   )
 }
@@ -141,14 +194,11 @@ function AllStores({ data, scale, zoom }: DrawContext) {
     )
   }
   // While the tour plays: the whole loop as a faint pencil line, the legs
-  // driven so far in full, and the leg under way growing to a red head.
+  // driven so far in full, and the leg under way growing to its head (where
+  // the tour's tote marker rides).
   const driven = points.slice(0, Math.min(points.length, play.leg + 1))
-  let head: [number, number] | null = null
-  if (play.leg + 1 < points.length && play.t > 0) {
-    const [a, b] = [points[play.leg], points[play.leg + 1]]
-    head = [a[0] + (b[0] - a[0]) * play.t, a[1] + (b[1] - a[1]) * play.t]
-    driven.push(head)
-  }
+  const head = play.t > 0 ? tourHead(points, play) : null
+  if (head) driven.push(head.at)
   const kk = roadK(scale, zoom)
   return (
     <g className="pointer-events-none" fill="none" strokeLinejoin="round" strokeLinecap="round">
@@ -165,7 +215,6 @@ function AllStores({ data, scale, zoom }: DrawContext) {
           <path d={pathOf(driven)} stroke="var(--tj-ink)" strokeWidth={1.5 / kk} strokeDasharray={`${3.5 / kk} ${2 / kk}`} />
         </>
       )}
-      {head && <circle cx={head[0]} cy={head[1]} r={2.4 / k} fill="var(--tj-red)" stroke="#fbf5e6" strokeWidth={0.8 / k} />}
     </g>
   )
 }

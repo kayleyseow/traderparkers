@@ -10,7 +10,7 @@ import DataMethods from '../atlas/DataMethods'
 import ScrollGate from '../atlas/ScrollGate'
 import { TourCaption, useTour } from '../atlas/Tour'
 import { RoadTripPanel, useRoadTrip } from '../atlas/RoadTrip'
-import { StoreTourPanel, useStoreTour } from '../atlas/StoreTour'
+import { StoreTourMarks, StoreTourPanel, useStoreTour } from '../atlas/StoreTour'
 import Celebration from '../atlas/Celebration'
 import { DEFAULT_OVERLAYS, OVERLAYS, VIEWS } from '../atlas/layers'
 import { useAtlasData } from '../atlas/useAtlasData'
@@ -178,8 +178,7 @@ export default function MapPage() {
                   lensOpen={url.lens}
                   onLens={url.setLens}
                   hideLocator={trip.active || storeTour.active}
-                  pinStore={storeTour.active ? storeTour.store : undefined}
-                  pinPulse={storeTour.paused}
+                  guide={storeTour.running ? StoreTourMarks : null}
                   onHover={(pt) => {
                     const el = readoutRef.current
                     if (!el) return
