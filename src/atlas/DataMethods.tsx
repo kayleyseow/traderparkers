@@ -67,10 +67,10 @@ export default function DataMethods({ data }: { data: AtlasData }) {
   ]
 
   return (
-    <details className="mt-3 border-t border-[var(--tj-ink)]/25 pt-2.5">
-      <summary className={`${SMALL_CAPS} cursor-pointer opacity-60 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)]`}>
+    <section aria-label="Data and methods" className="border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] p-4">
+      <h3 className="text-[var(--tj-red)] text-xl leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
         Data &amp; methods
-      </summary>
+      </h3>
       <div className="mt-2 space-y-2 font-[var(--tj-body)] text-[0.75rem] leading-snug">
         <ul className="space-y-1">
           {files.map((f) => (
@@ -97,6 +97,6 @@ export default function DataMethods({ data }: { data: AtlasData }) {
         </p>
         <p className="opacity-70">Store data changes; it was last read in December 2026.</p>
       </div>
-    </details>
+    </section>
   )
 }

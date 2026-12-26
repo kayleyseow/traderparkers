@@ -1,20 +1,17 @@
-import { useState } from 'react'
 import { useGeo } from './useGeo'
 import { hotspotSummary } from './overlays/hotspots'
 import type { AtlasData } from './types'
 
-const SMALL_CAPS = 'font-[var(--tj-body)] tracking-[0.18em] text-[0.6rem] uppercase font-semibold'
 
 /** T10: the clustering numbers behind the store layers, for the curious. */
 export default function StatsPanel({ data }: { data: AtlasData }) {
-  const [open, setOpen] = useState(false)
   return (
-    <details className="mt-3 border-t border-[var(--tj-ink)]/25 pt-2.5" onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}>
-      <summary className={`${SMALL_CAPS} cursor-pointer opacity-60 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)]`}>
+    <section aria-label="By the numbers" className="border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] p-4">
+      <h3 className="text-[var(--tj-red)] text-xl leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
         By the numbers
-      </summary>
-      {open && <Numbers data={data} />}
-    </details>
+      </h3>
+      <Numbers data={data} />
+    </section>
   )
 }
 
@@ -71,14 +68,14 @@ function RipleyChart({ points }: { points: [number, number][] }) {
   const sy = (v: number) => pad.t + ((yMax - v) / (yMax - yMin || 1)) * (H - pad.t - pad.b)
   const line = points.map(([d, v], i) => `${i ? 'L' : 'M'}${sx(d).toFixed(1)},${sy(v).toFixed(1)}`).join('')
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={`Clustering by distance: ${points.map(([d, v]) => `${d} miles, ${v}`).join('; ')}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-sm h-auto" role="img" aria-label={`Clustering by distance: ${points.map(([d, v]) => `${d} miles, ${v}`).join('; ')}`}>
       <line x1={pad.l} x2={W - pad.r} y1={sy(0)} y2={sy(0)} stroke="var(--tj-ink)" strokeOpacity={0.4} strokeDasharray="2 2" />
       <path d={line} fill="none" stroke="var(--tj-red)" strokeWidth={1.6} />
       {points.map(([d, v]) => (
         <circle key={d} cx={sx(d)} cy={sy(v)} r={1.8} fill="var(--tj-red)" />
       ))}
       {[5, 50, 500].map((d) => (
-        <text key={d} x={sx(d)} y={H - 4} textAnchor="middle" fontSize={8} fill="var(--tj-ink)" opacity={0.7}>
+        <text key={d} x={sx(d)} y={H - 4} textAnchor={d === 500 ? 'end' : d === 5 ? 'start' : 'middle'} fontSize={8} fill="var(--tj-ink)" opacity={0.7}>
           {d} mi
         </text>
       ))}

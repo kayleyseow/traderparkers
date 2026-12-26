@@ -6,7 +6,8 @@ import type { AtlasApi, AtlasData } from './types'
 
 const SMALL_CAPS = 'font-[var(--tj-body)] tracking-[0.18em] text-[0.6rem] uppercase font-semibold'
 
-type Fact = { text: string; at?: [number, number]; zoom?: number }
+// `store`: the fact is about a store, so Show me opens its card (and pin) too.
+type Fact = { text: string; at?: [number, number]; zoom?: number; store?: string }
 
 const rad = Math.PI / 180
 
@@ -51,7 +52,7 @@ export default function Facts({ data, apiRef }: { data: AtlasData; apiRef: React
         zoom: 2.2,
       })
       const lone = store(geo.stats.loneliest.store)
-      if (lone) out.push({ text: `Loneliest store: ${lone.name}, ${lone.state}, ${geo.stats.loneliest.miles} miles from the next Trader Joe’s.`, at: pt(geo.stats.loneliest.store), zoom: 3 })
+      if (lone) out.push({ text: `Loneliest store: ${lone.name}, ${lone.state}, ${geo.stats.loneliest.miles} miles from the next Trader Joe’s.`, at: pt(geo.stats.loneliest.store), zoom: 3, store: geo.stats.loneliest.store })
     }
     if (elevations) {
       const ranked = Object.entries(elevations).sort((a, b) => b[1] - a[1])
@@ -59,8 +60,8 @@ export default function Facts({ data, apiRef }: { data: AtlasData; apiRef: React
       const [loN, loFt] = ranked[ranked.length - 1]
       const hi = store(hiN)
       const lo = store(loN)
-      if (hi) out.push({ text: `Highest store: ${hi.name}, ${hi.state}, at ${hiFt.toLocaleString('en-US')} feet above sea level.`, at: pt(hiN), zoom: 4 })
-      if (lo) out.push({ text: `Lowest store: ${lo.name}, ${lo.state}, at ${loFt.toLocaleString('en-US')} feet${loFt < 0 ? ' (below sea level)' : ''}.`, at: pt(loN), zoom: 4 })
+      if (hi) out.push({ text: `Highest store: ${hi.name}, ${hi.state}, at ${hiFt.toLocaleString('en-US')} feet above sea level.`, at: pt(hiN), zoom: 4, store: hiN })
+      if (lo) out.push({ text: `Lowest store: ${lo.name}, ${lo.state}, at ${loFt.toLocaleString('en-US')} feet${loFt < 0 ? ' (below sea level)' : ''}.`, at: pt(loN), zoom: 4, store: loN })
     }
     if (coords) {
       const now = new Date()
@@ -76,6 +77,7 @@ export default function Facts({ data, apiRef }: { data: AtlasData; apiRef: React
           text: `Today the sun rises first on ${st.name}, ${st.state}, at ${when.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })} your time.`,
           at: pt(first.n),
           zoom: 3,
+          store: first.n,
         })
       }
       // Busiest corner: the store with the most other stores within 10 miles.
@@ -87,7 +89,7 @@ export default function Facts({ data, apiRef }: { data: AtlasData; apiRef: React
         if (c > best.c) best = { n, c }
       }
       const busy = store(best.n)
-      if (busy) out.push({ text: `Busiest corner: ${best.c} other Trader Joe’s are within 10 miles of ${busy.name}, ${busy.state}.`, at: pt(best.n), zoom: 5 })
+      if (busy) out.push({ text: `Busiest corner: ${best.c} other Trader Joe’s are within 10 miles of ${busy.name}, ${busy.state}.`, at: pt(best.n), zoom: 5, store: best.n })
     }
     // Midpoint of the bag states: the average of their centers, as a lat/long spot.
     const centers = data.map.regions.filter((r) => (data.bagsByRegion.get(r.id)?.length ?? 0) > 0 && r.id !== 'AK' && r.id !== 'HI').map((r) => r.centroid)
@@ -105,9 +107,11 @@ export default function Facts({ data, apiRef }: { data: AtlasData; apiRef: React
   const fact = facts[i % facts.length]
   const step = (d: number) => setI((n) => (n + d + facts.length) % facts.length)
   return (
-    <section aria-label="Did you know" className="mt-3 border-t border-[var(--tj-ink)]/25 pt-2.5">
+    <section aria-label="Did you know" className="border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] p-4">
       <div className="flex items-center justify-between">
-        <h3 className={`${SMALL_CAPS} opacity-60`}>Did you know?</h3>
+        <h3 className="text-[var(--tj-red)] text-xl leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
+          Did you know?
+        </h3>
         <div className="flex items-center gap-1">
           <button type="button" aria-label="Previous fact" onClick={() => step(-1)} className="h-5 w-5 leading-none hover:text-[var(--tj-red)]">
             ‹
@@ -120,13 +124,22 @@ export default function Facts({ data, apiRef }: { data: AtlasData; apiRef: React
           </button>
         </div>
       </div>
-      <p className="mt-1 font-[var(--tj-body)] text-[0.8rem] leading-snug" aria-live="polite">
+      <p className="mt-2 font-[var(--tj-body)] text-[0.9rem] leading-snug" aria-live="polite">
         {fact.text}
       </p>
       {fact.at && (
         <button
           type="button"
-          onClick={() => fact.at && apiRef.current?.flyTo(fact.at[0], fact.at[1], fact.zoom ?? 3)}
+          onClick={() => {
+            if (!fact.at) return
+            const api = apiRef.current
+            // A store fact zooms in close enough to see the store, then opens its card,
+            // which drops the red pin on it.
+            api?.flyTo(fact.at[0], fact.at[1], fact.store ? Math.max(fact.zoom ?? 3, 8) : (fact.zoom ?? 3))
+            if (fact.store) api?.openStore(fact.store, 1050)
+            // Bring the map into view (the facts sit under it).
+            document.querySelector('svg[aria-label^="Map of US"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+          }}
           className={`mt-1.5 ${SMALL_CAPS} underline underline-offset-4 hover:text-[var(--tj-red)]`}
         >
           Show me

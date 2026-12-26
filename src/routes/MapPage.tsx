@@ -123,13 +123,6 @@ export default function MapPage() {
       onView={url.setView}
       on={url.layers}
       onToggle={url.setLayer}
-      extra={
-        <>
-          <Facts data={data} apiRef={apiRef} />
-          <StatsPanel data={data} />
-          <DataMethods data={data} />
-        </>
-      }
       className={small ? 'mt-4 mx-auto max-w-xl' : 'flex flex-col min-h-0'}
     />
   )
@@ -227,6 +220,14 @@ export default function MapPage() {
           />
         )}
         {small && key}
+        {/* Facts, numbers and sources: easier to read here than tucked in the Map Key. */}
+        {data && (
+          <div className="mt-6 grid gap-4 md:grid-cols-3 items-start">
+            <Facts data={data} apiRef={apiRef} />
+            <StatsPanel data={data} />
+            <DataMethods data={data} />
+          </div>
+        )}
       </section>
       <div className="relative z-10 max-w-6xl mx-auto">
         <Footer />
