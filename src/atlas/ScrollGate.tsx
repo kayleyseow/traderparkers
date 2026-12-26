@@ -19,9 +19,9 @@ function innerCanScroll(target: EventTarget | null) {
 }
 
 /**
- * Scroll resistance below the map: scrolling down the page stops with the map
- * filling the screen, and only a firm, sustained push carries on to the facts
- * underneath, so a stray swipe while looking at the map doesn't scroll it away.
+ * Scroll resistance below the map: scrolling down the page stops before the facts
+ * come into view, so the map stays put, and only a firm, sustained push carries
+ * on, gliding down to the facts. A stray swipe on the map doesn't scroll it away.
  * A "keep scrolling" hint fills up while you push. Back at the map, the gate
  * closes again. Mouse wheel and trackpad only: touch, keys and the scrollbar
  * scroll as usual, and the map's own wheel zoom is untouched.
@@ -29,13 +29,18 @@ function innerCanScroll(target: EventTarget | null) {
 export default function ScrollGate({ anchorRef }: { anchorRef: RefObject<HTMLElement | null> }) {
   const [progress, setProgress] = useState(0)
   const state = useRef({ open: false, passed: false, push: 0, timer: 0 })
+  // Sits where the facts begin; the gate keeps it just below the bottom of the screen.
+  const factsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const s = state.current
-    // The gate: the scroll position that puts the map's top at the top of the screen.
+    // The gate: the furthest you can scroll with the facts still out of sight, and
+    // never past the map's top, so the map stays on screen (usually: not moving at all).
+    const docTop = (el: Element | null) => (el ? el.getBoundingClientRect().top + window.scrollY : 0)
     const gate = () => {
-      const el = anchorRef.current
-      return el ? Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - 12)) : 0
+      const facts = docTop(factsRef.current) - window.innerHeight
+      const mapTop = docTop(anchorRef.current) - 12
+      return Math.max(0, Math.round(Math.min(facts, mapTop)))
     }
     const settle = () => {
       window.clearTimeout(s.timer)
@@ -62,7 +67,9 @@ export default function ScrollGate({ anchorRef }: { anchorRef: RefObject<HTMLEle
         s.push = 0
         window.clearTimeout(s.timer)
         setProgress(0)
-        window.scrollTo({ top: g + Math.min(px, MAX_STEP) })
+        // Through the gate: glide straight down to the facts.
+        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+        window.scrollTo({ top: Math.round(docTop(factsRef.current) - 16), behavior: reduce ? 'auto' : 'smooth' })
         return
       }
       setProgress(s.push / PUSH_PX)
@@ -88,6 +95,8 @@ export default function ScrollGate({ anchorRef }: { anchorRef: RefObject<HTMLEle
   }, [anchorRef])
 
   return (
+    <>
+    <div ref={factsRef} aria-hidden className="h-0" />
     <div
       aria-hidden
       className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center transition-opacity duration-300"
@@ -100,5 +109,6 @@ export default function ScrollGate({ anchorRef }: { anchorRef: RefObject<HTMLEle
         </div>
       </div>
     </div>
+    </>
   )
 }
