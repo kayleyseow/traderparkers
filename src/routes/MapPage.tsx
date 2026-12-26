@@ -192,8 +192,9 @@ export default function MapPage() {
         <PhoneNote />
         <div
           ref={stageRef}
-          className="flex items-start gap-4 [&:fullscreen]:bg-[var(--tj-cream)] [&:fullscreen]:px-4 [&:fullscreen]:pt-3 [&:fullscreen]:overflow-auto"
+          className="flex items-start gap-4 [&:fullscreen]:bg-[var(--tj-cream)] [&:fullscreen]:px-4 [&:fullscreen]:py-3 [&:fullscreen]:items-center [&:fullscreen]:overflow-auto"
           // Docked, this row fills the window (so the facts stay below it) even where the map and key end higher.
+          // In full screen the map can run out of width before height, so it's centered top to bottom, like a matted print.
           style={small ? undefined : { minHeight: availH }}
         >
           <div className="min-w-0 flex-1">
