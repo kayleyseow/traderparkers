@@ -1,21 +1,26 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 
 // How hard to push before the page moves on past the map: about eight mouse
-// wheel notches, or one long, firm trackpad swipe. A stray flick stays put.
+// wheel notches, over at least two separate pushes. A stray flick stays put.
 const PUSH_PX = 800
 // One event counts for at most this much, so a fast fling can't jump the gate.
 const MAX_STEP = 80
 // Stop pushing this long and the push starts over.
-const RESET_MS = 450
+const RESET_MS = 1800
+// One gesture alone (however long a swipe, momentum and all) fills at most this much;
+// it takes a second, separate push to go past the map.
+const ONE_GESTURE = 0.65
+// Wheel events closer together than this are one gesture (a swipe and its momentum).
+const GESTURE_GAP_MS = 220
 
 const SCROLLABLE = /(auto|scroll)/
 
-/** Some element between the target and the page can still scroll down (e.g. the Map Key's list). */
-function innerCanScroll(target: EventTarget | null) {
+/** The scrolling box (e.g. the Map Key's list) the wheel is over, if any, short of the page itself. */
+function innerScroller(target: EventTarget | null): Element | null {
   for (let el = target instanceof Element ? target : null; el && el !== document.body; el = el.parentElement) {
-    if (el.scrollHeight > el.clientHeight + 1 && SCROLLABLE.test(getComputedStyle(el).overflowY) && el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true
+    if (el.scrollHeight > el.clientHeight + 1 && SCROLLABLE.test(getComputedStyle(el).overflowY)) return el
   }
-  return false
+  return null
 }
 
 /**
@@ -28,7 +33,7 @@ function innerCanScroll(target: EventTarget | null) {
  */
 export default function ScrollGate({ anchorRef }: { anchorRef: RefObject<HTMLElement | null> }) {
   const [progress, setProgress] = useState(0)
-  const state = useRef({ open: false, passed: false, push: 0, timer: 0 })
+  const state = useRef({ open: false, passed: false, push: 0, timer: 0, last: 0, carry: false, gestures: 0 })
   // Sits where the facts begin; the gate keeps it just below the bottom of the screen.
   const factsRef = useRef<HTMLDivElement>(null)
 
@@ -46,25 +51,46 @@ export default function ScrollGate({ anchorRef }: { anchorRef: RefObject<HTMLEle
       window.clearTimeout(s.timer)
       s.timer = window.setTimeout(() => {
         s.push = 0
+        s.gestures = 0
         setProgress(0)
       }, RESET_MS)
     }
     const onWheel = (e: WheelEvent) => {
-      if (e.defaultPrevented || e.ctrlKey || e.deltaY <= 0 || s.open || innerCanScroll(e.target)) return
+      if (e.defaultPrevented || e.ctrlKey || e.deltaY <= 0 || s.open) return
       const g = gate()
       const y = window.scrollY
       if (y > g + 2) return
+      // Scrolling inside its own box (the Map Key) never counts toward the gate,
+      // and at the box's end it stops there instead of spilling onto the page.
+      const box = innerScroller(e.target)
+      if (box) {
+        if (y >= g - 1 && box.scrollTop + box.clientHeight >= box.scrollHeight - 1) e.preventDefault()
+        return
+      }
       const px = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1)
       e.preventDefault()
+      // A gap between events starts a new gesture; a trackpad's momentum keeps
+      // sending events after the fingers lift, all part of the same one.
+      const now = performance.now()
+      const fresh = now - s.last > GESTURE_GAP_MS
+      s.last = now
       // Above the gate (the header still showing): scroll freely, but stop at the map.
       if (y < g - 1) {
         window.scrollTo({ top: Math.min(g, y + px) })
+        s.carry = true
         return
       }
+      // The swipe (and its momentum) that brought the page down to the map stops
+      // there; only a new push, started at the map, counts toward going past it.
+      if (s.carry && !fresh) return
+      s.carry = false
+      if (fresh) s.gestures++
       s.push += Math.min(px, MAX_STEP)
+      if (s.gestures < 2) s.push = Math.min(s.push, PUSH_PX * ONE_GESTURE)
       if (s.push >= PUSH_PX) {
         s.open = true
         s.push = 0
+        s.gestures = 0
         window.clearTimeout(s.timer)
         setProgress(0)
         // Through the gate: glide straight down to the facts.
