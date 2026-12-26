@@ -56,6 +56,8 @@ function Draw({ data, scale, zoom, inset, flyTo, openStore }: DrawContext) {
                 className="group/store cursor-pointer"
               >
                 <title>{st ? `${st.name} #${n} · ${st.city}, ${st.state}. Click for its card.` : `Store #${n}`}</title>
+                {/* A bigger invisible target, so the small dot is easy to click or tap. */}
+                <circle cx={g.x} cy={g.y} r={11 / k} fill="transparent" />
                 <circle
                   cx={g.x}
                   cy={g.y}
