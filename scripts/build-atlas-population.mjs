@@ -130,6 +130,28 @@ for (const line of file('2020_Gaz_place_national.txt').trim().split(/\r?\n/).sli
   places.push({ name: p.name.replace(/ (city|town|village|municipality|borough)$/, '').replace(/ (city and borough|consolidated government \(balance\)|metro government \(balance\)|unified government \(balance\))$/i, ''), st: c[0], pop: p.pop, mi: near.mi, store: near.s.n, ll })
 }
 if (places.some((p) => !Number.isFinite(p.pop))) throw new Error('a city population did not parse')
+// The cities in the Big cities list (scripts/cities.json) are measured from
+// their listed downtown point, not the Census internal point, which for a
+// sprawling city can sit far from its people (New Orleans East, Orlando's
+// airport); both sections of By the numbers then measure every city alike.
+const norm = (n) => n.toLowerCase().replace(/^st\.? /, 'saint ').replace(/[^a-z]/g, '')
+const listed = JSON.parse(fs.readFileSync('scripts/cities.json', 'utf8'))
+const listedPlace = new Map()
+const unmatched = []
+for (const c of listed) {
+  // Exact name first; else the Census name starting with it ("Nashville-Davidson metropolitan government", "Boise City").
+  const inState = places.filter((p) => p.st === c.state).sort((a, b) => b.pop - a.pop)
+  const match = inState.find((p) => norm(p.name) === norm(c.name)) ?? inState.find((p) => norm(p.name).startsWith(norm(c.name)))
+  if (!match) {
+    unmatched.push(`${c.name}, ${c.state}`)
+    continue
+  }
+  const near = nearest([c.lng, c.lat])
+  Object.assign(match, { ll: [c.lng, c.lat], mi: near.mi, store: near.s.n })
+  listedPlace.set(`${c.name}|${c.state}`, match)
+}
+if (unmatched.length) console.log(`Big cities with no Census place match (they keep their listed population): ${unmatched.join('; ')}`)
+
 // A city's internal point can sit off in an empty part of it (San Francisco's
 // is out on the Farallon Islands, Corpus Christi's in its bay). When no tract
 // with 500+ people has its center within 5 miles, measure from the nearest
@@ -151,6 +173,17 @@ for (const p of places.filter((p) => p.mi > 25 && p.st !== 'AK' && p.st !== 'HI'
   }
   kept.push(p)
 }
+const fixPoint = (ll) => {
+  let best = null
+  for (const t of peopled) if (Math.abs(t.ll[1] - ll[1]) < 1 && (!best || miles(t.ll, ll) < miles(best.ll, ll))) best = t
+  return best && miles(best.ll, ll) > 5 ? best.ll : ll
+}
+const cityPoints = {}
+for (const c of listed) {
+  const m = listedPlace.get(`${c.name}|${c.state}`)
+  cityPoints[`${c.name}|${c.state}`] = { ll: fixPoint([c.lng, c.lat]).map(r3), pop: m ? m.pop : c.pop * 1000 }
+}
+
 const farPlaces = kept
   .map((p) => ({ name: p.name, state: p.st, pop: p.pop, miles: Math.round(p.mi), store: p.store, ll: p.ll.map(r3) }))
 
@@ -166,6 +199,7 @@ const out = {
       .map((st) => [st, { pop: statePop[st], landSqMi: Math.round(land[st] / SQM_PER_SQMI), near10: r1(((stateNear[st] ?? 0) / statePop[st]) * 100) }]),
   ),
   farPlaces,
+  cityPoints,
 }
 fs.writeFileSync('scripts/census-2020.json', JSON.stringify(out, null, 1) + '\n')
 console.log(JSON.stringify({ ...out, states: undefined }, null, 1))

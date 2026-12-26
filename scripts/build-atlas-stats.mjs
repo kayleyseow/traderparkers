@@ -103,10 +103,16 @@ const nearestStore = (ll) => {
   return best
 }
 const lower48 = (st) => st !== 'AK' && st !== 'HI'
+// Each city is measured from its Census point, moved to where people live when
+// that point sits in empty land or water (scripts/build-atlas-population.mjs),
+// the same way as Who lives near one; a city with no Census match keeps its listed point.
+const cityFix = read('scripts/census-2020.json').cityPoints ?? {}
 const cityRows = bigCities.map((c) => {
-  const near = nearestStore([c.lng, c.lat])
-  const p = projection([c.lng, c.lat])
-  return { n: c.name, s: c.state, pop: c.pop, near, xy: p ? [r1(p[0]), r1(p[1])] : null }
+  const fix = cityFix[`${c.name}|${c.state}`]
+  const ll = fix ? fix.ll : [c.lng, c.lat]
+  const near = nearestStore(ll)
+  const p = projection(ll)
+  return { n: c.name, s: c.state, pop: fix ? Math.round(fix.pop / 1000) : c.pop, near, xy: p ? [r1(p[0]), r1(p[1])] : null }
 })
 const cities = {
   topTowns: perTown.slice(0, 5).map(([k, c]) => [...k.split('|'), c]),
