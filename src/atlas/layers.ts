@@ -20,6 +20,7 @@ import { centerOverlay } from './overlays/center'
 import { cityNamesOverlay } from './overlays/cityNames'
 import { stateNamesOverlay } from './overlays/stateNames'
 import { waterOverlay } from './overlays/water'
+import { interstatesOverlay } from './overlays/interstates'
 import { allStoresTourOverlay, bagTripOverlay } from './overlays/routes'
 import type { AtlasOverlay, AtlasView } from './types'
 
@@ -36,6 +37,7 @@ export const OVERLAYS: AtlasOverlay[] = [
   nightOverlay,
   stateNamesOverlay,
   waterOverlay,
+  interstatesOverlay,
   cityNamesOverlay,
   hexagonsOverlay,
   hotspotsOverlay,
