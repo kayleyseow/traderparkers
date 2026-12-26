@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { EncyclopediaBag, Store } from '../types'
-import type { MapData, MapRegion } from '../map/geometry'
+import type { MapData, MapRegion, View } from '../map/geometry'
 
 /** Everything the atlas layers draw from, loaded once for the page. */
 export type AtlasData = {
@@ -31,6 +31,12 @@ export type DrawContext = {
   openBag: (entryId: string) => void
   /** Center the main map on a point (map units) at a zoom level. */
   flyTo: (x: number, y: number, zoom: number) => void
+  /** The part of the map this copy shows, in main-map units (the close-up's crop in the inset). */
+  view: View
+  /** Screen pixels per map unit at zoom 1 on the main map. Multiply by scale * zoom for this copy. */
+  unitPx: number
+  /** Ids of the overlays that are on, so labels can make room for each other. */
+  layers: Set<string>
 }
 
 /** A view decides how every state is shaded. Exactly one is on at a time. */

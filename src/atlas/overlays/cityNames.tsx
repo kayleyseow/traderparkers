@@ -1,0 +1,118 @@
+import { starPath } from '../../map/geometry'
+import { LabelGrid, SIDES, inView, sideBox, sideText, textWidth, type Box } from '../labels'
+import { useJson } from '../useJson'
+import type { AtlasOverlay, DrawContext } from '../types'
+
+/** scripts/build-cities.mjs: t1 = big cities and capitals (p = population in thousands, c = capital); t2 = store towns (k = stores). */
+export type Cities = {
+  t1: { n: string; s: string; x: number; y: number; p: number; c?: 1 }[]
+  t2: { n: string; s: string; x: number; y: number; k: number }[]
+}
+
+// Zoom (on screen, so the close-up's magnification counts) where each tier shows.
+export const TIER1_ZOOM = 1.5
+export const TIER2_ZOOM = 4
+
+type Placed = { key: string; x: number; y: number; size: number; text: string; tx: ReturnType<typeof sideText>; mark: 'dot' | 'star' | 'tiny'; big?: boolean }
+
+function place(cities: Cities, ctx: DrawContext): Placed[] {
+  const { scale, zoom, view, unitPx, inset } = ctx
+  const eff = scale * zoom
+  if (eff < TIER1_ZOOM) return []
+  const u = 1 / (unitPx * eff) // map units per screen pixel
+  const grid = new LabelGrid(40 * u)
+  const out: Placed[] = []
+  const margin = 60 * u
+  const tryPlace = (key: string, x: number, y: number, text: string, sizePx: number, markPx: number, mark: Placed['mark'], big?: boolean) => {
+    if (!inView(view, x, y, margin)) return
+    const size = sizePx * u
+    const w = textWidth(text, size)
+    const h = size * 1.05
+    const r = markPx * u
+    const markBox: Box = [x - r, y - r, x + r, y + r]
+    for (const side of SIDES) {
+      const box = sideBox(side, x, y, w, h, r + 2 * u)
+      // The close-up is a small window: keep its labels whole.
+      if (inset && !(inView(view, box[0], box[1]) && inView(view, box[2], box[3]))) continue
+      const pad: Box = [box[0] - 2 * u, box[1], box[2] + 2 * u, box[3]]
+      if (grid.tryAdd(markBox, pad)) {
+        out.push({ key, x, y, size, text, tx: sideText(side, box), mark, big })
+        return
+      }
+    }
+  }
+  for (const c of cities.t1) {
+    const big = c.p >= 1000
+    tryPlace(`1-${c.n}-${c.s}`, c.x, c.y, c.n, big ? 12.5 : c.p >= 300 ? 11 : 10, c.c ? 4.2 : 2.4, c.c ? 'star' : 'dot', big)
+  }
+  // Store towns are only worth the room once zoomed right in (and never in the close-up, which is small).
+  if (eff >= TIER2_ZOOM && !inset) for (const t of cities.t2) tryPlace(`2-${t.n}-${t.s}`, t.x, t.y, t.n, 9, 1.4, 'tiny')
+  return out
+}
+
+function Draw(ctx: DrawContext) {
+  const cities = useJson<Cities>('cities.json')
+  if (!cities) return null
+  const placed = place(cities, ctx)
+  if (!placed.length) return null
+  const u = 1 / (ctx.unitPx * ctx.scale * ctx.zoom)
+  return (
+    <g aria-hidden className="pointer-events-none font-[var(--tj-body)]">
+      {placed.map((p) =>
+        p.mark === 'star' ? (
+          <path key={`m${p.key}`} d={starPath(p.x, p.y, 4.6 * u)} fill="var(--tj-red)" stroke="#fbf5e6" strokeWidth={0.9 * u} strokeLinejoin="round" />
+        ) : (
+          <circle
+            key={`m${p.key}`}
+            cx={p.x}
+            cy={p.y}
+            r={(p.mark === 'tiny' ? 1.4 : 2.3) * u}
+            fill={p.mark === 'tiny' ? 'var(--tj-ink)' : '#fbf5e6'}
+            stroke="var(--tj-ink)"
+            strokeWidth={(p.mark === 'tiny' ? 0.4 : 1.1) * u}
+          />
+        ),
+      )}
+      {placed.map((p) => (
+        <text
+          key={p.key}
+          {...p.tx}
+          dy="0.35em"
+          fill="var(--tj-ink)"
+          stroke="#fbf5e6"
+          strokeWidth={2.6 * u}
+          strokeLinejoin="round"
+          paintOrder="stroke"
+          style={{ fontSize: p.size, fontWeight: p.big ? 700 : p.mark === 'tiny' ? 500 : 600, fontStyle: p.mark === 'tiny' ? 'italic' : undefined }}
+        >
+          {p.text}
+        </text>
+      ))}
+    </g>
+  )
+}
+
+/** G1: city names as you zoom in: the big cities and capitals first, then every town with a Trader Joe's. */
+export const cityNamesOverlay: AtlasOverlay = {
+  id: 'places',
+  label: 'City names',
+  group: 'Geography',
+  z: 44,
+  icon: (
+    <svg aria-hidden width={12} height={12} viewBox="0 0 12 12" className="block shrink-0">
+      <path d={starPath(6, 6, 5.5)} fill="var(--tj-red)" stroke="var(--tj-ink)" strokeWidth={0.7} />
+    </svg>
+  ),
+  Draw,
+  legend: () => (
+    <>
+      <li className="flex items-center gap-2">
+        <svg aria-hidden width={12} height={12} viewBox="0 0 12 12" className="block shrink-0">
+          <path d={starPath(6, 6, 5.5)} fill="var(--tj-red)" stroke="#fbf5e6" strokeWidth={0.7} />
+        </svg>
+        <span>State capital</span>
+      </li>
+      <li className="normal-case tracking-normal font-normal italic">Big cities show as you zoom in; every town with a Trader Joe’s at 4×.</li>
+    </>
+  ),
+}

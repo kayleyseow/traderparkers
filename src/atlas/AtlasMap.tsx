@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router'
 import { NE_CROP, NOBAG, starPath, type MapRegion, type View } from '../map/geometry'
@@ -72,6 +72,21 @@ export default function AtlasMap({
     if (reduceMotion) setLensMounted(false)
   }, [lensOpen, reduceMotion])
   const lastFocusRef = useRef<Element | null>(null)
+  // Screen pixels per map unit at zoom 1, so labels can keep a steady size on screen.
+  const [unitPx, setUnitPx] = useState(1)
+  useEffect(() => {
+    const el = svgRef.current
+    if (!el) return
+    const measure = () => {
+      const w = el.getBoundingClientRect().width
+      if (w > 0) setUnitPx(w / VIEW_W)
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const layerIds = useMemo(() => new Set(overlays.map((o) => o.id)), [overlays.map((o) => o.id).join(',')])
   if (apiRef) apiRef.current = { flyTo: z.flyTo, flyHome: z.flyHome, reset: z.reset }
 
   useEffect(() => {
@@ -168,7 +183,7 @@ export default function AtlasMap({
   const renderCopy = (scale: number) => {
     const inset = scale !== 1
     const k = scale * zoom
-    const ctx: DrawContext = { data, scale, inset, zoom, openBag, flyTo: z.flyTo }
+    const ctx: DrawContext = { data, scale, inset, zoom, openBag, flyTo: z.flyTo, view: inset ? NE_CROP : z.view, unitPx, layers: layerIds }
     const stateProps = (region: MapRegion) => {
       // This is the whole map, so every state answers, bag or not.
       const interactive = true
