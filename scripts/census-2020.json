@@ -1,0 +1,379 @@
+{
+ "source": "US Census Bureau, 2020 Census: tract centers of population, 2020 Gazetteer tracts and places, city population base (sub-est2022)",
+ "tracts": 84414,
+ "total": 331449281,
+ "within": {
+  "5": 106467652,
+  "10": 169750132,
+  "25": 227009330,
+  "50": 268771810,
+  "100": 304300333
+ },
+ "curve": [
+  [
+   1,
+   3.9
+  ],
+  [
+   2,
+   10.9
+  ],
+  [
+   3,
+   18.7
+  ],
+  [
+   5,
+   32.1
+  ],
+  [
+   10,
+   51.2
+  ],
+  [
+   15,
+   59.6
+  ],
+  [
+   25,
+   68.5
+  ],
+  [
+   50,
+   81.1
+  ],
+  [
+   100,
+   91.8
+  ],
+  [
+   250,
+   98.5
+  ]
+ ],
+ "states": {
+  "AK": {
+   "pop": 733391,
+   "landSqMi": 571022,
+   "near10": 0
+  },
+  "AL": {
+   "pop": 5024279,
+   "landSqMi": 50647,
+   "near10": 16.1
+  },
+  "AR": {
+   "pop": 3011524,
+   "landSqMi": 51993,
+   "near10": 10.3
+  },
+  "AZ": {
+   "pop": 7151502,
+   "landSqMi": 113653,
+   "near10": 72.2
+  },
+  "CA": {
+   "pop": 39538223,
+   "landSqMi": 155858,
+   "near10": 85.1
+  },
+  "CO": {
+   "pop": 5773714,
+   "landSqMi": 103637,
+   "near10": 64.4
+  },
+  "CT": {
+   "pop": 3605944,
+   "landSqMi": 4842,
+   "near10": 64.7
+  },
+  "DC": {
+   "pop": 689545,
+   "landSqMi": 61,
+   "near10": 100
+  },
+  "DE": {
+   "pop": 989948,
+   "landSqMi": 1949,
+   "near10": 50.7
+  },
+  "FL": {
+   "pop": 21538187,
+   "landSqMi": 53652,
+   "near10": 55
+  },
+  "GA": {
+   "pop": 10711908,
+   "landSqMi": 57717,
+   "near10": 28.8
+  },
+  "HI": {
+   "pop": 1455271,
+   "landSqMi": 6422,
+   "near10": 0
+  },
+  "IA": {
+   "pop": 3190369,
+   "landSqMi": 55853,
+   "near10": 16
+  },
+  "ID": {
+   "pop": 1839106,
+   "landSqMi": 82645,
+   "near10": 35
+  },
+  "IL": {
+   "pop": 12812508,
+   "landSqMi": 55513,
+   "near10": 61
+  },
+  "IN": {
+   "pop": 6785528,
+   "landSqMi": 35826,
+   "near10": 23.9
+  },
+  "KS": {
+   "pop": 2937880,
+   "landSqMi": 81759,
+   "near10": 35
+  },
+  "KY": {
+   "pop": 4505836,
+   "landSqMi": 39492,
+   "near10": 28.8
+  },
+  "LA": {
+   "pop": 4657757,
+   "landSqMi": 43210,
+   "near10": 34.6
+  },
+  "MA": {
+   "pop": 7029917,
+   "landSqMi": 7801,
+   "near10": 67
+  },
+  "MD": {
+   "pop": 6177224,
+   "landSqMi": 9711,
+   "near10": 64.8
+  },
+  "ME": {
+   "pop": 1362359,
+   "landSqMi": 30845,
+   "near10": 16.1
+  },
+  "MI": {
+   "pop": 10077331,
+   "landSqMi": 56608,
+   "near10": 39.7
+  },
+  "MN": {
+   "pop": 5706494,
+   "landSqMi": 79627,
+   "near10": 50.1
+  },
+  "MO": {
+   "pop": 6154913,
+   "landSqMi": 68746,
+   "near10": 30
+  },
+  "MS": {
+   "pop": 2961279,
+   "landSqMi": 46924,
+   "near10": 0.9
+  },
+  "MT": {
+   "pop": 1084225,
+   "landSqMi": 145550,
+   "near10": 0
+  },
+  "NC": {
+   "pop": 10439388,
+   "landSqMi": 48623,
+   "near10": 37.4
+  },
+  "ND": {
+   "pop": 779094,
+   "landSqMi": 68996,
+   "near10": 0
+  },
+  "NE": {
+   "pop": 1961504,
+   "landSqMi": 76818,
+   "near10": 52.2
+  },
+  "NH": {
+   "pop": 1377529,
+   "landSqMi": 8954,
+   "near10": 37.8
+  },
+  "NJ": {
+   "pop": 9288994,
+   "landSqMi": 7355,
+   "near10": 81.6
+  },
+  "NM": {
+   "pop": 2117522,
+   "landSqMi": 121313,
+   "near10": 36.9
+  },
+  "NV": {
+   "pop": 3104614,
+   "landSqMi": 109860,
+   "near10": 86.9
+  },
+  "NY": {
+   "pop": 20201249,
+   "landSqMi": 47124,
+   "near10": 75.6
+  },
+  "OH": {
+   "pop": 11799448,
+   "landSqMi": 40859,
+   "near10": 33.7
+  },
+  "OK": {
+   "pop": 3959353,
+   "landSqMi": 68597,
+   "near10": 35.3
+  },
+  "OR": {
+   "pop": 4237256,
+   "landSqMi": 95996,
+   "near10": 64.5
+  },
+  "PA": {
+   "pop": 13002700,
+   "landSqMi": 44742,
+   "near10": 40.3
+  },
+  "RI": {
+   "pop": 1097379,
+   "landSqMi": 1034,
+   "near10": 70.1
+  },
+  "SC": {
+   "pop": 5118425,
+   "landSqMi": 30064,
+   "near10": 29.5
+  },
+  "SD": {
+   "pop": 886667,
+   "landSqMi": 75810,
+   "near10": 0
+  },
+  "TN": {
+   "pop": 6910840,
+   "landSqMi": 41232,
+   "near10": 31.7
+  },
+  "TX": {
+   "pop": 29145505,
+   "landSqMi": 261268,
+   "near10": 43.8
+  },
+  "UT": {
+   "pop": 3271616,
+   "landSqMi": 82377,
+   "near10": 65.8
+  },
+  "VA": {
+   "pop": 8631393,
+   "landSqMi": 39482,
+   "near10": 49.1
+  },
+  "VT": {
+   "pop": 643077,
+   "landSqMi": 9217,
+   "near10": 21.1
+  },
+  "WA": {
+   "pop": 7705281,
+   "landSqMi": 66455,
+   "near10": 65.3
+  },
+  "WI": {
+   "pop": 5893718,
+   "landSqMi": 54167,
+   "near10": 25.5
+  },
+  "WV": {
+   "pop": 1793716,
+   "landSqMi": 24041,
+   "near10": 0
+  },
+  "WY": {
+   "pop": 576851,
+   "landSqMi": 97089,
+   "near10": 0
+  }
+ },
+ "farPlaces": [
+  {
+   "name": "El Paso",
+   "state": "TX",
+   "pop": 678697,
+   "miles": 225,
+   "store": "167",
+   "ll": [
+    -106.431,
+    31.848
+   ]
+  },
+  {
+   "name": "Corpus Christi",
+   "state": "TX",
+   "pop": 317863,
+   "miles": 149,
+   "store": "451",
+   "ll": [
+    -97.18,
+    27.663
+   ]
+  },
+  {
+   "name": "Toledo",
+   "state": "OH",
+   "pop": 270880,
+   "miles": 42,
+   "store": "678",
+   "ll": [
+    -83.582,
+    41.664
+   ]
+  },
+  {
+   "name": "Lubbock",
+   "state": "TX",
+   "pop": 257157,
+   "miles": 267,
+   "store": "404",
+   "ll": [
+    -101.888,
+    33.567
+   ]
+  },
+  {
+   "name": "Laredo",
+   "state": "TX",
+   "pop": 255212,
+   "miles": 147,
+   "store": "451",
+   "ll": [
+    -99.488,
+    27.562
+   ]
+  },
+  {
+   "name": "Fayetteville",
+   "state": "NC",
+   "pop": 208470,
+   "miles": 48,
+   "store": "741",
+   "ll": [
+    -78.974,
+    35.083
+   ]
+  }
+ ]
+}
