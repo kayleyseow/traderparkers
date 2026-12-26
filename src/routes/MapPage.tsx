@@ -57,6 +57,8 @@ export default function MapPage() {
   // settle on the widest fit.
   const fitRef = useRef<HTMLDivElement>(null)
   const [availH, setAvailH] = useState<number>()
+  // The map column's height (map, scale and tour buttons): the Map Key ends level with it.
+  const [colH, setColH] = useState<number>()
   const [controlsEl, setControlsEl] = useState<HTMLDivElement | null>(null)
   const [mapView, setMapView] = useState<View>(() => url.initialView ?? FULL_VIEW)
   const [mapPx, setMapPx] = useState(1000)
@@ -125,6 +127,7 @@ export default function MapPage() {
         w = Math.max(MIN_W, Math.min(maxW, Math.floor((w * avail) / h)))
       }
       setMapPx(el.clientWidth)
+      setColH(el.offsetHeight)
     }
     fit()
     // Refit when the window changes size.
@@ -191,6 +194,8 @@ export default function MapPage() {
         <div
           ref={stageRef}
           className="flex items-start gap-4 [&:fullscreen]:bg-[var(--tj-cream)] [&:fullscreen]:px-4 [&:fullscreen]:pt-3 [&:fullscreen]:overflow-auto"
+          // Docked, this row fills the window (so the facts stay below it) even where the map and key end higher.
+          style={small ? undefined : { minHeight: availH }}
         >
           <div className="min-w-0 flex-1">
             <div ref={fitRef} className="relative mx-auto max-w-full">
@@ -273,7 +278,7 @@ export default function MapPage() {
             </div>
           </div>
           {!small && data && (
-            <aside className="w-64 shrink-0 flex flex-col" style={{ maxHeight: availH }}>
+            <aside className="w-64 shrink-0 flex flex-col" style={{ maxHeight: colH ?? availH }}>
               <PlaceSearch data={data} apiRef={apiRef} className="mb-3" />
               <div ref={setControlsEl} className="mb-3 [&>div]:mt-0 [&>div]:justify-start" />
               {key}
