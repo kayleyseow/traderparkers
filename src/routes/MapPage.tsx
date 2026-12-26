@@ -143,6 +143,7 @@ export default function MapPage() {
         <h1 id="atlas-heading" className="sr-only">
           Bag Map
         </h1>
+        <PhoneNote />
         <div className="flex items-start gap-4">
           <div className="min-w-0 flex-1">
             <div ref={fitRef} className="relative mx-auto max-w-full">
@@ -227,6 +228,43 @@ export default function MapPage() {
         <Footer />
       </div>
     </main>
+  )
+}
+
+const PHONE_NOTE_KEY = 'atlas-phone-note-dismissed'
+
+/** On a phone: the atlas works, but it's made for a bigger screen. Dismissed once, it stays away. */
+function PhoneNote() {
+  const [show, setShow] = useState(() => {
+    if (!(window.matchMedia?.('(max-width: 767px)').matches ?? false)) return false
+    try {
+      return localStorage.getItem(PHONE_NOTE_KEY) !== '1'
+    } catch {
+      return true
+    }
+  })
+  if (!show) return null
+  return (
+    <aside role="note" className="mb-3 border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] px-3.5 py-3">
+      <p className="text-[var(--tj-red)] text-xl leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
+        Best on a bigger screen
+      </p>
+      <p className="mt-1.5 font-[var(--tj-body)] text-sm leading-snug">
+        The Bag Map works here, but it’s made for exploring: open it on a laptop or tablet for the full atlas.
+      </p>
+      <button
+        type="button"
+        onClick={() => {
+          setShow(false)
+          try {
+            localStorage.setItem(PHONE_NOTE_KEY, '1')
+          } catch {}
+        }}
+        className="mt-2 font-[var(--tj-body)] tracking-[0.18em] text-[0.6rem] uppercase font-semibold underline underline-offset-4 hover:text-[var(--tj-red)]"
+      >
+        Got it
+      </button>
+    </aside>
   )
 }
 
