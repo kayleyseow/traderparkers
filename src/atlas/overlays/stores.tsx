@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { waitingStates } from '../stats'
+// import { waitingStates } from '../stats' (used by the outlines, off for now)
 import { ATLAS_MAX_ZOOM } from '../useZoom'
 import type { AtlasData, AtlasOverlay, DrawContext } from '../types'
 
@@ -30,15 +30,17 @@ function Draw({ data, scale, zoom, inset, flyTo }: DrawContext) {
   // the groups hold still and just spread apart as the map zooms.
   const level = Math.pow(2, Math.floor(Math.log2(Math.max(1, zoom)) + 1e-9))
   const groups = useMemo(() => cluster(data, CLUSTER_PX / (scale * level)), [data, scale, level])
-  const waiting = waitingStates(data)
+  // Off for now: the dashed red outline on states with stores but no bag yet.
+  // const waiting = waitingStates(data)
   return (
     <g className="us-map-stores-in">
-      {/* States with stores but no bag yet: a dashed red outline. */}
+      {/* Off for now: states with stores but no bag yet, as a dashed red outline.
       <g className="pointer-events-none" fill="none" stroke="var(--tj-red)" strokeWidth={2 / k} strokeDasharray={`${4 / k} ${2.5 / k}`} strokeLinejoin="round">
         {waiting.map((r) => (
           <path key={r.id} d={r.d} />
         ))}
       </g>
+      */}
       <g aria-hidden>
         {groups.map((g) => {
           if (g.stores.length === 1) {
@@ -106,7 +108,7 @@ export const storesOverlay: AtlasOverlay = {
   z: 32,
   icon: dot,
   Draw,
-  legend: (d) => (
+  legend: () => (
     <>
       <li className="flex items-center gap-2">
         <svg aria-hidden width={16} height={16} viewBox="0 0 16 16" className="block shrink-0">
@@ -117,12 +119,14 @@ export const storesOverlay: AtlasOverlay = {
         </svg>
         <span>Nearby stores; click to zoom</span>
       </li>
+      {/* Off for now, with the outlines above: the "stores, no bag yet" row.
       <li className="flex items-center gap-2">
         <svg aria-hidden width={16} height={10} viewBox="0 0 16 10" className="block shrink-0">
           <rect x={1} y={1} width={14} height={8} fill="none" stroke="var(--tj-red)" strokeWidth={1.4} strokeDasharray="3 2" />
         </svg>
         <span>Stores, no bag yet ({waitingStates(d).length})</span>
       </li>
+      */}
     </>
   ),
 }
