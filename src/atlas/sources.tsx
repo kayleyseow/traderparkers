@@ -59,18 +59,37 @@ export const SOURCES = [
 
 export type SourceKey = (typeof SOURCES)[number]['key']
 const numberOf = (key: SourceKey) => SOURCES.findIndex((s) => s.key === key) + 1
-export const sourceId = (key: SourceKey) => `atlas-source-${numberOf(key)}`
+// "source-" and "cite-" ids pick up the site's footnote flash styles (index.css).
+export const sourceId = (key: SourceKey) => `source-atlas-${numberOf(key)}`
+const claimId = (n: number) => `cite-atlas-${n}`
 
-/** Open the Sources fold-out (if it's shut), scroll to a source and flash it. */
-function goTo(key: SourceKey) {
+const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+
+/** Scroll to an element and pulse the site's kraft-yellow footnote highlight on it. */
+function flash(el: Element) {
+  el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' })
+  el.classList.remove('atlas-flash')
+  void (el as HTMLElement).offsetWidth
+  el.classList.add('atlas-flash')
+  window.setTimeout(() => el.classList.remove('atlas-flash'), 2700)
+}
+
+/** A marker was clicked: open the Sources fold-out if it's shut, then go to the source. */
+function toSource(key: SourceKey) {
   const el = document.getElementById(sourceId(key))
   if (!el) return
   const details = el.closest('details')
   if (details && !details.open) details.open = true
-  el.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' })
-  el.classList.remove('atlas-source-flash')
-  void (el as HTMLElement).offsetWidth
-  el.classList.add('atlas-source-flash')
+  flash(el)
+}
+
+/** A source's number was clicked: back to the phrase it backs, or (if that isn't on the page) the first place citing it. */
+function toClaim(n: number) {
+  const claim = document.getElementById(claimId(n))
+  if (claim) return flash(claim)
+  const mark = document.querySelector(`a[data-cite="${n}"]`)
+  const where = mark?.closest('p, li, h4, span[id]') ?? mark
+  if (where) flash(where)
 }
 
 /** A citation: [n] in small type, as on the site's About page, linking to source n. Several sources: <Cite to={['census', 'locator']} />. */
@@ -82,9 +101,10 @@ export function Cite({ to }: { to: SourceKey | SourceKey[] }) {
         <a
           key={k}
           href={`#${sourceId(k)}`}
+          data-cite={numberOf(k)}
           onClick={(e) => {
             e.preventDefault()
-            goTo(k)
+            toSource(k)
           }}
           title={SOURCES[numberOf(k) - 1].who}
           className="font-[var(--tj-body)] tracking-[0.1em] text-[0.55rem] no-underline opacity-75 hover:text-[var(--tj-red)] hover:opacity-100"
@@ -96,14 +116,36 @@ export function Cite({ to }: { to: SourceKey | SourceKey[] }) {
   )
 }
 
+/**
+ * The phrase a source backs, with its marker after it. A source's number in the
+ * list links back here, and the phrase flashes, as on the site's About page.
+ */
+export function Claim({ to, children }: { to: SourceKey; children: ReactNode }) {
+  return (
+    <span id={claimId(numberOf(to))} className="scroll-mt-24 rounded-[0.2rem]">
+      {children}
+      <Cite to={to} />
+    </span>
+  )
+}
+
 /** The numbered list itself, for the About card's Sources. */
 export function SourceList({ link }: { link: string }): ReactNode {
   return (
     <ol className="max-w-3xl list-none p-0 space-y-1.5">
-      <style>{`@keyframes atlas-source-flash { from { background: rgba(240,168,28,0.45) } to { background: transparent } } .atlas-source-flash { animation: atlas-source-flash 1.6s ease-out }`}</style>
       {SOURCES.map((s, i) => (
         <li key={s.key} id={sourceId(s.key)} className="flex gap-2 scroll-mt-24 rounded-sm">
-          <span className="font-[var(--tj-body)] tracking-[0.15em] text-[0.6rem] shrink-0 w-7 mt-[0.2em] opacity-75 tabular-nums">[{i + 1}]</span>
+          <a
+            href={`#${claimId(i + 1)}`}
+            aria-label={`Back to where source ${i + 1} is cited`}
+            onClick={(e) => {
+              e.preventDefault()
+              toClaim(i + 1)
+            }}
+            className="font-[var(--tj-body)] tracking-[0.15em] text-[0.6rem] shrink-0 w-7 mt-[0.2em] opacity-75 tabular-nums no-underline hover:text-[var(--tj-red)] hover:opacity-100"
+          >
+            [{i + 1}]
+          </a>
           <span>
             <strong>
               {'href' in s ? (

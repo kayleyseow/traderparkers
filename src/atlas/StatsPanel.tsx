@@ -4,7 +4,7 @@ import { hotspotSummary } from './overlays/hotspots'
 import { andList, clock, useAtlasStats, type AtlasStats } from './atlasStats'
 import { Columns, HBars, Lines, SHARE_FILLS, Scatter, ShareBar } from './charts'
 import { SMALL_CAPS } from './Disclosure'
-import { Cite, type SourceKey } from './sources'
+import { Cite, Claim, type SourceKey } from './sources'
 import type { AtlasData } from './types'
 
 const fmt = (n: number) => n.toLocaleString('en-US')
@@ -76,8 +76,7 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
     <div className="mt-3">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-3">
         <Headline value={fmt(s.stores)}>
-          stores on the map
-          <Cite to="locator" />
+          <Claim to="locator">stores on the map</Claim>
         </Headline>
         <Headline value={`${s.states.withStores} + DC`}>states with a Trader Joe’s</Headline>
         <Headline value={s.states.none.length}>
@@ -134,10 +133,12 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
         </Panel>
 
-        <Panel title="Big cities" cite={['cities', 'census', 'locator']}>
+        <Panel title="Big cities" cite={['census', 'locator']}>
           <p>
-            <strong>{s.cities.within10}</strong> of the {s.cities.listed} biggest cities and state capitals have a Trader Joe’s within 10 miles. The biggest in the
-            lower 48 with none within 25:
+            <Claim to="cities">
+              <strong>{s.cities.within10}</strong> of the {s.cities.listed} biggest cities and state capitals have a Trader Joe’s within 10 miles.
+            </Claim>{' '}
+            The biggest in the lower 48 with none within 25:
           </p>
           <ul className="text-[0.75rem] tabular-nums">
             {s.cities.far.map((c) => (
@@ -183,9 +184,11 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           )}
         </Panel>
 
-        <Panel title="Time zones" cite={['locator', 'bts']}>
+        <Panel title="Time zones" cite={['locator']}>
           <p>
-            <strong>{pct(zones.Pacific, s.stores)}%</strong> of stores run on Pacific time, more than on Eastern ({pct(zones.Eastern, s.stores)}%). Arizona’s {s.arizona} stay on
+            <Claim to="bts">
+              <strong>{pct(zones.Pacific, s.stores)}%</strong> of stores run on Pacific time, more than on Eastern ({pct(zones.Eastern, s.stores)}%).
+            </Claim> Arizona’s {s.arizona} stay on
             standard time all year.
           </p>
           <ShareBar
@@ -206,9 +209,11 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
         </Panel>
 
-        <Panel title="Elevation" cite={['usgs']}>
+        <Panel title="Elevation">
           <p>
-            The typical store stands <strong>{fmt(s.elevation.median)} feet</strong> above sea level. {s.elevation.under100Share}% are under 100 feet; {s.elevation.over5000} are over
+            <Claim to="usgs">
+              The typical store stands <strong>{fmt(s.elevation.median)} feet</strong> above sea level.
+            </Claim> {s.elevation.under100Share}% are under 100 feet; {s.elevation.over5000} are over
             5,000 ({andList(s.elevation.highStates.map(([c, n]) => `${n} in ${name(c)}`))}).
           </p>
           <Columns
@@ -229,9 +234,11 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           )}
         </Panel>
 
-        <Panel title="Bags and stores" cite={['encyclopedia', 'locator']}>
+        <Panel title="Bags and stores" cite={['locator']}>
           <p>
-            <strong>{s.bags.total}</strong> state and city bags since {s.bags.firstYear} ({s.bags.current} current, {s.bags.retired} retired). {s.bags.peak[0]} was the big year, with{' '}
+            <Claim to="encyclopedia">
+              <strong>{s.bags.total}</strong> state and city bags since {s.bags.firstYear} ({s.bags.current} current, {s.bags.retired} retired).
+            </Claim> {s.bags.peak[0]} was the big year, with{' '}
             {s.bags.peak[1]}.
           </p>
           <Columns
@@ -248,9 +255,11 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
         </Panel>
 
-        <Panel title="On the road" cite={['naturalearth', 'locator']}>
+        <Panel title="On the road" cite={['locator']}>
           <p>
-            <strong>{s.interstates.within3}%</strong> of stores are within 3 miles of an Interstate, {s.interstates.within10}% within 10.
+            <Claim to="naturalearth">
+              <strong>{s.interstates.within3}%</strong> of stores are within 3 miles of an Interstate, {s.interstates.within10}% within 10.
+            </Claim>
             {roadFar && ` The farthest from one is ${roadFar.name}, ${roadFar.state}, about ${s.interstates.farthest.miles} miles.`}
           </p>
           {northmost && southmost && eastmost && westmost && (
@@ -281,9 +290,11 @@ function People({ data, s }: { data: AtlasData; s: AtlasStats }) {
   const far = p.farPlaces[0]
   const farStore = far && data.stores.get(far.store)
   return (
-    <Panel title="Who lives near one" cite={['census', 'locator']}>
+    <Panel title="Who lives near one" cite={['locator']}>
       <p>
-        <strong>{millions(p.within['10'])}</strong> Americans, {Math.round(p.share['10'])}% of everyone, live within 10 miles of a Trader Joe’s. {millions(p.within['5'])} (
+        <Claim to="census">
+          <strong>{millions(p.within['10'])}</strong> Americans, {Math.round(p.share['10'])}% of everyone, live within 10 miles of a Trader Joe’s.
+        </Claim> {millions(p.within['5'])} (
         {Math.round(p.share['5'])}%) live within 5 miles, and {millions(p.within['25'])} ({Math.round(p.share['25'])}%) within 25.
       </p>
       <div className="grid gap-x-4 sm:grid-cols-2">
@@ -485,11 +496,14 @@ function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
         </Method>
       </Panel>
 
-      <Panel title="How big is each store’s territory?" cite={['locator', 'usatlas']}>
+      <Panel title="How big is each store’s territory?" cite={['locator']}>
         <p>
-          <strong>Very unequal.</strong> The typical store is the nearest for {fmt(v.median)} square miles, but{' '}
-          {big ? `${big.name}, ${big.state}` : 'the biggest'} is the nearest for {fmt(v.biggest.sqMi)}
-          {v.biggest.sqMi > caSqMi && ', more than all of California'}.
+          <strong>Very unequal.</strong>{' '}
+          <Claim to="usatlas">
+            The typical store is the nearest for {fmt(v.median)} square miles, but {big ? `${big.name}, ${big.state}` : 'the biggest'} is the nearest for{' '}
+            {fmt(v.biggest.sqMi)}
+            {v.biggest.sqMi > caSqMi && ', more than all of California'}.
+          </Claim>
         </p>
         <Dl
           rows={[
