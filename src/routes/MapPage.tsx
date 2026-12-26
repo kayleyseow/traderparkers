@@ -9,6 +9,7 @@ import Facts from '../atlas/Facts'
 import DataMethods from '../atlas/DataMethods'
 import { TourCaption, useTour } from '../atlas/Tour'
 import { RoadTripPanel, useRoadTrip } from '../atlas/RoadTrip'
+import Celebration from '../atlas/Celebration'
 import { DEFAULT_OVERLAYS, OVERLAYS, VIEWS } from '../atlas/layers'
 import { useAtlasData } from '../atlas/useAtlasData'
 import { useAtlasUrl } from '../atlas/useAtlasUrl'
@@ -171,6 +172,9 @@ export default function MapPage() {
                   }}
                 >
                   {trip.active && <RoadTripPanel data={data} trip={trip} />}
+                  {trip.caption?.kind === 'end' && trip.trip && (
+                    <Celebration stops={trip.trip.stops.length} miles={trip.milesAt[trip.milesAt.length - 1] || trip.trip.miles} />
+                  )}
                 </AtlasMap>
               ) : null}
               {tour.running && tour.at !== null && tour.stops[tour.at] && (
