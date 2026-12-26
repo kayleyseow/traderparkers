@@ -1,7 +1,7 @@
 import { useGeo } from '../useGeo'
 import type { AtlasOverlay, DrawContext } from '../types'
 
-function Draw({ data, scale, zoom, inset }: DrawContext) {
+function Draw({ data, scale, zoom, inset, openStore }: DrawContext) {
   const geo = useGeo()
   if (!geo) return null
   const k = scale * zoom
@@ -14,10 +14,25 @@ function Draw({ data, scale, zoom, inset }: DrawContext) {
       <g clipPath={`url(#${clip})`} aria-hidden>
         {Object.entries(geo.territories).map(([n, d]) => {
           const st = data.stores.get(n)
+          // A click or tap opens the cell's store card (the stores layer, drawn above, still gets its own clicks).
           return (
-            <path key={n} d={d} fill="transparent" stroke="var(--tj-ink)" strokeOpacity={0.55} strokeWidth={0.55 / k} className="hover:fill-[rgba(251,245,230,0.45)]">
-              {st && <title>{`Nearest store here: ${st.name} #${n}, ${st.city}, ${st.state}`}</title>}
-            </path>
+            <path
+              key={n}
+              d={d}
+              fill="transparent"
+              stroke="var(--tj-ink)"
+              strokeOpacity={0.55}
+              strokeWidth={0.55 / k}
+              className={`hover:fill-[rgba(251,245,230,0.45)] ${st ? 'cursor-pointer' : ''}`}
+              onClick={
+                st
+                  ? (e) => {
+                      e.stopPropagation()
+                      openStore(n, e)
+                    }
+                  : undefined
+              }
+            />
           )
         })}
       </g>
@@ -37,5 +52,5 @@ export const territoriesOverlay: AtlasOverlay = {
     </svg>
   ),
   Draw,
-  legend: () => <li className="normal-case tracking-normal font-normal italic">Each cell is the area closer to its store than to any other. Hover one to see which.</li>,
+  legend: () => <li className="normal-case tracking-normal font-normal italic">Each cell is the area closer to its store than to any other. Click one for its store.</li>,
 }

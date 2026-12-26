@@ -23,7 +23,7 @@ function cluster(d: AtlasData, cell: number): Cluster[] {
   return [...cells.values()]
 }
 
-function Draw({ data, scale, zoom, inset, flyTo }: DrawContext) {
+function Draw({ data, scale, zoom, inset, flyTo, openStore }: DrawContext) {
   const k = scale * zoom
   // Group on fixed zoom levels (1x, 2x, 4x, 8x), not the exact zoom: regrouping at
   // every wheel step reshuffled most clusters and made them jump. Between levels
@@ -47,8 +47,15 @@ function Draw({ data, scale, zoom, inset, flyTo }: DrawContext) {
             const n = g.stores[0]
             const st = data.stores.get(n)
             return (
-              <a key={n} href={st?.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} onClick={(e) => e.stopPropagation()} className="group/store">
-                <title>{st ? `${st.name} #${n} · ${st.city}, ${st.state}. Click for its store page.` : `Store #${n}`}</title>
+              <g
+                key={n}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  openStore(n, e)
+                }}
+                className="group/store cursor-pointer"
+              >
+                <title>{st ? `${st.name} #${n} · ${st.city}, ${st.state}. Click for its card.` : `Store #${n}`}</title>
                 <circle
                   cx={g.x}
                   cy={g.y}
@@ -58,7 +65,7 @@ function Draw({ data, scale, zoom, inset, flyTo }: DrawContext) {
                   strokeWidth={0.9 / k}
                   className="group-hover/store:fill-[var(--tj-red)]"
                 />
-              </a>
+              </g>
             )
           }
           const r = (5.5 + Math.log2(g.stores.length) * 1.7) / k

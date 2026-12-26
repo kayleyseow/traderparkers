@@ -29,6 +29,8 @@ export type DrawContext = {
   zoom: number
   /** Open a bag's encyclopedia page. */
   openBag: (entryId: string) => void
+  /** Open a store's card at the click (store number). */
+  openStore: (storeNumber: string, e: { clientX: number; clientY: number }) => void
   /** Center the main map on a point (map units) at a zoom level. */
   flyTo: (x: number, y: number, zoom: number) => void
   /** The part of the map this copy shows, in main-map units (the close-up's crop in the inset). */
@@ -88,6 +90,8 @@ export type AtlasApi = {
   flyToBox: (box: [number, number, number, number], ms?: number) => void
   /** Briefly ring a spot (map units) on the main map, e.g. a place just searched for. */
   mark: (x: number, y: number) => void
+  /** Open a store's card at its spot after `delayMs` (default 1000, time for a flight there to land). */
+  openStore: (storeNumber: string, delayMs?: number) => void
   /** Fly back out to the whole map. */
   flyHome: (ms?: number) => void
   /** Stop a flight in progress, leaving the map where it is. */

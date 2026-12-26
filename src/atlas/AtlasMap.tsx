@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router'
 import { NE_CROP, NOBAG, starPath, type MapRegion, type View } from '../map/geometry'
 import { ATLAS_H as VIEW_H, ATLAS_W as VIEW_W, JUMPS, LENS, LENS_CLOSED, LENS_SCALE, fromLens } from './canvas'
 import { RegionCard } from '../map/RegionCard'
+import { StoreCard } from './StoreCard'
 import Sea from './Sea'
 import Locator from './Locator'
 import { GraticuleLabels, GraticuleLines } from './Graticule'
@@ -11,7 +12,8 @@ import { ATLAS_MAX_ZOOM, useZoom } from './useZoom'
 import type { AtlasApi, AtlasData, AtlasOverlay, AtlasTool, AtlasView, DrawContext } from './types'
 
 
-type Active = { id: string; x: number; y: number; pinned: boolean; kbd?: boolean }
+// The open card: a state's, or a store's (`id` is then its store number). Only one at a time.
+type Active = { id: string; x: number; y: number; pinned: boolean; kbd?: boolean; kind?: 'store' }
 
 /**
  * The /map atlas: every state shaded by the current view, overlays drawn on
@@ -74,6 +76,8 @@ export default function AtlasMap({
     if (reduceMotion) setLensMounted(false)
   }, [lensOpen, reduceMotion])
   const lastFocusRef = useRef<Element | null>(null)
+  const openTimer = useRef(0)
+  useEffect(() => () => window.clearTimeout(openTimer.current), [])
   // Screen pixels per map unit at zoom 1, so labels can keep a steady size on screen.
   const [unitPx, setUnitPx] = useState(1)
   useEffect(() => {
@@ -104,6 +108,14 @@ export default function AtlasMap({
       halt: z.halt,
       reset: z.reset,
       mark: (x, y) => setPing((p) => ({ x, y, n: (p?.n ?? 0) + 1 })),
+      openStore: (n, delayMs = 1000) => {
+        // After the flight there has landed (any view change closes cards).
+        window.clearTimeout(openTimer.current)
+        openTimer.current = window.setTimeout(() => {
+          const p = data.storePoints[n]
+          if (p && svgRef.current && wrapRef.current) setActive({ id: n, ...pointForMap(p[0], p[1]), pinned: true, kind: 'store' })
+        }, delayMs)
+      },
     }
 
   useEffect(() => {
@@ -144,11 +156,19 @@ export default function AtlasMap({
     const rect = wrapRef.current!.getBoundingClientRect()
     return { x: e.clientX - rect.left, y: e.clientY - rect.top }
   }
-  const pointForRegion = (region: MapRegion) => {
+  // Where a map point sits on screen, in pixels from the wrapper's corner.
+  const pointForMap = (mx: number, my: number) => {
     const rect = svgRef.current!.getBoundingClientRect()
     const wrap = wrapRef.current!.getBoundingClientRect()
     const k = rect.width / z.view.w
-    return { x: rect.left - wrap.left + (region.centroid[0] - z.view.x) * k, y: rect.top - wrap.top + (region.centroid[1] - z.view.y) * k }
+    return { x: rect.left - wrap.left + (mx - z.view.x) * k, y: rect.top - wrap.top + (my - z.view.y) * k }
+  }
+  const pointForRegion = (region: MapRegion) => pointForMap(region.centroid[0], region.centroid[1])
+  // A store dot or territory cell was clicked: open its card there (or close it if it's already open).
+  const openStore = (n: string, e: { clientX: number; clientY: number }) => {
+    window.clearTimeout(openTimer.current)
+    const same = active?.kind === 'store' && active.id === n
+    setActive(same ? null : { id: n, ...pointFor(e), pinned: true, kind: 'store' })
   }
   // Keep a keyboard-focused state on screen while zoomed in.
   const revealRegion = (region: MapRegion) => {
@@ -162,7 +182,7 @@ export default function AtlasMap({
     role: inset ? undefined : 'button',
     tabIndex: inset ? -1 : 0,
     'aria-label': inset ? undefined : `${region.name}: ${view.describe(region, data)}`,
-    'aria-expanded': inset ? undefined : Boolean(active?.pinned && active.id === region.id),
+    'aria-expanded': inset ? undefined : Boolean(active?.pinned && !active.kind && active.id === region.id),
     // Cards open on a click or tap (or Enter), not on hover: on a map this busy,
     // hover cards popped up constantly. Keyboard focus just keeps the state in view.
     onFocus: (e: React.FocusEvent<SVGElement>) => {
@@ -170,7 +190,7 @@ export default function AtlasMap({
       revealRegion(region)
     },
     onClick: (e: React.MouseEvent) => {
-      const same = active?.pinned && active.id === region.id
+      const same = active?.pinned && !active.kind && active.id === region.id
       setActive(same ? null : { id: region.id, ...pointFor(e), pinned: true })
     },
     onKeyDown: (e: React.KeyboardEvent) => {
@@ -183,7 +203,7 @@ export default function AtlasMap({
 
   const { map } = data
   const dc = map.regions.find((r) => r.id === 'DC')
-  const activeRegion = active ? map.regions.find((r) => r.id === active.id) : undefined
+  const activeRegion = active && !active.kind ? map.regions.find((r) => r.id === active.id) : undefined
   const openBag = (id: string) => navigate(`/encyclopedia/${id}`)
 
   // One copy of the map; scale > 1 is the Northeast inset, whose strokes are
@@ -191,7 +211,7 @@ export default function AtlasMap({
   const renderCopy = (scale: number) => {
     const inset = scale !== 1
     const k = scale * zoom
-    const ctx: DrawContext = { data, scale, inset, zoom, openBag, flyTo: z.flyTo, view: inset ? NE_CROP : z.view, unitPx, layers: layerIds }
+    const ctx: DrawContext = { data, scale, inset, zoom, openBag, openStore, flyTo: z.flyTo, view: inset ? NE_CROP : z.view, unitPx, layers: layerIds }
     const stateProps = (region: MapRegion) => {
       // This is the whole map, so every state answers, bag or not.
       const interactive = true
@@ -228,9 +248,9 @@ export default function AtlasMap({
         )}
         {dc &&
           (inset ? (
-            <path d={starPath(dc.centroid[0], dc.centroid[1], 6)} {...stateProps(dc)} strokeWidth={(active?.id === 'DC' ? 2 : 1) / scale} />
+            <path d={starPath(dc.centroid[0], dc.centroid[1], 6)} {...stateProps(dc)} strokeWidth={(activeRegion?.id === 'DC' ? 2 : 1) / scale} />
           ) : (
-            <circle cx={dc.centroid[0]} cy={dc.centroid[1]} r={2.6 / zoom} {...stateProps(dc)} strokeWidth={(active?.id === 'DC' ? 2 : 1) / k} />
+            <circle cx={dc.centroid[0]} cy={dc.centroid[1]} r={2.6 / zoom} {...stateProps(dc)} strokeWidth={(activeRegion?.id === 'DC' ? 2 : 1) / k} />
           ))}
         {overlays.map(({ id, Draw }) => (
           <g key={id} data-overlay={id}>
@@ -429,6 +449,18 @@ export default function AtlasMap({
             const n = data.storesByRegion.get(activeRegion.id)?.length ?? 0
             return n ? `${n} Trader Joe’s store${n === 1 ? '' : 's'}` : 'No Trader Joe’s stores'
           })()}
+        />
+      )}
+      {active?.kind === 'store' && wrapRef.current && (
+        <StoreCard
+          data={data}
+          storeNumber={active.id}
+          x={active.x}
+          y={active.y}
+          containerLeft={wrapRef.current.getBoundingClientRect().left}
+          containerTop={wrapRef.current.getBoundingClientRect().top}
+          focusFirst={Boolean(active.kbd)}
+          onClose={() => setActive(null)}
         />
       )}
       {children}

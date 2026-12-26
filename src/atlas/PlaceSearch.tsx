@@ -96,6 +96,7 @@ function buildIndex(data: AtlasData, cities: Cities | null): Hit[] {
       go: (api) => {
         api.flyTo(p[0], p[1], 7)
         api.mark(p[0], p[1])
+        api.openStore(n)
       },
     })
   }
