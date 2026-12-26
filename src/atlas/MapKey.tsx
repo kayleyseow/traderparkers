@@ -76,7 +76,9 @@ export default function MapKey({
             <ul className="space-y-1">
               {views.map((v) => (
                 <li key={v.id}>
-                  <label className="flex items-center gap-2 cursor-pointer select-none font-[var(--tj-body)] text-sm">
+                  {/* `relative` keeps the hidden input inside its row, so it scrolls with the list; otherwise focusing it
+                      scrolls the page to where the row would be if the list weren't scrolled. */}
+                  <label className="relative flex items-center gap-2 cursor-pointer select-none font-[var(--tj-body)] text-sm">
                     <input type="radio" name={`${bodyId}-view`} checked={v.id === view.id} onChange={() => onView(v.id)} className="peer sr-only" />
                     <span
                       aria-hidden
@@ -100,7 +102,7 @@ export default function MapKey({
               const checked = on.has(o.id)
               return (
                 <li key={o.id}>
-                  <label className={`flex items-center gap-2 cursor-pointer select-none ${SMALL_CAPS}`}>
+                  <label className={`relative flex items-center gap-2 cursor-pointer select-none ${SMALL_CAPS}`}>
                     <input type="checkbox" checked={checked} onChange={(e) => onToggle(o.id, e.target.checked)} className="peer sr-only" />
                     <span
                       aria-hidden
