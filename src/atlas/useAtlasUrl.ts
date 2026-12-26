@@ -26,8 +26,11 @@ export function useAtlasUrl(viewIds: string[], overlayIds: string[], defaultOver
 
   const update = (patch: Record<string, string | null>, replace: boolean) =>
     setParams(
-      (cur) => {
-        const next = new URLSearchParams(cur)
+      () => {
+        // Start from the address as it is right now, not the copy from the last
+        // render: a zoom update landing a moment after a layer switch would
+        // otherwise write the old layers back.
+        const next = new URLSearchParams(window.location.search)
         for (const [k, v] of Object.entries(patch)) {
           if (v === null) next.delete(k)
           else next.set(k, v)
