@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useGeo } from './useGeo'
 import { useJson } from './useJson'
 import { milesBetween } from '../map/projection'
+import { andList, clock, useAtlasStats } from './atlasStats'
 import type { AtlasApi, AtlasData } from './types'
 
 const SMALL_CAPS = 'font-[var(--tj-body)] tracking-[0.18em] text-[0.6rem] uppercase font-semibold'
@@ -38,6 +39,7 @@ export default function Facts({ data, apiRef, onLayer }: { data: AtlasData; apiR
   const geo = useGeo()
   const coords = useJson<Record<string, [number, number]>>('store-coords.json')
   const elevations = useJson<Record<string, number>>('store-elevations.json')
+  const stats = useAtlasStats()
   const [i, setI] = useState(0)
 
   const facts = useMemo(() => {
@@ -117,33 +119,91 @@ export default function Facts({ data, apiRef, onLayer }: { data: AtlasData; apiR
       const state = ctx && data.map.regions.find((r) => ctx.isPointInPath(new Path2D(r.d), mx, my))
       out.push({ text: `The middle of all the bag states is in ${state?.name ?? 'the heartland'}.`, at: [mx, my], zoom: 2.5 })
     }
+    // From the By the numbers analysis (scripts/build-atlas-stats.mjs).
+    if (stats) {
+      const regionName = (code: string | null) => data.map.regions.find((r) => r.id === code)?.name
+      const far = stats.cities.far[0]
+      const farStore = far && store(far.store)
+      if (far && farStore)
+        out.push({
+          text: `${far.city}, ${far.state} (about ${(far.pop * 1000).toLocaleString('en-US')} people) is the biggest city in the lower 48 with no Trader Joe’s within 25 miles: the nearest is ${farStore.name}, ${farStore.state}, ${far.miles} miles away.`,
+          at: far.xy,
+          zoom: 3,
+          layer: 'contours',
+        })
+      const isWine = (n: string) => /wine shop/i.test(store(n)?.name ?? '')
+      const pair = stats.nearest.twins.find(([a, b]) => !isWine(a) && !isWine(b))
+      const [a, b] = pair ? [store(pair[0]), store(pair[1])] : []
+      if (pair && a && b) {
+        const street = (a.streetAddress ?? '').replace(/^[\d-]+\s+/, '')
+        out.push({
+          text: `${a.city}, ${a.state} has two Trader Joe’s on the same street, ${street}: “${a.name}” and “${b.name}”.`,
+          at: pt(pair[1]),
+          zoom: 64,
+          store: pair[1],
+        })
+      }
+      if (stats.hours.allCloseAt)
+        out.push({
+          text: `Every Trader Joe’s with posted hours closes at ${clock(stats.hours.allCloseAt)}, every day of the week. Only the opening time varies: ${andList(
+            stats.hours.opens.filter(([, n]) => n > 50).map(([t]) => clock(t)),
+          ).replace(' and ', ' or ')}.`,
+        })
+      const wine = stats.hours.different.filter((d) => /wine/i.test(d.name))
+      if (wine.length && store(wine[0].store))
+        out.push({
+          text: `The ${andList(wine.map((w) => w.name.replace(/ Wine Shop$/, '')))} wine shops in ${regionName(wine[0].state) ?? wine[0].state} open at ${clock(wine[0].sunday[0])} on Sundays: the only Trader Joe’s whose hours change during the week.`,
+          at: pt(wine[0].store),
+          zoom: 8,
+          store: wine[0].store,
+        })
+      const road = store(stats.interstates.farthest.store)
+      if (road)
+        out.push({
+          text: `${road.name}, ${road.state} is the store farthest from an Interstate, about ${stats.interstates.farthest.miles} miles from the nearest one.`,
+          at: pt(stats.interstates.farthest.store),
+          zoom: 8,
+          store: stats.interstates.farthest.store,
+          layer: 'interstates',
+        })
+      const zones = Object.fromEntries(stats.zones)
+      if (zones.Pacific > zones.Eastern)
+        out.push({ text: `More Trader Joe’s run on Pacific time (${zones.Pacific}) than on Eastern (${zones.Eastern}).` })
+      const c = stats.spread.center
+      out.push({
+        text: `The center of gravity of all ${stats.stores} stores is in ${regionName(c.state) ?? 'the middle of the country'}, about ${c.miles} miles ${c.direction} of ${c.city}.`,
+        at: c.xy,
+        zoom: 3,
+        layer: 'center',
+      })
+    }
     return out
-  }, [data, geo, coords, elevations])
+  }, [data, geo, coords, elevations, stats])
 
   if (!facts.length) return null
   const fact = facts[i % facts.length]
   const step = (d: number) => setI((n) => (n + d + facts.length) % facts.length)
   return (
-    <section aria-label="Did you know" className="border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] p-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-[var(--tj-red)] text-xl leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
-          Did you know?
-        </h3>
+    <section aria-label="Did you know" className="border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] px-4 py-4 sm:px-6 text-center">
+      <h3 className="text-[var(--tj-red)] text-2xl sm:text-[1.7rem] leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
+        Did you know?
+      </h3>
+      {/* Tall enough for a three-line fact, so the controls don't hop as facts change. */}
+      <p className="mt-2.5 mx-auto max-w-2xl min-h-[4.2em] flex items-center justify-center font-[var(--tj-body)] text-[1.05rem] sm:text-[1.15rem] leading-snug text-balance" aria-live="polite">
+        {fact.text}
+      </p>
+      <div className="mt-2 flex items-center justify-center gap-4">
         <div className="flex items-center gap-1">
-          <button type="button" aria-label="Previous fact" onClick={() => step(-1)} className="h-5 w-5 leading-none hover:text-[var(--tj-red)]">
+          <button type="button" aria-label="Previous fact" onClick={() => step(-1)} className="h-7 w-7 text-lg leading-none hover:text-[var(--tj-red)]">
             ‹
           </button>
           <span className={`${SMALL_CAPS} tabular-nums opacity-60`}>
             {(i % facts.length) + 1}/{facts.length}
           </span>
-          <button type="button" aria-label="Next fact" onClick={() => step(1)} className="h-5 w-5 leading-none hover:text-[var(--tj-red)]">
+          <button type="button" aria-label="Next fact" onClick={() => step(1)} className="h-7 w-7 text-lg leading-none hover:text-[var(--tj-red)]">
             ›
           </button>
         </div>
-      </div>
-      <p className="mt-2 font-[var(--tj-body)] text-[0.9rem] leading-snug" aria-live="polite">
-        {fact.text}
-      </p>
       {fact.at && (
         <button
           type="button"
@@ -158,11 +218,12 @@ export default function Facts({ data, apiRef, onLayer }: { data: AtlasData; apiR
             // Bring the map into view (the facts sit under it).
             document.querySelector('svg[aria-label^="Map of US"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
           }}
-          className={`mt-1.5 ${SMALL_CAPS} underline underline-offset-4 hover:text-[var(--tj-red)]`}
+          className={`${SMALL_CAPS} underline underline-offset-4 hover:text-[var(--tj-red)]`}
         >
           Show me
         </button>
       )}
+      </div>
     </section>
   )
 }

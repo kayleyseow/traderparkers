@@ -1,7 +1,7 @@
+import type { ReactNode } from 'react'
 import { useJson } from './useJson'
+import Disclosure, { SMALL_CAPS } from './Disclosure'
 import type { AtlasData } from './types'
-
-const SMALL_CAPS = 'font-[var(--tj-body)] tracking-[0.18em] text-[0.6rem] uppercase font-semibold'
 
 const csvCell = (v: unknown) => {
   const s = v === undefined || v === null ? '' : String(v)
@@ -21,9 +21,24 @@ function download(name: string, type: string, body: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-/** T9: download the atlas's data and read how each layer is made. */
+const BUTTON =
+  'h-8 px-2.5 border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[2px_2px_0_var(--tj-ink)] hover:bg-[var(--tj-ink)] hover:text-[var(--tj-cream)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)] disabled:opacity-40 disabled:pointer-events-none'
+
+function Term({ term, children }: { term: string; children: ReactNode }) {
+  return (
+    <div className="mb-1.5 break-inside-avoid">
+      <dt className="font-semibold">{term}</dt>
+      <dd>{children}</dd>
+    </div>
+  )
+}
+
+/** T9: what the atlas is and how to use it, its downloads, sources and methods. */
 export default function DataMethods({ data }: { data: AtlasData }) {
   const coords = useJson<Record<string, [number, number]>>('store-coords.json')
+  const bagCount = [...data.bagsByRegion.values()].flat().length
+  const bagStates = [...data.bagsByRegion.keys()].filter((s) => s !== 'DC').length
+  const storeStates = [...data.storesByRegion.keys()].filter((s) => s !== 'DC').length
 
   const storeRows = () =>
     [...data.stores.entries()].map(([n, st]) => ({
@@ -50,6 +65,7 @@ export default function DataMethods({ data }: { data: AtlasData }) {
   const files = [
     {
       label: 'Stores · GeoJSON',
+      needsCoords: true,
       go: () =>
         download(
           'trader-joes-stores.geojson',
@@ -62,40 +78,138 @@ export default function DataMethods({ data }: { data: AtlasData }) {
           }),
         ),
     },
-    { label: 'Stores · CSV', go: () => download('trader-joes-stores.csv', 'text/csv', toCsv(storeRows())) },
-    { label: 'State & city bags · CSV', go: () => download('trader-joes-state-bags.csv', 'text/csv', toCsv(bagRows())) },
+    { label: 'Stores · CSV', needsCoords: true, go: () => download('trader-joes-stores.csv', 'text/csv', toCsv(storeRows())) },
+    { label: 'State & city bags · CSV', needsCoords: false, go: () => download('trader-joes-state-bags.csv', 'text/csv', toCsv(bagRows())) },
   ]
 
   return (
-    <section aria-label="Data and methods" className="border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] p-4">
-      <h3 className="text-[var(--tj-red)] text-xl leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
-        Data &amp; methods
+    <section aria-label="About this map" className="border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] p-4 md:p-5">
+      <h3 className="text-[var(--tj-red)] text-2xl leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
+        About this map
       </h3>
-      <div className="mt-2 space-y-2 font-[var(--tj-body)] text-[0.75rem] leading-snug">
-        <ul className="space-y-1">
-          {files.map((f) => (
-            <li key={f.label}>
-              <button type="button" onClick={f.go} disabled={!coords && f.label.startsWith('Stores')} className={`${SMALL_CAPS} underline underline-offset-4 hover:text-[var(--tj-red)] disabled:opacity-40`}>
-                ↓ {f.label}
-              </button>
+      <div className="mt-3 grid gap-x-8 gap-y-5 lg:grid-cols-3 font-[var(--tj-body)] text-[0.8rem] leading-snug">
+        <div className="space-y-3 min-w-0">
+          <p className="text-[0.9rem]">
+            The Bag Map puts all {bagCount} Trader Joe’s state and city tote bags ({bagStates} states and DC have one) and all {data.stores.size.toLocaleString('en-US')} stores (in{' '}
+            {storeStates} states and DC) on one map of the US.
+          </p>
+          <p>
+            Shade the states by bags, stores or release year, switch on layers like store territories or distance contours, measure a trip, or sit back and take a
+            tour. Every number here is worked out from the same store and bag data you can download below.
+          </p>
+          <div>
+            <h4 className={`${SMALL_CAPS} opacity-70`}>Download the data</h4>
+            <div className="mt-1.5 flex flex-wrap gap-2">
+              {files.map((f) => (
+                <button key={f.label} type="button" onClick={f.go} disabled={f.needsCoords && !coords} className={`${SMALL_CAPS} ${BUTTON}`}>
+                  ↓ {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="text-[0.75rem] opacity-75">
+            An unofficial fan project, not affiliated with Trader Joe’s. Store data changes; it was last read in December 2026.
+          </p>
+        </div>
+
+        <div className="min-w-0 lg:col-span-2">
+          <h4 className={`${SMALL_CAPS} text-[var(--tj-red)]`}>How to use it</h4>
+          <ul className="mt-1.5 list-none sm:columns-2 gap-x-8 [&>li]:mb-1.5 [&>li]:break-inside-avoid [&>li]:pl-3 [&>li]:-indent-3">
+            <li>
+              • <strong>Zoom and move:</strong> scroll or pinch to zoom, drag to pan. The + and − buttons do the same, and the corners button shows the whole map again.
             </li>
-          ))}
-        </ul>
-        <p>
-          <strong>Sources.</strong> Store addresses, coordinates and hours come from Trader Joe’s public store locator; elevations from the USGS
-          elevation service; rivers, lakes and Interstates from Natural Earth (public domain, naturalearthdata.com); bags from this site’s Encyclopedia. This is an unofficial fan copy, not affiliated with Trader Joe’s.
-        </p>
-        <p>
-          <strong>Map.</strong> Albers equal-area conic (the standard USA layout with Alaska and Hawaii moved in), drawn from the US Census state
-          shapes. Distances are great-circle miles.
-        </p>
-        <p>
-          <strong>Methods.</strong> Contours: distance to the nearest store on a ~7-mile grid, traced with marching squares. Territories: each
-          store’s Voronoi cell. Farthest point: the largest empty circle in the lower 48. Hexagons: ~50-mile cells; hot spots are Getis-Ord Gi*
-          with two rings of neighbors. Clustering: Clark-Evans nearest-neighbor ratio and Ripley’s L, no edge correction. Center of gravity:
-          mean center with a standard deviational ellipse. Bag colors: the strongest color bin in each bag’s photo.
-        </p>
-        <p className="opacity-70">Store data changes; it was last read in December 2026.</p>
+            <li>
+              • <strong>Click a state</strong> for its bags, or <strong>a store</strong> for its card: address, today’s hours and the bags it sells.
+            </li>
+            <li>
+              • <strong>The Map Key</strong> picks one view to color the states and any number of layers on top, grouped as Bags, Stores and Geography.
+            </li>
+            <li>
+              • <strong>Three tours</strong> under the map: Tour the bags (state by state, west to east), the road trip to every state bag, and the every-store tour.
+              Each has Back, Play/Pause and Next; touching the map pauses it.
+            </li>
+            <li>
+              • <strong>Ruler:</strong> click points on the map to measure the miles between them.
+            </li>
+            <li>
+              • <strong>Search</strong> for a city, state, store or bag, or <strong>Jump to</strong> a metro area like the Bay Area or Chicago.
+            </li>
+            <li>
+              • <strong>Northeast close-up</strong> magnifies the crowded Northeast, where the states are too small to click comfortably.
+            </li>
+            <li>
+              • <strong>Keyboard:</strong> with the map focused, Tab through the states and press Enter for one; + and − zoom, 0 shows the whole map, the arrows pan once zoomed in; Escape
+              ends a tour, puts the ruler away or closes a card.
+            </li>
+            <li>
+              • <strong>Share it:</strong> the link in the address bar keeps the view, layers and spot, and Back undoes a view or layer change.
+            </li>
+          </ul>
+        </div>
+
+        <div className="min-w-0 lg:col-span-3">
+          <Disclosure title="How to read each view">
+            <dl className="md:columns-2 gap-x-8">
+              <Term term="Bags">More bag designs, deeper red; gray means no bag yet.</Term>
+              <Term term="Store density">How many stores a state has, pale gold to deep brown.</Term>
+              <Term term="Stores × bags">Both at once: one of nine colors from the 3 × 3 key.</Term>
+              <Term term="Rarity">How many stores sell each state’s bag. Fewer stores, rarer bag, deeper red.</Term>
+              <Term term="Release year">When the state’s newest bag came out, oldest palest; play the timeline to watch them arrive.</Term>
+              <Term term="Bag colors">Every state wears its bag’s main color.</Term>
+              <Term term="Plain">Plain paper, so the layers on top stand out.</Term>
+            </dl>
+          </Disclosure>
+          <Disclosure title="Glossary">
+            <dl className="md:columns-2 gap-x-8">
+              <Term term="Great-circle miles">The shortest distance over the globe, as the crow flies.</Term>
+              <Term term="Voronoi territory">The patch of map closer to one store than to any other (the Store territories layer).</Term>
+              <Term term="Distance contour">A line joining spots the same distance from the nearest store.</Term>
+              <Term term="Hot spot (Gi*)">A hexagon with far more stores around it than chance would give (Getis-Ord Gi*), at 95% or 99% confidence.</Term>
+              <Term term="Nearest-neighbor ratio">The average gap to the next store, divided by the gap if stores were scattered at random. Under 1 means clustered.</Term>
+              <Term term="Center of gravity">The average spot of every store, where a flat map of them would balance.</Term>
+              <Term term="Albers equal-area">The map’s projection: every state keeps its true area, at the cost of slightly bent shapes.</Term>
+            </dl>
+          </Disclosure>
+          <Disclosure title="Questions">
+            <dl className="md:columns-2 gap-x-8">
+              <Term term="Why “as the crow flies”?">
+                Every distance, tour and ruler reading is great-circle miles: straight over the globe, not along roads. A real drive is longer.
+              </Term>
+              <Term term="Why do Alaska and Hawaii have no dots?">
+                Trader Joe’s has no stores there, nor in Mississippi, Montana, the Dakotas, West Virginia or Wyoming. Alaska and Hawaii are drawn in the usual inset spots.
+              </Term>
+              <Term term="Why are some stores wine shops?">
+                In Colorado and Kentucky, wine is sold in a separate shop, often next door, which Trader Joe’s lists as a store of its own.
+              </Term>
+              <Term term="How current is it?">Stores, hours and coordinates were last read in December 2026. Bags follow this site’s Encyclopedia.</Term>
+              <Term term="Is this official?">No. It’s an unofficial fan project, not affiliated with Trader Joe’s.</Term>
+            </dl>
+          </Disclosure>
+          <Disclosure title="Sources">
+            <p className="max-w-3xl">
+              Store addresses, coordinates and hours come from Trader Joe’s public store locator; elevations from the USGS elevation service; rivers, lakes and
+              Interstates from Natural Earth (public domain, naturalearthdata.com); bags from this site’s Encyclopedia. The map is drawn from the US Census state
+              shapes.
+            </p>
+          </Disclosure>
+          <Disclosure title="Methods">
+            <div className="space-y-1.5 max-w-3xl">
+              <p>
+                <strong>Map.</strong> Albers equal-area conic (the standard USA layout with Alaska and Hawaii moved in). Distances are great-circle miles.
+              </p>
+              <p>
+                <strong>Layers.</strong> Contours: distance to the nearest store on a ~7-mile grid, traced with marching squares. Territories: each store’s Voronoi
+                cell. Farthest point: the largest empty circle in the lower 48. Hexagons: ~50-mile cells; hot spots are Getis-Ord Gi* with two rings of
+                neighbors. Center of gravity: mean center with a standard deviational ellipse. Bag colors: the strongest color bin in each bag’s photo.
+              </p>
+              <p>
+                <strong>Numbers.</strong> Clustering: Clark-Evans nearest-neighbor ratio and Ripley’s L, no edge correction. Tours: nearest-neighbor routes
+                improved with 2-opt and Or-opt. Interstate distances are measured on the map (about 3 miles per map unit), so they’re approximate; hours count
+                only stores with posted hours.
+              </p>
+            </div>
+          </Disclosure>
+        </div>
       </div>
     </section>
   )

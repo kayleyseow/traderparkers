@@ -260,8 +260,10 @@ export default function MapPage() {
         <ScrollGate anchorRef={fitRef} small={small} />
         {/* Facts, numbers and sources: easier to read here than tucked in the Map Key. */}
         {data && (
-          <div className="mt-6 grid gap-4 md:grid-cols-3 items-start">
-            <Facts data={data} apiRef={apiRef} onLayer={(id) => url.setLayer(id, true)} />
+          <div className="mt-6 mx-auto max-w-6xl space-y-5">
+            <div className="mx-auto max-w-3xl">
+              <Facts data={data} apiRef={apiRef} onLayer={(id) => url.setLayer(id, true)} />
+            </div>
             <StatsPanel data={data} />
             <DataMethods data={data} />
           </div>
