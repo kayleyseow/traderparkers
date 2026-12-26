@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type RefObject } from 'react'
 import type { View } from '../map/geometry'
 import { ATLAS_FULL as FULL_VIEW, ATLAS_H as VIEW_H, ATLAS_W as VIEW_W, clampAtlas as clampView } from './canvas'
 
-export const ATLAS_MAX_ZOOM = 8
+// Deep enough to pull apart stores a few blocks from each other in LA or Manhattan.
+export const ATLAS_MAX_ZOOM = 32
 const TAP_SLOP_PX = 6
 
 /**

@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { waitingStates } from '../stats'
+import { ATLAS_MAX_ZOOM } from '../useZoom'
 import type { AtlasData, AtlasOverlay, DrawContext } from '../types'
 
 // About this many screen pixels apart before two stores merge into a cluster.
@@ -66,7 +67,7 @@ function Draw({ data, scale, zoom, inset, flyTo }: DrawContext) {
               className="cursor-zoom-in group/cluster"
               onClick={(e) => {
                 e.stopPropagation()
-                if (!inset) flyTo(g.x, g.y, Math.min(8, zoom * 2.5))
+                if (!inset) flyTo(g.x, g.y, Math.min(ATLAS_MAX_ZOOM, zoom * 2.5))
                 else flyTo(g.x, g.y, 6)
               }}
             >
