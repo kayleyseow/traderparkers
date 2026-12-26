@@ -4,7 +4,8 @@
  * one path (975x610 Albers USA map units) for the borders between the four
  * US Census Bureau regions, drawn from the same us-atlas state shapes (US
  * Census) and simplification as scripts/build-us-map.mjs, so it sits exactly
- * on the state borders. The region of each state is in src/atlas/regions.ts.
+ * on the state borders. Each state's region is listed here and in
+ * src/atlas/overlays/regions.tsx.
  *
  *   node scripts/build-atlas-regions.mjs
  */
@@ -14,7 +15,7 @@ import { mesh } from 'topojson-client'
 import { presimplify, simplify } from 'topojson-simplify'
 
 const OUT = 'public/data/atlas-regions.json'
-// Kept in step with REGION_OF in src/atlas/regions.ts (by state FIPS code).
+// By state FIPS code; kept in step with REGIONS in src/atlas/overlays/regions.tsx.
 const REGION = {
   West: ['02', '04', '06', '08', '15', '16', '30', '32', '35', '41', '49', '53', '56'],
   Midwest: ['17', '18', '19', '20', '26', '27', '29', '31', '38', '39', '46', '55'],
