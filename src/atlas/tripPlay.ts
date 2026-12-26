@@ -9,7 +9,13 @@ import { useSyncExternalStore } from 'react'
 export type TripPlay = { leg: number; t: number; target?: number; paused?: boolean } | null
 
 /** A tiny external store for one trip's progress, read by its map layer every frame. */
-export type PlayStore = { set: (next: TripPlay) => void; get: () => TripPlay; use: () => TripPlay }
+export type PlayStore = {
+  set: (next: TripPlay) => void
+  get: () => TripPlay
+  use: () => TripPlay
+  /** Just the stop being headed for (null when not playing), so a layer redraws once per stop, not every frame. */
+  useTarget: () => number | null
+}
 
 function playStore(): PlayStore {
   let state: TripPlay = null
@@ -27,6 +33,7 @@ function playStore(): PlayStore {
     },
     get: () => state,
     use: () => useSyncExternalStore(subscribe, () => state),
+    useTarget: () => useSyncExternalStore(subscribe, () => state?.target ?? null),
   }
 }
 

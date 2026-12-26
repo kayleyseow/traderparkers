@@ -1,7 +1,8 @@
 import { memo, useMemo } from 'react'
 import { ATLAS_W as VIEW_W } from './canvas'
 import { ToteMarker, tourHead, useRoutes, useStoreTourPoints } from './overlays/routes'
-import { useStoreGroups, type Cluster } from './overlays/stores'
+import { soloZoom, useStoreGroups, type Cluster } from './overlays/stores'
+import { ATLAS_MAX_ZOOM } from './useZoom'
 import { storeTourPlay } from './tripPlay'
 import { CaptionShell } from './Tour'
 import { SMALL_CAPS, TripPanel, fit, useMilesAt, useTrip, type Caption, type Pt, type TripRoute } from './RoadTrip'
@@ -16,7 +17,8 @@ const DRIVE_MAX_MS = 800
 const HOLD_MS = 30
 const FIRST_HOLD_MS = 900
 // The camera frames the stop and the next several, out to about 90 miles of
-// road, no closer than metro scale (Los Angeles fills about a screen at 20×).
+// road, at metro scale (Los Angeles fills about a screen at 20×) unless the
+// stores need it closer to stand apart.
 const MAX_ZOOM = 22
 const LOOK_STOPS = 8
 const LOOK_UNITS = 30
@@ -32,32 +34,43 @@ const dist = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1])
 /**
  * The every-store tour's camera: it frames the stop it's driving to (and the
  * one it left) plus the next few stops nearby, and only moves when those
- * leave the comfortable middle of the view or the view is zoomed far out
- * from them (after a long jump). So in a metro it sits still at city scale
- * while the stores tick off, and on a long jump it pulls back to show both
- * ends.
+ * leave the comfortable middle of the view, the view is zoomed far out from
+ * them (after a long jump), or they'd still be lumped into a numbered
+ * cluster. So in a metro it settles at a zoom where the stores stand apart
+ * as their own dots, with their towns named, and holds while they tick off;
+ * on a long jump it pulls back to show both ends.
+ *
+ * `solo[i]` is the zoom at which stop i is its own dot on the Stores layer.
  */
-function lookAhead(points: Pt[]): TripRoute['camera'] {
+function lookAhead(points: Pt[], solo: number[]): TripRoute['camera'] {
   return (i, { drive, ms, reserve, view, speed }) => {
-    const win: Pt[] = drive && i > 0 ? [points[i - 1], points[i]] : [points[i]]
+    let ids: number[] = drive && i > 0 ? [i - 1, i] : [i]
     let road = 0
     for (let j = i + 1; j < points.length && j <= i + LOOK_STOPS; j++) {
       road += dist(points[j - 1], points[j])
       if (road > LOOK_UNITS) break
-      win.push(points[j])
+      ids.push(j)
     }
-    const target = fit(win, MAX_ZOOM, reserve)
+    // How close the stops ahead need the map (the one just left is done with);
+    // a hair past the grouping level, so a flight landing a rounding short still splits them.
+    const need = (js: number[]) => Math.min(ATLAS_MAX_ZOOM, Math.max(1, ...js.filter((j) => j >= i).map((j) => solo[j] * 1.02)))
+    const zoom = view ? VIEW_W / view.w : 1
+    // Never pull back within a metro just to re-center; only a wider window does that.
+    const frame = (js: number[]) => fit(js.map((j) => points[j]), Math.min(ATLAS_MAX_ZOOM, Math.max(MAX_ZOOM, need(js), zoom)), reserve)
+    let target = frame(ids)
+    // Too spread out to show these stores apart: look less far ahead, and
+    // at worst let the stop just left go off the edge.
+    while (target.zoom < need(ids) && ids.length > 1) {
+      ids = ids.length > 2 || ids[0] === i ? ids.slice(0, -1) : [i]
+      target = frame(ids)
+    }
     if (view) {
-      const zoom = VIEW_W / view.w
       const free = view.h * (1 - reserve)
-      const inside = win.every(
-        ([x, y]) =>
-          x > view.x + view.w * COMFORT &&
-          x < view.x + view.w * (1 - COMFORT) &&
-          y > view.y + free * COMFORT &&
-          y < view.y + free * (1 - COMFORT),
-      )
-      if (inside && zoom * TOO_FAR_OUT >= target.zoom) return null
+      const inside = ids.every((j) => {
+        const [x, y] = points[j]
+        return x > view.x + view.w * COMFORT && x < view.x + view.w * (1 - COMFORT) && y > view.y + free * COMFORT && y < view.y + free * (1 - COMFORT)
+      })
+      if (inside && zoom * TOO_FAR_OUT >= target.zoom && zoom >= need(ids) / 1.02) return null
     }
     // A long leg is followed over the whole drive; a short one glides.
     return { ...target, ms: Math.max(ms, Math.max(220, GLIDE_MS / speed)) }
@@ -69,6 +82,10 @@ export function useStoreTour(apiRef: React.RefObject<AtlasApi | null>, data: Atl
   const routes = useRoutes()
   const { order, points } = useStoreTourPoints(data)
   const milesAt = useMilesAt(order, points)
+  const solo = useMemo(() => {
+    const z = data ? soloZoom(data) : null
+    return order.map((n) => z?.get(n) ?? 1)
+  }, [data, order])
   const route = useMemo<TripRoute | null>(() => {
     if (points.length < 2 || milesAt.length !== points.length) return null
     const driveMs = (i: number) => Math.min(DRIVE_MAX_MS, DRIVE_BASE_MS + DRIVE_PER_SQRT_MI * Math.sqrt(Math.max(0, milesAt[i] - milesAt[i - 1])))
@@ -80,10 +97,10 @@ export function useStoreTour(apiRef: React.RefObject<AtlasApi | null>, data: Atl
       holdMs: (i) => (i === 0 ? FIRST_HOLD_MS : HOLD_MS),
       // With reduced motion the stores still tick by at the same pace, just without the drawing.
       reducedMs: driveMs,
-      camera: lookAhead(points),
+      camera: lookAhead(points, solo),
       endMaxZoom: 8,
     }
-  }, [points, milesAt])
+  }, [points, milesAt, solo])
   const trip = useTrip(apiRef, route)
   return {
     ...trip,

@@ -34,6 +34,32 @@ export function useStoreGroups(data: AtlasData, scale: number, zoom: number) {
   return useMemo(() => cluster(data, CLUSTER_PX / (scale * level)), [data, scale, level])
 }
 
+const SOLO = new WeakMap<AtlasData, Map<string, number>>()
+/**
+ * The zoom at which each store stands as its own dot on the main map (from
+ * then on, at every deeper grouping level), so a tour can zoom in just far
+ * enough to see it. Stores that never split from a neighbor (two at the same
+ * address) get Infinity.
+ */
+export function soloZoom(data: AtlasData): Map<string, number> {
+  let m = SOLO.get(data)
+  if (m) return m
+  m = new Map()
+  const levels = [1, 2, 4, 8, 16, 32, 64, 128]
+  const alone = levels.map((level) => {
+    const s = new Set<string>()
+    for (const g of cluster(data, CLUSTER_PX / level)) if (g.stores.length === 1) s.add(g.stores[0])
+    return s
+  })
+  for (const n of Object.keys(data.storePoints)) {
+    let z = Infinity
+    for (let i = levels.length - 1; i >= 0 && alone[i].has(n); i--) z = levels[i]
+    m.set(n, z)
+  }
+  SOLO.set(data, m)
+  return m
+}
+
 function Draw({ data, scale, zoom, inset, flyTo, openStore }: DrawContext) {
   const k = scale * zoom
   const groups = useStoreGroups(data, scale, zoom)
