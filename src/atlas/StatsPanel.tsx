@@ -88,6 +88,8 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
           <HBars
             rows={s.states.top.map(([code, n]) => ({ key: code, label: code, value: n }))}
+            xTitle="Trader Joe’s stores"
+            yTitle="State"
             label={`Stores in the ten states with the most: ${s.states.top.map(([c, n]) => `${name(c)} ${n}`).join(', ')}`}
           />
           <p className="text-[0.75rem] opacity-80">Just one store: {andList(s.states.singles.map(name))}.</p>
@@ -99,6 +101,8 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
           <Columns
             values={bins(s.nearest.bins)}
+            xTitle="Miles to the nearest other Trader Joe’s"
+            yTitle="Stores"
             edges={s.nearest.bins.slice(0, -1).map(([, hi]) => String(hi))}
             unit="mi"
             label={`Stores by miles to their nearest neighbor: ${s.nearest.bins.map(([lo, hi, c]) => `${hi === null ? `${lo} or more` : `${lo} to ${hi}`} miles, ${c}`).join('; ')}`}
@@ -151,6 +155,8 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
           <HBars
             rows={['Pacific', 'Mountain', 'Central', 'Eastern'].map((z) => ({ key: z, label: z, value: s.hours.open8ByZone[z] }))}
+            xTitle="Share of stores opening at 8 am"
+            yTitle="Time zone"
             labelW={46}
             format={(v) => `${v}%`}
             label={`Share of stores opening at 8 am, by time zone: ${Object.entries(s.hours.open8ByZone)
@@ -194,6 +200,8 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
           <Columns
             values={bins(s.elevation.bins)}
+            xTitle="Feet above sea level"
+            yTitle="Stores"
             edges={['100', '500', '1k', '2k', '3k', '4k', '5k', '6k']}
             unit="ft"
             label={`Stores by elevation: ${s.elevation.bins.map(([lo, hi, c]) => `${lo === null ? `under ${hi}` : hi === null ? `${lo} or more` : `${lo} to ${hi}`} feet, ${c}`).join('; ')}`}
@@ -213,6 +221,8 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
           <Columns
             values={s.bags.years.map(([, n]) => n)}
+            xTitle="Year released"
+            yTitle="Bags"
             names={s.bags.years.map(([y]) => `’${String(y).slice(2)}`)}
             showValues
             label={`State and city bags released each year: ${s.bags.years.map(([y, n]) => `${y}, ${n}`).join('; ')}`}
@@ -265,6 +275,8 @@ function People({ data, s }: { data: AtlasData; s: AtlasStats }) {
         <div>
           <Lines
             series={[{ points: p.curve, dots: true }]}
+            xTitle="Miles to the nearest Trader Joe’s (log scale)"
+            yTitle="Americans"
             xLog
             xTicks={[1, 5, 25, 250]}
             xUnit="mi"
@@ -278,6 +290,8 @@ function People({ data, s }: { data: AtlasData; s: AtlasStats }) {
         <div>
           <HBars
             rows={[...p.best, ...p.worst].map(([code, v]) => ({ key: code, label: code, value: v }))}
+            xTitle="People within 10 miles of a store"
+            yTitle="State"
             highlight={(code) => p.worst.some(([c]) => c === code)}
             format={(v) => `${Math.round(v)}%`}
             label={`Share of each state’s people within 10 miles of a store. Best served: ${p.best.map(([c, v]) => `${name(c)} ${v}%`).join(', ')}. Least served of the states with a store: ${p.worst
@@ -316,6 +330,8 @@ function Density({ data, s }: { data: AtlasData; s: AtlasStats }) {
         <div>
           <HBars
             rows={d.byArea.map(([code, v]) => ({ key: code, label: code, value: v }))}
+            xTitle="Stores per 10,000 sq mi of land"
+            yTitle="State"
             format={(v) => v.toFixed(1)}
             highlight={(code) => code === 'CA'}
             label={`Stores per 10,000 square miles of land, top ${d.byArea.length} states: ${d.byArea.map(([c, v]) => `${name(c)} ${v}`).join(', ')}`}
@@ -325,6 +341,8 @@ function Density({ data, s }: { data: AtlasData; s: AtlasStats }) {
         <div>
           <HBars
             rows={d.byPeople.map(([code, v]) => ({ key: code, label: code, value: v }))}
+            xTitle="Stores per million people"
+            yTitle="State"
             format={(v) => v.toFixed(1)}
             highlight={(code) => code === 'CA'}
             label={`Stores per million people, top ${d.byPeople.length} states: ${d.byPeople.map(([c, v]) => `${name(c)} ${v}`).join(', ')}`}
@@ -399,6 +417,8 @@ function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
         />
         <Lines
           series={[{ points: g.curve.map(([d, o]) => [d, o]) }, { points: [[0, 0], ...g.curve.map(([d, , r]): [number, number] => [d, r])], ink: true }]}
+            xTitle="Miles to the nearest other store"
+          yTitle="Stores"
           xTicks={[0, 10, 20, 30, 40]}
           xUnit="mi"
           yTicks={[0, 50, 100]}
@@ -432,6 +452,8 @@ function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
         />
         <Lines
           series={[{ points: n.mst.curve, dots: true }]}
+            xTitle="Links longer than this cut (miles, log scale)"
+          yTitle="Clusters left"
           xLog
           xTicks={[2, 10, 50, 200]}
           xUnit="mi"
@@ -466,6 +488,8 @@ function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
         />
         <Lines
           series={[{ points: v.lorenz }]}
+            xTitle="Stores, smallest territory first"
+          yTitle="Share of land"
           diagonal
           xTicks={[0, 50, 100]}
           yTicks={[0, 50, 100]}
@@ -494,6 +518,8 @@ function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
         />
         <Lines
           series={[{ points: L.curve }]}
+            xTitle="People, fewest stores per person first"
+          yTitle="Share of stores"
           diagonal
           xTicks={[0, 50, 100]}
           yTicks={[0, 50, 100]}
@@ -526,6 +552,8 @@ function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
         />
         <Scatter
           points={M.scatter.filter(([c]) => c !== 'DC')}
+            xTitle="A state’s stores per person (vs average)"
+          yTitle="Its neighbors’ average"
           slope={M.I}
           highlight={['CA', 'OR', 'WA', 'MA']}
           label={`Each state’s stores per person (standardized) against its neighbors’ average: ${M.scatter.map(([c, x, y]) => `${c} ${x}, ${y}`).join('; ')}`}
@@ -630,7 +658,15 @@ function RipleyChart({ points }: { points: [number, number][] }) {
   const sy = (v: number) => pad.t + ((yMax - v) / (yMax - yMin || 1)) * (H - pad.t - pad.b)
   const line = points.map(([d, v], i) => `${i ? 'L' : 'M'}${sx(d).toFixed(1)},${sy(v).toFixed(1)}`).join('')
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-sm h-auto" role="img" aria-label={`Clustering by distance: ${points.map(([d, v]) => `${d} miles, ${v}`).join('; ')}`}>
+    // Axis titles: distance along the bottom, how bunched up the left (as in charts.tsx).
+    <svg viewBox={`0 0 ${W + 11} ${H + 11}`} className="w-full max-w-sm h-auto" role="img" aria-label={`Clustering by distance: ${points.map(([d, v]) => `${d} miles, ${v}`).join('; ')}`}>
+      <text x={11 + (pad.l + W - pad.r) / 2} y={H + 9.5} textAnchor="middle" fontSize={7.5} fontStyle="italic" fill="var(--tj-ink)" opacity={0.75}>
+        Distance between stores (log scale)
+      </text>
+      <text transform={`translate(7 ${(pad.t + H - pad.b) / 2}) rotate(-90)`} textAnchor="middle" fontSize={7.5} fontStyle="italic" fill="var(--tj-ink)" opacity={0.75}>
+        Clustering, L(d) − d
+      </text>
+      <g transform="translate(11 0)">
       <line x1={pad.l} x2={W - pad.r} y1={sy(0)} y2={sy(0)} stroke="var(--tj-ink)" strokeOpacity={0.4} strokeDasharray="2 2" />
       <path d={line} fill="none" stroke="var(--tj-red)" strokeWidth={1.6} />
       {points.map(([d, v]) => (
@@ -647,6 +683,7 @@ function RipleyChart({ points }: { points: [number, number][] }) {
       <text x={pad.l - 4} y={sy(0) + 3} textAnchor="end" fontSize={8} fill="var(--tj-ink)" opacity={0.7}>
         0
       </text>
+      </g>
     </svg>
   )
 }

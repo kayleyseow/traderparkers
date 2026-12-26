@@ -2,6 +2,46 @@
 // red marks, ink axis, 8px labels. No chart library.
 
 const LABEL = { fontSize: 8, fill: 'var(--tj-ink)' } as const
+const TITLE = { fontSize: 7.5, fill: 'var(--tj-ink)', fontStyle: 'italic', opacity: 0.75 } as const
+
+/** Axis titles a chart can carry: under it (x) and turned up its left side (y). */
+export type AxisTitles = { xTitle?: string; yTitle?: string }
+
+/**
+ * The svg for a chart of W x H, grown to fit its axis titles: the x title
+ * centered under the plot (from `plotL` to `plotR`), the y title turned up the
+ * left edge, centered on the plot's height (`plotT` to `plotB`).
+ */
+function Frame({
+  W,
+  H,
+  label,
+  xTitle,
+  yTitle,
+  plotL = 0,
+  plotR = W,
+  plotT = 0,
+  plotB = H,
+  children,
+}: AxisTitles & { W: number; H: number; label: string; plotL?: number; plotR?: number; plotT?: number; plotB?: number; children: React.ReactNode }) {
+  const ox = yTitle ? 11 : 0
+  const oy = xTitle ? 11 : 0
+  return (
+    <svg viewBox={`0 0 ${W + ox} ${H + oy}`} className="mt-2 block w-full max-w-sm h-auto" role="img" aria-label={label}>
+      <g transform={`translate(${ox} 0)`}>{children}</g>
+      {xTitle && (
+        <text x={ox + (plotL + plotR) / 2} y={H + oy - 1.5} textAnchor="middle" {...TITLE}>
+          {xTitle}
+        </text>
+      )}
+      {yTitle && (
+        <text transform={`translate(7 ${(plotT + plotB) / 2}) rotate(-90)`} textAnchor="middle" {...TITLE}>
+          {yTitle}
+        </text>
+      )}
+    </svg>
+  )
+}
 
 /** Horizontal bars, one row per item, the value written at the end of each bar. */
 export function HBars({
@@ -10,7 +50,9 @@ export function HBars({
   labelW = 22,
   format = (v: number) => String(v),
   highlight,
-}: {
+  xTitle,
+  yTitle,
+}: AxisTitles & {
   rows: { key: string; label: string; value: number }[]
   label: string
   labelW?: number
@@ -25,7 +67,7 @@ export function HBars({
   // Room after the longest bar for its number.
   const span = W - labelW - 22
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 block w-full max-w-sm h-auto" role="img" aria-label={label}>
+    <Frame W={W} H={H} label={label} xTitle={xTitle} yTitle={yTitle} plotL={labelW} plotR={labelW + span}>
       <line x1={labelW} x2={labelW} y1={0} y2={H} stroke="var(--tj-ink)" strokeWidth={0.8} />
       {rows.map((r, i) => {
         const w = Math.max(0.5, (r.value / max) * span)
@@ -42,7 +84,7 @@ export function HBars({
           </g>
         )
       })}
-    </svg>
+    </Frame>
   )
 }
 
@@ -54,7 +96,9 @@ export function Columns({
   names,
   showValues = false,
   unit = '',
-}: {
+  xTitle,
+  yTitle,
+}: AxisTitles & {
   values: number[]
   label: string
   /** Labels for the boundaries between columns (values.length - 1 of them). */
@@ -73,7 +117,7 @@ export function Columns({
   const base = H - pad.b
   const sy = (v: number) => base - (v / max) * (base - pad.t)
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 block w-full max-w-sm h-auto" role="img" aria-label={label}>
+    <Frame W={W} H={H} label={label} xTitle={xTitle} yTitle={yTitle} plotT={pad.t} plotB={base}>
       {values.map((v, i) => (
         <g key={i}>
           <rect x={pad.l + i * cw + 0.8} y={sy(v)} width={cw - 1.6} height={base - sy(v)} fill="var(--tj-red)" />
@@ -95,7 +139,7 @@ export function Columns({
           {n}
         </text>
       ))}
-    </svg>
+    </Frame>
   )
 }
 
@@ -152,7 +196,9 @@ export function Lines({
   yFormat = (v: number) => String(v),
   yMax,
   diagonal = false,
-}: {
+  xTitle,
+  yTitle,
+}: AxisTitles & {
   series: Series[]
   label: string
   xTicks: number[]
@@ -177,7 +223,7 @@ export function Lines({
   const sy = (y: number) => pad.t + ((y1 - y) / (y1 || 1)) * (H - pad.t - pad.b)
   const path = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join('')
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 block w-full max-w-sm h-auto" role="img" aria-label={label}>
+    <Frame W={W} H={H} label={label} xTitle={xTitle} yTitle={yTitle} plotL={pad.l} plotR={W - pad.r} plotT={pad.t} plotB={sy(0)}>
       <line x1={pad.l} x2={W - pad.r} y1={sy(0)} y2={sy(0)} stroke="var(--tj-ink)" strokeWidth={0.8} />
       <line x1={pad.l} x2={pad.l} y1={pad.t} y2={sy(0)} stroke="var(--tj-ink)" strokeWidth={0.8} />
       {yTicks.map((t) => (
@@ -207,12 +253,19 @@ export function Lines({
           {s.dots && s.points.map(([x, y]) => <circle key={x} cx={sx(x)} cy={sy(y)} r={1.6} fill={s.ink ? 'var(--tj-ink)' : 'var(--tj-red)'} />)}
         </g>
       ))}
-    </svg>
+    </Frame>
   )
 }
 
 /** A Moran scatter: each point a state, its value against its neighbors' average, with the slope (Moran's I) through the middle. */
-export function Scatter({ points, slope, label, highlight }: { points: [string, number, number][]; slope: number; label: string; highlight?: string[] }) {
+export function Scatter({
+  points,
+  slope,
+  label,
+  highlight,
+  xTitle,
+  yTitle,
+}: AxisTitles & { points: [string, number, number][]; slope: number; label: string; highlight?: string[] }) {
   const W = 220
   const H = 120
   const pad = { l: 16, r: 6, t: 6, b: 14 }
@@ -225,7 +278,7 @@ export function Scatter({ points, slope, label, highlight }: { points: [string, 
   const sx = (x: number) => pad.l + ((x - xMin) / (xMax - xMin)) * (W - pad.l - pad.r)
   const sy = (y: number) => pad.t + ((yMax - y) / (yMax - yMin)) * (H - pad.t - pad.b)
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 block w-full max-w-sm h-auto" role="img" aria-label={label}>
+    <Frame W={W} H={H} label={label} xTitle={xTitle} yTitle={yTitle} plotL={pad.l} plotR={W - pad.r} plotT={pad.t} plotB={H - pad.b}>
       <line x1={sx(xMin)} x2={sx(xMax)} y1={sy(0)} y2={sy(0)} stroke="var(--tj-ink)" strokeWidth={0.8} />
       <line x1={sx(0)} x2={sx(0)} y1={sy(yMax)} y2={sy(yMin)} stroke="var(--tj-ink)" strokeWidth={0.8} />
       <line x1={sx(xMin)} y1={sy(slope * xMin)} x2={sx(xMax)} y2={sy(slope * xMax)} stroke="var(--tj-red)" strokeWidth={1.2} strokeDasharray="3 2" />
@@ -239,12 +292,16 @@ export function Scatter({ points, slope, label, highlight }: { points: [string, 
           )}
         </g>
       ))}
-      <text x={W - pad.r} y={sy(0) + 9} textAnchor="end" {...LABEL} opacity={0.7}>
-        state →
-      </text>
-      <text x={sx(0) + 3} y={pad.t + 6} {...LABEL} opacity={0.7}>
-        neighbors ↑
-      </text>
-    </svg>
+      {!xTitle && (
+        <text x={W - pad.r} y={sy(0) + 9} textAnchor="end" {...LABEL} opacity={0.7}>
+          state →
+        </text>
+      )}
+      {!yTitle && (
+        <text x={sx(0) + 3} y={pad.t + 6} {...LABEL} opacity={0.7}>
+          neighbors ↑
+        </text>
+      )}
+    </Frame>
   )
 }
