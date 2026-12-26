@@ -270,8 +270,8 @@ export default function DataMethods({ data }: { data: AtlasData }) {
               </p>
               <p>
                 <strong>People.</strong> Who lives near a store: great-circle miles from each census tract’s center of population to the nearest store, adding up
-                the tracts’ 2020 populations. Biggest cities far from a store: measured from each city’s internal point, or from its nearest populated tract when that
-                point is off in empty land or water. Stores per area use Census land area (no water); stores per person use 2020 populations; DC is shown apart.
+                the tracts’ 2020 populations. Big cities are measured from their downtown point (other towns from the Census’s point for them), moved to the nearest
+                populated tract only if it lands in empty land or water. Stores per area use Census land area (no water); stores per person use 2020 populations; DC is shown apart.
               </p>
               <p>
                 <strong>For map nerds.</strong> G-function: share of stores with a neighbor within d, against complete spatial randomness, 1 − e^(−λπd²), over the
