@@ -83,6 +83,86 @@ export type AtlasStats = {
     east: string
     west: string
   }
+  /** US Census 2020 tract populations against the stores (scripts/build-atlas-population.mjs). */
+  people: {
+    total: number
+    tracts: number
+    within: Record<'5' | '10' | '25' | '50' | '100', number>
+    share: Record<'5' | '10' | '25' | '50' | '100', number>
+    /** [miles, % of Americans within that distance of a store] */
+    curve: [number, number][]
+    best: [string, number][]
+    worst: [string, number][]
+    dc: number
+    farPlaces: { name: string; state: string; pop: number; miles: number; store: string; ll: [number, number]; xy: [number, number] | null }[]
+  }
+  density: {
+    nationalPer10k: number
+    nationalPerM: number
+    byArea: [string, number][]
+    byPeople: [string, number][]
+    lowestPerM: [string, number][]
+    caRank: { area: number; people: number }
+    dc: { stores: number; per10k: number; perM: number; landSqMi: number } | null
+  }
+  nerds: {
+    /** [miles, % of stores with a neighbor that close, % at random] */
+    g: { curve: [number, number, number][]; widest: [number, number, number]; randomMedian: number; median: number; landSqMi: number }
+    mst: {
+      totalMiles: number
+      longest: [string, string, number][]
+      split: [number, number]
+      cuts: { cut: number; count: number; singles: number; top: { stores: number; near: string; states: string[] }[] }[]
+      curve: [number, number][]
+      medianEdge: number
+    }
+    voronoi: {
+      lower48SqMi: number
+      median: number
+      mean: number
+      biggest: { store: string; sqMi: number }
+      smallest: { store: string; sqMi: number }
+      under10: number
+      over10k: number
+      top10Share: number
+      gini: number
+      lorenz: [number, number][]
+    }
+    lorenz: {
+      gini: number
+      curve: [number, number][]
+      lqTop: [string, number][]
+      lqBottom: [string, number][]
+      zeroStates: number
+      lqDC: number | null
+      lowHalf: { people: number; stores: number }
+    }
+    moran: {
+      I: number
+      expected: number
+      p: number
+      perms: number
+      units: number
+      links: number
+      cornerOnly: string[]
+      /** [state, z-score of stores per person, neighbors' average z-score] */
+      scatter: [string, number, number][]
+      noDC: { I: number; p: number }
+    }
+    spread: {
+      standardMiles: number
+      insideShare: number
+      medianRadius: number
+      hullSqMi: number
+      hullLandSqMi: number
+      lower48SqMi: number
+      hullShare: number
+      hullLandShare: number
+      hullStores: number
+      hull: [number, number][]
+      center: [number, number]
+    }
+  }
 }
 
 /** Loads atlas-stats.json the first time the numbers or facts need it. */

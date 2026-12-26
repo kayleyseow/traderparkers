@@ -2,13 +2,13 @@ import type { ReactNode } from 'react'
 import { useGeo } from './useGeo'
 import { hotspotSummary } from './overlays/hotspots'
 import { andList, clock, useAtlasStats, type AtlasStats } from './atlasStats'
-import { Columns, HBars, SHARE_FILLS, ShareBar } from './charts'
+import { Columns, HBars, Lines, SHARE_FILLS, Scatter, ShareBar } from './charts'
 import { SMALL_CAPS } from './Disclosure'
 import type { AtlasData } from './types'
 
 const fmt = (n: number) => n.toLocaleString('en-US')
 
-/** T10: what the store, hours, elevation and bag data add up to, with the clustering numbers folded away for the curious. */
+/** T10: what the store, hours, elevation, bag and Census data add up to, then the spatial statistics for map nerds. */
 export default function StatsPanel({ data }: { data: AtlasData }) {
   const stats = useAtlasStats()
   return (
@@ -17,11 +17,17 @@ export default function StatsPanel({ data }: { data: AtlasData }) {
         By the numbers
       </h3>
       {stats ? <Analysis data={data} s={stats} /> : <p className="mt-2 font-[var(--tj-body)] italic text-xs opacity-70">Counting…</p>}
-      {/* The original By the numbers: how clustered the stores are. Shown, not folded away. */}
-      <div className="mt-5">
-        <Panel title="How clustered are the stores?">
-          <Numbers data={data} />
-        </Panel>
+      {/* For map nerds: the original clustering numbers lead, the other spatial statistics follow. Shown, not folded away. */}
+      <div className="mt-6">
+        <h3 className="text-[var(--tj-red)] text-xl leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
+          For map nerds
+        </h3>
+        <div className="mt-3">
+          <Panel title="How clustered are the stores?">
+            <Numbers data={data} />
+          </Panel>
+        </div>
+        {stats && <Nerds data={data} s={stats} />}
       </div>
     </section>
   )
@@ -233,6 +239,336 @@ function Analysis({ data, s }: { data: AtlasData; s: AtlasStats }) {
           </p>
         </Panel>
       </div>
+
+      <div className="mt-5 grid gap-x-6 gap-y-5 md:grid-cols-2">
+        <People data={data} s={s} />
+        <Density data={data} s={s} />
+      </div>
+    </div>
+  )
+}
+
+const millions = (n: number) => `${(n / 1e6).toFixed(1)} million`
+
+function People({ data, s }: { data: AtlasData; s: AtlasStats }) {
+  const p = s.people
+  const name = (code: string) => data.map.regions.find((r) => r.id === code)?.name ?? code
+  const far = p.farPlaces[0]
+  const farStore = far && data.stores.get(far.store)
+  return (
+    <Panel title="Who lives near one">
+      <p>
+        <strong>{millions(p.within['10'])}</strong> Americans, {Math.round(p.share['10'])}% of everyone, live within 10 miles of a Trader Joe’s. {millions(p.within['5'])} (
+        {Math.round(p.share['5'])}%) live within 5 miles, and {millions(p.within['25'])} ({Math.round(p.share['25'])}%) within 25.
+      </p>
+      <div className="grid gap-x-4 sm:grid-cols-2">
+        <div>
+          <Lines
+            series={[{ points: p.curve, dots: true }]}
+            xLog
+            xTicks={[1, 5, 25, 250]}
+            xUnit="mi"
+            yTicks={[0, 50, 100]}
+            yMax={100}
+            yFormat={(v) => `${v}%`}
+            label={`Share of Americans within a distance of a Trader Joe’s: ${p.curve.map(([d, v]) => `${d} miles, ${v}%`).join('; ')}`}
+          />
+          <p className="text-[0.7rem] opacity-70">Share of Americans within this far of a store</p>
+        </div>
+        <div>
+          <HBars
+            rows={[...p.best, ...p.worst].map(([code, v]) => ({ key: code, label: code, value: v }))}
+            highlight={(code) => p.worst.some(([c]) => c === code)}
+            format={(v) => `${Math.round(v)}%`}
+            label={`Share of each state’s people within 10 miles of a store. Best served: ${p.best.map(([c, v]) => `${name(c)} ${v}%`).join(', ')}. Least served of the states with a store: ${p.worst
+              .map(([c, v]) => `${name(c)} ${v}%`)
+              .join(', ')}`}
+          />
+          <p className="text-[0.7rem] opacity-70">Within 10 miles, best (red) and worst (ink) served</p>
+        </div>
+      </div>
+      <p>
+        Best served is <strong>{name(p.best[0][0])}</strong>: {Math.round(p.best[0][1])}% of its people are within 10 miles of a store, more than {name(p.best[1][0])} (
+        {Math.round(p.best[1][1])}%). Of the states with a store, {name(p.worst[0][0])} is least served, at {Math.round(p.worst[0][1])}%.
+      </p>
+      {far && farStore && (
+        <p className="text-[0.75rem] opacity-80">
+          The biggest city in the lower 48 more than 25 miles from a store is {far.name}, {far.state} ({fmt(far.pop)} people), {far.miles} miles from {farStore.name},{' '}
+          {farStore.state}. Next: {andList(p.farPlaces.slice(1, 4).map((c) => `${c.name}, ${c.state} (${c.miles} mi)`))}.
+        </p>
+      )}
+    </Panel>
+  )
+}
+
+function Density({ data, s }: { data: AtlasData; s: AtlasStats }) {
+  const d = s.density
+  const name = (code: string) => data.map.regions.find((r) => r.id === code)?.name ?? code
+  const beatCA = d.byArea.slice(0, d.caRank.area - 1).map(([c]) => name(c))
+  return (
+    <Panel title="Stores per square mile, and per person">
+      <p>
+        Per square mile, <strong>{name(d.byArea[0][0])}</strong> is the most packed, with {d.byArea[0][1]} stores per 10,000 square miles of land
+        {d.caRank.area > 1 && <>; {andList(beatCA)} all beat California, which comes {ordinal(d.caRank.area)}</>}. Per person, California is{' '}
+        {d.caRank.people === 1 ? 'first' : ordinal(d.caRank.people)}, with {d.byPeople.find(([c]) => c === 'CA')?.[1]} stores per million people.
+      </p>
+      <div className="grid gap-x-4 sm:grid-cols-2">
+        <div>
+          <HBars
+            rows={d.byArea.map(([code, v]) => ({ key: code, label: code, value: v }))}
+            format={(v) => v.toFixed(1)}
+            highlight={(code) => code === 'CA'}
+            label={`Stores per 10,000 square miles of land, top ${d.byArea.length} states: ${d.byArea.map(([c, v]) => `${name(c)} ${v}`).join(', ')}`}
+          />
+          <p className="text-[0.7rem] opacity-70">Per 10,000 sq mi (US: {d.nationalPer10k}); California in ink</p>
+        </div>
+        <div>
+          <HBars
+            rows={d.byPeople.map(([code, v]) => ({ key: code, label: code, value: v }))}
+            format={(v) => v.toFixed(1)}
+            highlight={(code) => code === 'CA'}
+            label={`Stores per million people, top ${d.byPeople.length} states: ${d.byPeople.map(([c, v]) => `${name(c)} ${v}`).join(', ')}`}
+          />
+          <p className="text-[0.7rem] opacity-70">Per million people (US: {d.nationalPerM})</p>
+        </div>
+      </div>
+      {d.dc && (
+        <p className="text-[0.75rem] opacity-80">
+          DC is left off both charts: its {d.dc.stores} stores in {d.dc.landSqMi} square miles come to {fmt(d.dc.per10k)} per 10,000 square miles, and {d.dc.perM} per
+          million people, ahead of every state on both. Fewest per person: {andList(d.lowestPerM.map(([c, v]) => `${name(c)} (${v})`))}.
+        </p>
+      )}
+    </Panel>
+  )
+}
+
+const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th')}`
+
+function Dl({ rows }: { rows: [ReactNode, ReactNode][] }) {
+  return (
+    <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5 text-[0.75rem] max-w-sm">
+      {rows.map(([t, d], i) => (
+        <div key={i} className="contents">
+          <dt className="opacity-75">{t}</dt>
+          <dd className="text-right tabular-nums">{d}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function Method({ children }: { children: ReactNode }) {
+  return <p className="mt-1 text-[0.7rem] italic opacity-70">{children}</p>
+}
+
+function Nerds({ data, s }: { data: AtlasData; s: AtlasStats }) {
+  const n = s.nerds
+  const store = (id: string) => data.stores.get(id)
+  const place = (id: string) => {
+    const st = store(id)
+    return st ? `${st.city}, ${st.state}` : `store #${id}`
+  }
+  const name = (code: string) => data.map.regions.find((r) => r.id === code)?.name ?? code
+  const g = n.g
+  const at = (d: number) => g.curve.find(([x]) => x === d)
+  const [gap0] = n.mst.longest
+  const cut25 = n.mst.cuts.find((c) => c.cut === 25)
+  const cut50 = n.mst.cuts.find((c) => c.cut === 50)
+  const corridor = cut50?.top.find((c) => c.states.length > 3)
+  const v = n.voronoi
+  const big = store(v.biggest.store)
+  const small = store(v.smallest.store)
+  const caSqMi = 163_695
+  const L = n.lorenz
+  const M = n.moran
+  const sp = n.spread
+  const lower48 = data.map.regions.filter((r) => r.id !== 'AK' && r.id !== 'HI')
+  return (
+    <div className="mt-5 grid gap-x-6 gap-y-5 md:grid-cols-2">
+      <Panel title="How near is the nearest store?">
+        <p>
+          <strong>Far nearer than chance.</strong> {at(10)?.[1]}% of stores have another within 10 miles; scattered at random over the lower 48, only {at(10)?.[2]}% would.
+        </p>
+        <Dl
+          rows={[
+            ['Median gap to the next store', `${g.median} mi`],
+            ['…if the stores were random', `${g.randomMedian} mi`],
+            ['Neighbor within 5 mi', `${at(5)?.[1]}% vs ${at(5)?.[2]}%`],
+            [`Widest gap, at ${g.widest[0]} mi`, `${g.widest[1]}% vs ${g.widest[2]}%`],
+          ]}
+        />
+        <Lines
+          series={[{ points: g.curve.map(([d, o]) => [d, o]) }, { points: [[0, 0], ...g.curve.map(([d, , r]): [number, number] => [d, r])], ink: true }]}
+          xTicks={[0, 10, 20, 30, 40]}
+          xUnit="mi"
+          yTicks={[0, 50, 100]}
+          yMax={100}
+          yFormat={(t) => `${t}%`}
+          label={`Share of stores with another store within a distance, actual against random: ${g.curve.map(([d, o, r]) => `${d} miles, ${o}% against ${r}%`).join('; ')}`}
+        />
+        <Method>
+          The nearest-neighbor G-function: the red line is the share of stores whose nearest store is within d miles; the dashed line is complete spatial randomness,
+          1 − e^(−λπd²), with the same {s.stores} stores over the lower 48’s {fmt(g.landSqMi)} square miles of land.
+        </Method>
+      </Panel>
+
+      <Panel title="The shortest network joining them">
+        {cut25 && (
+          <p>
+            <strong>
+              At 25 miles the stores fall into {cut25.count} separate clusters
+            </strong>
+            ; the biggest is around {cut25.top[0].near.split(',')[0]}, with {cut25.top[0].stores} stores, then {cut25.top[1].near.split(',')[0]} ({cut25.top[1].stores}) and{' '}
+            {cut25.top[2].near.split(',')[0]} ({cut25.top[2].stores}).
+          </p>
+        )}
+        <Dl
+          rows={[
+            ['Total length of the network', `${fmt(n.mst.totalMiles)} mi`],
+            ['Median link', `${n.mst.medianEdge} mi`],
+            [`Longest link: ${place(gap0[0])} to ${place(gap0[1])}`, `${gap0[2]} mi`],
+            ['Clusters, cutting links over 10 / 25 / 50 mi', n.mst.cuts.map((c) => c.count).join(' / ')],
+          ]}
+        />
+        <Lines
+          series={[{ points: n.mst.curve, dots: true }]}
+          xLog
+          xTicks={[2, 10, 50, 200]}
+          xUnit="mi"
+          yTicks={[0, 300, 600]}
+          label={`Clusters left after cutting every link longer than a distance: ${n.mst.curve.map(([d, c]) => `${d} miles, ${c}`).join('; ')}`}
+        />
+        <p className="text-[0.75rem]">
+          That longest link is the line between East and West: cut it and the network splits into {n.mst.split[1]} stores on one side, {n.mst.split[0]} on the other.
+          {corridor && ` At 50 miles the Northeast corridor joins up: ${corridor.stores} stores in ${corridor.states.length} states.`}
+        </p>
+        <Method>
+          A minimum spanning tree (Prim’s algorithm) over great-circle miles: the shortest set of links that joins every store. Cutting its links longer than d gives
+          single-linkage clusters; the chart counts them, lone stores included.
+        </Method>
+      </Panel>
+
+      <Panel title="How big is each store’s territory?">
+        <p>
+          <strong>Very unequal.</strong> The typical store is the nearest for {fmt(v.median)} square miles, but{' '}
+          {big ? `${big.name}, ${big.state}` : 'the biggest'} is the nearest for {fmt(v.biggest.sqMi)}
+          {v.biggest.sqMi > caSqMi && ', more than all of California'}.
+        </p>
+        <Dl
+          rows={[
+            ['Median territory', `${fmt(v.median)} sq mi`],
+            ['Average territory', `${fmt(v.mean)} sq mi`],
+            [`Smallest: ${small ? `${small.name}, ${small.state}` : 'one store'}`, `${v.smallest.sqMi} sq mi`],
+            ['Over 10,000 sq mi', `${v.over10k} stores`],
+            ['Land in the biggest tenth', `${v.top10Share}%`],
+            ['Gini coefficient', v.gini.toFixed(2)],
+          ]}
+        />
+        <Lines
+          series={[{ points: v.lorenz }]}
+          diagonal
+          xTicks={[0, 50, 100]}
+          yTicks={[0, 50, 100]}
+          yMax={100}
+          xUnit="% of stores"
+          yFormat={(t) => `${t}%`}
+          label={`Lorenz curve of territory sizes, smallest first: ${v.lorenz.map(([x, y]) => `${x}% of stores hold ${y}% of the land`).join('; ')}`}
+        />
+        <Method>
+          Each store’s Voronoi cell on the equal-area map, clipped to the lower 48’s {fmt(v.lower48SqMi)} square miles. A grocery store and its wine shop at the same spot share
+          one cell. The Lorenz curve stacks territories smallest first; the dashed line is every store getting the same.
+        </Method>
+      </Panel>
+
+      <Panel title="Stores against people">
+        <p>
+          <strong>Spread unevenly.</strong> The {L.lowHalf.people}% of Americans in the states with the fewest stores per person get {L.lowHalf.stores}% of the stores.
+        </p>
+        <Dl
+          rows={[
+            ['Gini coefficient, by state', L.gini.toFixed(2)],
+            ...L.lqTop.slice(0, 3).map(([c, q]): [ReactNode, ReactNode] => [`${name(c)}`, `${q}× the US rate`]),
+            ...L.lqBottom.slice(0, 2).map(([c, q]): [ReactNode, ReactNode] => [`${name(c)}`, `${q}×`]),
+            ['States with none', `${L.zeroStates}`],
+          ]}
+        />
+        <Lines
+          series={[{ points: L.curve }]}
+          diagonal
+          xTicks={[0, 50, 100]}
+          yTicks={[0, 50, 100]}
+          yMax={100}
+          xUnit="% of people"
+          yFormat={(t) => `${t}%`}
+          label={`Lorenz curve of stores against people, states with the fewest stores per person first: ${L.curve
+            .filter((_, i) => i % 5 === 0 || i === L.curve.length - 1)
+            .map(([x, y]) => `${x}% of people, ${y}% of stores`)
+            .join('; ')}`}
+        />
+        <Method>
+          States (and DC) ordered by stores per person, with Census 2020 populations; on the dashed line every person would have the same share of stores. The
+          multiples are location quotients: a state’s stores per person over the national {s.density.nationalPerM} per million{L.lqDC ? ` (DC: ${L.lqDC}×)` : ''}.
+        </Method>
+      </Panel>
+
+      <Panel title="Do neighboring states look alike?">
+        <p>
+          <strong>Yes.</strong> A state’s stores per person tend to match its neighbors’: the well-served West Coast sits together, and so do the states with none.
+        </p>
+        <Dl
+          rows={[
+            ["Moran’s I", M.I.toFixed(2)],
+            ['…expected at random', M.expected.toFixed(2)],
+            [`p (${fmt(M.perms)} shuffles)`, M.p < 0.001 ? '< 0.001' : M.p.toFixed(3)],
+            ['Without DC', `I ${M.noDC.I.toFixed(2)}, p ${M.noDC.p < 0.001 ? '< 0.001' : M.noDC.p.toFixed(3)}`],
+            ['Neighboring pairs', `${M.links}`],
+          ]}
+        />
+        <Scatter
+          points={M.scatter.filter(([c]) => c !== 'DC')}
+          slope={M.I}
+          highlight={['CA', 'OR', 'WA', 'MA']}
+          label={`Each state’s stores per person (standardized) against its neighbors’ average: ${M.scatter.map(([c, x, y]) => `${c} ${x}, ${y}`).join('; ')}`}
+        />
+        <Method>
+          Global Moran’s I of stores per million people over the lower 48 and DC, with queen contiguity (sharing a border or a corner, like the Four Corners) from the
+          Census state shapes, rows standardized. The p-value counts how often shuffling the values among the states gives an I as high. DC is off the chart (z ={' '}
+          {M.scatter.find(([c]) => c === 'DC')?.[1]}); the states with no store make the column of dots on the left.
+        </Method>
+      </Panel>
+
+      <Panel title="How spread out are they?">
+        <p>
+          <strong>Out to the edges, and thin in the middle.</strong> The outline around every store takes in {sp.hullShare}% of the lower 48, yet half the stores are more than{' '}
+          {fmt(sp.medianRadius)} miles from their center of gravity.
+        </p>
+        <Dl
+          rows={[
+            ['Standard distance', `${fmt(sp.standardMiles)} mi`],
+            ['Stores within it', `${sp.insideShare}%`],
+            ['Convex hull (land)', `${fmt(sp.hullLandSqMi)} sq mi`],
+            ['Share of the lower 48', `${sp.hullShare}%`],
+            ['Stores on the hull', `${sp.hullStores}`],
+          ]}
+        />
+        <svg
+          viewBox="40 20 900 560"
+          className="mt-2 block w-full max-w-sm h-auto"
+          role="img"
+          aria-label={`The convex hull around every store, ${fmt(sp.hullLandSqMi)} square miles of land, ${sp.hullShare}% of the lower 48, with a circle one standard distance (${fmt(sp.standardMiles)} miles) around the center of gravity`}
+        >
+          {lower48.map((r) => (
+            <path key={r.id} d={r.d} fill="var(--tj-ink)" fillOpacity={0.06} stroke="var(--tj-ink)" strokeOpacity={0.3} strokeWidth={1} />
+          ))}
+          <circle cx={sp.center[0]} cy={sp.center[1]} r={sp.standardMiles / 3.045} fill="none" stroke="var(--tj-ink)" strokeOpacity={0.7} strokeWidth={2} strokeDasharray="8 6" />
+          <path d={`M${sp.hull.map(([x, y]) => `${x},${y}`).join('L')}Z`} fill="var(--tj-red)" fillOpacity={0.1} stroke="var(--tj-red)" strokeWidth={3} />
+          <circle cx={sp.center[0]} cy={sp.center[1]} r={7} fill="var(--tj-red)" />
+        </svg>
+        <Method>
+          Standard distance is the root-mean-square great-circle distance from the stores’ mean center; the dashed ring draws it (roughly, on the map). The red outline is the
+          convex hull, measured on the equal-area map and clipped to land.
+        </Method>
+      </Panel>
     </div>
   )
 }

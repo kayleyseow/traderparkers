@@ -135,3 +135,116 @@ export function ShareBar({ parts, label }: { parts: { key: string; label: string
     </svg>
   )
 }
+
+type Series = { points: [number, number][]; ink?: boolean; dots?: boolean }
+
+/**
+ * Lines on shared axes, in RipleyChart's style: the first series in red, an
+ * `ink` series dashed in ink (chance, or perfect equality). Log x on request.
+ */
+export function Lines({
+  series,
+  label,
+  xTicks,
+  yTicks,
+  xLog = false,
+  xUnit = '',
+  yFormat = (v: number) => String(v),
+  yMax,
+  diagonal = false,
+}: {
+  series: Series[]
+  label: string
+  xTicks: number[]
+  yTicks: number[]
+  xLog?: boolean
+  /** Written after the last x tick, e.g. "mi". */
+  xUnit?: string
+  yFormat?: (v: number) => string
+  yMax?: number
+  /** A dashed ink line from corner to corner (the line of equality). */
+  diagonal?: boolean
+}) {
+  const W = 220
+  const H = 92
+  const pad = { l: 24, r: 8, t: 6, b: 16 }
+  const fx = (x: number) => (xLog ? Math.log10(x) : x)
+  const all = series.flatMap((s) => s.points)
+  const x0 = Math.min(...all.map(([x]) => fx(x)), ...xTicks.map(fx))
+  const x1 = Math.max(...all.map(([x]) => fx(x)), ...xTicks.map(fx))
+  const y1 = yMax ?? Math.max(...all.map(([, y]) => y), ...yTicks)
+  const sx = (x: number) => pad.l + ((fx(x) - x0) / (x1 - x0 || 1)) * (W - pad.l - pad.r)
+  const sy = (y: number) => pad.t + ((y1 - y) / (y1 || 1)) * (H - pad.t - pad.b)
+  const path = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join('')
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 block w-full max-w-sm h-auto" role="img" aria-label={label}>
+      <line x1={pad.l} x2={W - pad.r} y1={sy(0)} y2={sy(0)} stroke="var(--tj-ink)" strokeWidth={0.8} />
+      <line x1={pad.l} x2={pad.l} y1={pad.t} y2={sy(0)} stroke="var(--tj-ink)" strokeWidth={0.8} />
+      {yTicks.map((t) => (
+        <g key={t}>
+          {t > 0 && <line x1={pad.l} x2={W - pad.r} y1={sy(t)} y2={sy(t)} stroke="var(--tj-ink)" strokeOpacity={0.15} />}
+          <text x={pad.l - 3} y={sy(t) + 3} textAnchor="end" {...LABEL} opacity={0.7}>
+            {yFormat(t)}
+          </text>
+        </g>
+      ))}
+      {xTicks.map((t, i) => (
+        <text key={t} x={sx(t)} y={H - 4} textAnchor={i === 0 ? 'start' : i === xTicks.length - 1 ? 'end' : 'middle'} {...LABEL} opacity={0.7}>
+          {i === xTicks.length - 1 && xUnit ? `${t} ${xUnit}` : t}
+        </text>
+      ))}
+      {diagonal && <line x1={sx(x0)} y1={sy(0)} x2={sx(xTicks[xTicks.length - 1])} y2={sy(y1)} stroke="var(--tj-ink)" strokeOpacity={0.6} strokeDasharray="3 2" />}
+      {series.map((s, i) => (
+        <g key={i}>
+          <path
+            d={path(s.points)}
+            fill="none"
+            stroke={s.ink ? 'var(--tj-ink)' : 'var(--tj-red)'}
+            strokeOpacity={s.ink ? 0.7 : 1}
+            strokeWidth={s.ink ? 1.1 : 1.6}
+            strokeDasharray={s.ink ? '3 2' : undefined}
+          />
+          {s.dots && s.points.map(([x, y]) => <circle key={x} cx={sx(x)} cy={sy(y)} r={1.6} fill={s.ink ? 'var(--tj-ink)' : 'var(--tj-red)'} />)}
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+/** A Moran scatter: each point a state, its value against its neighbors' average, with the slope (Moran's I) through the middle. */
+export function Scatter({ points, slope, label, highlight }: { points: [string, number, number][]; slope: number; label: string; highlight?: string[] }) {
+  const W = 220
+  const H = 120
+  const pad = { l: 16, r: 6, t: 6, b: 14 }
+  const xs = points.map(([, x]) => x)
+  const ys = points.map(([, , y]) => y)
+  const xMin = Math.min(-1.5, ...xs)
+  const xMax = Math.max(1.5, ...xs)
+  const yMin = Math.min(-1.5, ...ys)
+  const yMax = Math.max(1.5, ...ys)
+  const sx = (x: number) => pad.l + ((x - xMin) / (xMax - xMin)) * (W - pad.l - pad.r)
+  const sy = (y: number) => pad.t + ((yMax - y) / (yMax - yMin)) * (H - pad.t - pad.b)
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 block w-full max-w-sm h-auto" role="img" aria-label={label}>
+      <line x1={sx(xMin)} x2={sx(xMax)} y1={sy(0)} y2={sy(0)} stroke="var(--tj-ink)" strokeWidth={0.8} />
+      <line x1={sx(0)} x2={sx(0)} y1={sy(yMax)} y2={sy(yMin)} stroke="var(--tj-ink)" strokeWidth={0.8} />
+      <line x1={sx(xMin)} y1={sy(slope * xMin)} x2={sx(xMax)} y2={sy(slope * xMax)} stroke="var(--tj-red)" strokeWidth={1.2} strokeDasharray="3 2" />
+      {points.map(([st, x, y]) => (
+        <g key={st}>
+          <circle cx={sx(x)} cy={sy(y)} r={1.8} fill={highlight?.includes(st) ? 'var(--tj-red)' : 'var(--tj-ink)'} fillOpacity={highlight?.includes(st) ? 1 : 0.55} />
+          {highlight?.includes(st) && (
+            <text x={sx(x) + (x > xMax - 1 ? -3 : 3)} y={sy(y) - 2.5} textAnchor={x > xMax - 1 ? 'end' : 'start'} {...LABEL}>
+              {st}
+            </text>
+          )}
+        </g>
+      ))}
+      <text x={W - pad.r} y={sy(0) + 9} textAnchor="end" {...LABEL} opacity={0.7}>
+        state →
+      </text>
+      <text x={sx(0) + 3} y={pad.t + 6} {...LABEL} opacity={0.7}>
+        neighbors ↑
+      </text>
+    </svg>
+  )
+}

@@ -169,6 +169,35 @@ export default function Facts({ data, apiRef, onLayer }: { data: AtlasData; apiR
       const zones = Object.fromEntries(stats.zones)
       if (zones.Pacific > zones.Eastern)
         out.push({ text: `More Trader Joe’s run on Pacific time (${zones.Pacific}) than on Eastern (${zones.Eastern}).` })
+      // From the Census 2020 tract populations and the network joining every store.
+      const near = stats.people
+      out.push({
+        text: `${(near.within['10'] / 1e6).toFixed(1)} million Americans, ${Math.round(near.share['10'])}% of everyone, live within 10 miles of a Trader Joe’s.`,
+        at: [487.5, 305],
+        zoom: 1,
+        layer: 'contours',
+      })
+      const [bestCode, bestShare] = near.best[0]
+      const bestState = data.map.regions.find((r) => r.id === bestCode)
+      if (bestState && near.best[1])
+        out.push({
+          text: `The best-served state is ${bestState.name}: ${Math.round(bestShare)}% of its people live within 10 miles of a Trader Joe’s, more than ${regionName(near.best[1][0])} (${Math.round(near.best[1][1])}%).`,
+          at: bestState.centroid,
+          zoom: 2.5,
+          layer: 'territories',
+        })
+      const [ga, gb, gMiles] = stats.nerds.mst.longest[0]
+      const sa = store(ga)
+      const sb = store(gb)
+      const pa = pt(ga)
+      const pb = pt(gb)
+      if (sa && sb && pa && pb)
+        out.push({
+          text: `The longest link in the shortest network joining every store runs ${gMiles} miles from ${sa.city}, ${sa.state} to ${sb.city}, ${sb.state}: the gap between the Trader Joe’s East and West.`,
+          at: [(pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2],
+          zoom: 2.5,
+          layer: 'territories',
+        })
       const c = stats.spread.center
       out.push({
         text: `The center of gravity of all ${stats.stores} stores is in ${regionName(c.state) ?? 'the middle of the country'}, about ${c.miles} miles ${c.direction} of ${c.city}.`,

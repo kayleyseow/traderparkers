@@ -196,6 +196,10 @@ export default function DataMethods({ data }: { data: AtlasData }) {
               National Transportation Atlas Database (Bureau of Transportation Statistics); county and state lines and the Census regions from the US Census
               Bureau. All public domain. Day and night is worked out from the sun’s position at this moment.
             </p>
+            <p className="max-w-3xl mt-1.5">
+              People and land: the US Census Bureau’s 2020 Census, through its centers of population for all 84,414 census tracts in the 50 states and DC, the 2020
+              Gazetteer files (tract land areas and city locations) and the April 2020 population base for cities. Public domain.
+            </p>
           </Disclosure>
           <Disclosure title="Methods">
             <div className="space-y-1.5 max-w-3xl">
@@ -211,6 +215,18 @@ export default function DataMethods({ data }: { data: AtlasData }) {
                 <strong>Numbers.</strong> Clustering: Clark-Evans nearest-neighbor ratio and Ripley’s L, no edge correction. Tours: nearest-neighbor routes
                 improved with 2-opt and Or-opt. Interstate distances are measured on the map (about 3 miles per map unit), so they’re approximate; hours count
                 only stores with posted hours.
+              </p>
+              <p>
+                <strong>People.</strong> Who lives near a store: great-circle miles from each census tract’s center of population to the nearest store, adding up
+                the tracts’ 2020 populations. Biggest cities far from a store: measured from each city’s internal point, or from its nearest populated tract when that
+                point is off in empty land or water. Stores per area use Census land area (no water); stores per person use 2020 populations; DC is shown apart.
+              </p>
+              <p>
+                <strong>For map nerds.</strong> G-function: share of stores with a neighbor within d, against complete spatial randomness, 1 − e^(−λπd²), over the
+                lower 48’s land. Network: minimum spanning tree (Prim’s), cut at 10, 25 and 50 miles for single-linkage clusters. Territories: Voronoi cells on the
+                equal-area map clipped exactly to the lower 48, with a Gini coefficient of their areas. Stores against people: Lorenz curve and Gini by state, and
+                location quotients. Neighbors: global Moran’s I of stores per person, queen contiguity, 9,999 random permutations. Spread: standard distance around
+                the mean center, and the convex hull’s land area on the equal-area map.
               </p>
             </div>
           </Disclosure>
