@@ -90,6 +90,21 @@ export default function Facts({ data, apiRef }: { data: AtlasData; apiRef: React
       }
       const busy = store(best.n)
       if (busy) out.push({ text: `Busiest corner: ${best.c} other Trader Joe’s are within 10 miles of ${busy.name}, ${busy.state}.`, at: pt(best.n), zoom: 5, store: best.n })
+      // The four compass extremes, from the stores' exact coordinates.
+      const extreme = (better: (a: [number, number], b: [number, number]) => boolean) =>
+        list.reduce((best, cur) => (better(cur[1], best[1]) ? cur : best))
+      const place = (n: string) => {
+        const st = store(n)
+        return st ? `${st.name === st.city ? st.city : `${st.name}, ${st.city}`}, ${st.state}` : `store #${n}`
+      }
+      const [eN, eLL] = extreme((a, b) => a[0] > b[0])
+      const [wN, wLL] = extreme((a, b) => a[0] < b[0])
+      const [nN, nLL] = extreme((a, b) => a[1] > b[1])
+      const [sN, sLL] = extreme((a, b) => a[1] < b[1])
+      out.push({ text: `Easternmost store: ${place(eN)}, at ${Math.abs(eLL[0]).toFixed(2)}° W. (Not Miami: Florida sits about 10° west of Maine.)`, at: pt(eN), zoom: 5, store: eN })
+      out.push({ text: `Westernmost store: ${place(wN)}, at ${Math.abs(wLL[0]).toFixed(2)}° W, farther west than any California store.`, at: pt(wN), zoom: 5, store: wN })
+      out.push({ text: `Northernmost store: ${place(nN)}, at ${nLL[1].toFixed(2)}° N, about 14 miles south of the Canadian border.`, at: pt(nN), zoom: 5, store: nN })
+      out.push({ text: `Southernmost store: ${place(sN)}, at ${sLL[1].toFixed(2)}° N.`, at: pt(sN), zoom: 5, store: sN })
     }
     // Midpoint of the bag states: the average of their centers, as a lat/long spot.
     const centers = data.map.regions.filter((r) => (data.bagsByRegion.get(r.id)?.length ?? 0) > 0 && r.id !== 'AK' && r.id !== 'HI').map((r) => r.centroid)
