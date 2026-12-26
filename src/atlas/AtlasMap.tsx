@@ -33,6 +33,7 @@ export default function AtlasMap({
   apiRef,
   lensOpen = false,
   onLens,
+  hideLocator = false,
   children,
 }: {
   data: AtlasData
@@ -53,6 +54,8 @@ export default function AtlasMap({
   /** Whether the Northeast close-up is up. */
   lensOpen?: boolean
   onLens?: (open: boolean) => void
+  /** Hide the corner locator (the road trip's bottom band covers that corner). */
+  hideLocator?: boolean
   children?: ReactNode
 }) {
   const navigate = useNavigate()
@@ -429,7 +432,7 @@ export default function AtlasMap({
         </g>
       </svg>
       </div>
-      <Locator map={data.map} view={z.view} onGo={(x, y) => z.flyTo(x, y, zoom, 600)} />
+      {!hideLocator && <Locator map={data.map} view={z.view} onGo={(x, y) => z.flyTo(x, y, zoom, 600)} />}
       </div>
 
       {(() => {

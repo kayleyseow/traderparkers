@@ -8,7 +8,7 @@ import StatsPanel from '../atlas/StatsPanel'
 import Facts from '../atlas/Facts'
 import DataMethods from '../atlas/DataMethods'
 import { TourCaption, useTour } from '../atlas/Tour'
-import { RoadTripCaption, useRoadTrip } from '../atlas/RoadTrip'
+import { RoadTripPanel, useRoadTrip } from '../atlas/RoadTrip'
 import { DEFAULT_OVERLAYS, OVERLAYS, VIEWS } from '../atlas/layers'
 import { useAtlasData } from '../atlas/useAtlasData'
 import { useAtlasUrl } from '../atlas/useAtlasUrl'
@@ -161,19 +161,19 @@ export default function MapPage() {
                   apiRef={apiRef}
                   lensOpen={url.lens}
                   onLens={url.setLens}
+                  hideLocator={trip.active}
                   onHover={(pt) => {
                     const el = readoutRef.current
                     if (!el) return
                     const ll = pt && toLngLat(pt.x, pt.y)
                     el.textContent = ll ? formatLngLat(ll) : ''
                   }}
-                />
+                >
+                  {trip.active && <RoadTripPanel data={data} trip={trip} />}
+                </AtlasMap>
               ) : null}
               {tour.running && tour.at !== null && tour.stops[tour.at] && (
                 <TourCaption stop={tour.stops[tour.at]} index={tour.at} total={tour.stops.length} onStop={tour.stop} />
-              )}
-              {data && trip.trip && trip.caption && (
-                <RoadTripCaption data={data} trip={trip.trip} milesAt={trip.milesAt} caption={trip.caption} onStop={trip.stop} />
               )}
               {data && (
                 <ToolsBar

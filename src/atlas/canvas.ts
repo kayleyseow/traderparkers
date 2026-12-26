@@ -8,10 +8,18 @@ export const ATLAS_W = 975
 export const ATLAS_H = 610
 export const ATLAS_FULL: View = { x: 0, y: 0, w: ATLAS_W, h: ATLAS_H }
 
+// Extra room the view may scroll past the map's bottom edge, as a fraction of
+// the view's height. Normally 0; the road trip raises it so a stop on the Gulf
+// coast can sit above the trip's card instead of under it.
+let bottomSlack = 0
+export const setBottomSlack = (f: number) => {
+  bottomSlack = Math.max(0, f)
+}
+
 export function clampAtlas(v: View, maxZoom: number): View {
   const w = Math.min(ATLAS_W, Math.max(ATLAS_W / maxZoom, v.w))
   const h = (w * ATLAS_H) / ATLAS_W
-  return { w, h, x: Math.min(ATLAS_W - w, Math.max(0, v.x)), y: Math.min(ATLAS_H - h, Math.max(0, v.y)) }
+  return { w, h, x: Math.min(ATLAS_W - w, Math.max(0, v.x)), y: Math.min(ATLAS_H - h + h * bottomSlack, Math.max(0, v.y)) }
 }
 
 // The Northeast close-up: the same crop as the Pantry map's, magnified into a

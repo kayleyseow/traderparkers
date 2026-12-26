@@ -96,14 +96,14 @@ export function useEndOnInteraction(active: boolean, end: () => void) {
  * The card a guided mode talks through: over the map's lower-left corner,
  * or under the map on phones, where it would cover most of it.
  */
-export function CaptionShell({ children, label }: { children: React.ReactNode; label?: string }) {
+export function CaptionShell({ children, label, inline = false }: { children: React.ReactNode; label?: string; inline?: boolean }) {
   return (
     <div
       data-tour-ui
       role="status"
       aria-live="polite"
       aria-label={label}
-      className="relative mt-2 w-full sm:absolute sm:mt-0 sm:left-2 sm:bottom-12 z-20 sm:w-[min(22rem,calc(100%-1rem))] border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] p-3"
+      className={`${inline ? 'w-full sm:w-[min(22rem,100%)]' : 'relative mt-2 w-full sm:absolute sm:mt-0 sm:left-2 sm:bottom-12 z-20 sm:w-[min(22rem,calc(100%-1rem))]'} border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] p-3`}
     >
       {children}
     </div>
