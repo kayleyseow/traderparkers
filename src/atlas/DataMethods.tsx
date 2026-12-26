@@ -191,6 +191,11 @@ export default function DataMethods({ data }: { data: AtlasData }) {
               Interstates from Natural Earth (public domain, naturalearthdata.com); bags from this site’s Encyclopedia. The map is drawn from the US Census state
               shapes.
             </p>
+            <p className="max-w-3xl mt-1.5">
+              Shaded relief, Canada, Mexico and the Great Lakes from Natural Earth; time zones and Amtrak routes from the US Department of Transportation’s
+              National Transportation Atlas Database (Bureau of Transportation Statistics); county and state lines and the Census regions from the US Census
+              Bureau. All public domain. Day and night is worked out from the sun’s position at this moment.
+            </p>
           </Disclosure>
           <Disclosure title="Methods">
             <div className="space-y-1.5 max-w-3xl">
