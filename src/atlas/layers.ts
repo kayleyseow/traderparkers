@@ -4,6 +4,7 @@ import { rarityView } from './views/rarity'
 import { storesBagsView } from './views/storesBags'
 import { yearsView } from './views/years'
 import { colorsView } from './views/colors'
+import { plainView } from './views/plain'
 import { stickersOverlay } from './overlays/stickers'
 import { cityRingsOverlay } from './overlays/cityRings'
 import { landmarksOverlay } from './overlays/landmarks'
@@ -20,7 +21,7 @@ import { allStoresTourOverlay, bagTripOverlay } from './overlays/routes'
 import type { AtlasOverlay, AtlasView } from './types'
 
 /** Every view, in the order the Map Key lists them. The first is the default. */
-export const VIEWS: AtlasView[] = [bagsView, yearsView, colorsView, storesView, storesBagsView, rarityView]
+export const VIEWS: AtlasView[] = [bagsView, plainView, yearsView, colorsView, storesView, storesBagsView, rarityView]
 
 /** Every overlay, in the order the Map Key lists them (within their group). Drawn in `z` order. */
 export const OVERLAYS: AtlasOverlay[] = [

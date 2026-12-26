@@ -17,7 +17,6 @@ export const colorsView: AtlasView = {
     const bag = currentBag(r, d)
     return (bag && d.bagColors[bag.id]) || NOBAG.fill
   },
-  interactive: (r, d) => Boolean(currentBag(r, d)),
   describe: (r, d) => {
     const bag = currentBag(r, d)
     return bag ? `the main color of the ${bag.name} bag` : 'no bag yet'

@@ -25,7 +25,6 @@ export const rarityView: AtlasView = {
   id: 'rarity',
   label: 'Rarity',
   fill: (r, d) => (bagCount(r.id, d) ? RAMP[binOf(storesPerBag(r.id, d), UPPERS)] : NOBAG.fill),
-  interactive: (r, d) => bagCount(r.id, d) > 0,
   describe: (r, d) => {
     const bags = bagCount(r.id, d)
     if (!bags) return 'no bag yet'

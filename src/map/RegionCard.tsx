@@ -26,8 +26,11 @@ export function RegionCard({
   pinned,
   focusFirst,
   catalog = false,
+  note,
 }: {
   catalog?: boolean
+  /** A short line under the state's name (the atlas shows its store count). */
+  note?: string
   focusFirst: boolean
   region: MapRegion
   list: RegionBag[]
@@ -66,9 +69,10 @@ export function RegionCard({
       aria-hidden={pinned ? undefined : true}
       className={`absolute z-20 border-2 border-[var(--tj-ink)] bg-[var(--tj-cream)] shadow-[3px_3px_0_var(--tj-ink)] px-3.5 py-3 text-left ${pinned ? '' : 'pointer-events-none'}`}
     >
-      <p className="text-[var(--tj-red)] text-2xl leading-none mb-2" style={{ fontFamily: 'var(--tj-script)' }}>
+      <p className={`text-[var(--tj-red)] text-2xl leading-none ${note ? 'mb-1' : 'mb-2'}`} style={{ fontFamily: 'var(--tj-script)' }}>
         {region.name}
       </p>
+      {note && <p className="mb-2 font-[var(--tj-body)] tracking-[0.18em] text-[0.55rem] uppercase opacity-60">{note}</p>}
       {list.length === 0 ? (
         <p className="font-[var(--tj-body)] italic text-sm opacity-75">No Trader Joe's bag for this one (yet).</p>
       ) : (

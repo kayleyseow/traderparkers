@@ -33,7 +33,6 @@ export const yearsView: AtlasView = {
     const b = latest(d.bagsByRegion.get(r.id), timeline.get().year)
     return b ? colorFor(yr(b), d) : NOBAG.fill
   },
-  interactive: (r, d) => (d.bagsByRegion.get(r.id)?.length ?? 0) > 0,
   describe: (r, d) => {
     const list = [...(d.bagsByRegion.get(r.id) ?? [])].sort((a, b) => yr(a) - yr(b))
     if (!list.length) return 'no bag yet'

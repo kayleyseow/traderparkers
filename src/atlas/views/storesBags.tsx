@@ -32,7 +32,6 @@ export const storesBagsView: AtlasView = {
     const [b, s] = cell(r.id, d)
     return GRID[b][s]
   },
-  interactive: () => true,
   describe: (r, d) => `${plural(storeCount(r.id, d), 'store')}, ${plural(bagCount(r.id, d), 'bag')}`,
   legend: (d) => {
     const n = counts(d)

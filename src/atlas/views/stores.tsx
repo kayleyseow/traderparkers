@@ -16,7 +16,6 @@ export const storesView: AtlasView = {
     const n = storeCount(r.id, d)
     return n === 0 ? NO_STORES : STORE_RAMP[binOf(n, UPPERS)]
   },
-  interactive: () => true,
   describe: (r, d) => {
     const n = storeCount(r.id, d)
     return n === 0 ? 'no Trader Joe’s stores' : plural(n, 'store')

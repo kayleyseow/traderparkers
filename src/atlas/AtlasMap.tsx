@@ -170,7 +170,8 @@ export default function AtlasMap({
     const k = scale * zoom
     const ctx: DrawContext = { data, scale, inset, zoom, openBag, flyTo: z.flyTo }
     const stateProps = (region: MapRegion) => {
-      const interactive = view.interactive(region, data)
+      // This is the whole map, so every state answers, bag or not.
+      const interactive = true
       return {
         ...(interactive ? regionProps(region, inset || region.id === 'DC') : { 'aria-hidden': true as const }),
         className: `${interactive ? 'cursor-pointer hover:brightness-75' : 'pointer-events-none'} outline-none transition-[fill,filter] duration-150`,
@@ -383,6 +384,10 @@ export default function AtlasMap({
           containerHeight={wrapRef.current.clientHeight}
           pinned={active!.pinned}
           catalog
+          note={(() => {
+            const n = data.storesByRegion.get(activeRegion.id)?.length ?? 0
+            return n ? `${n} Trader Joe’s store${n === 1 ? '' : 's'}` : 'No Trader Joe’s stores'
+          })()}
         />
       )}
       {children}

@@ -9,7 +9,6 @@ export const bagsView: AtlasView = {
   id: 'bags',
   label: 'Bags',
   fill: (r, d) => heatFill(count(r.id, d.bagsByRegion)),
-  interactive: (r, d) => count(r.id, d.bagsByRegion) > 0,
   describe: (r, d) => {
     const n = count(r.id, d.bagsByRegion)
     return n === 0 ? 'no bag yet' : `${n} bag${n === 1 ? '' : 's'}`

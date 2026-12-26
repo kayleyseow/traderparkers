@@ -39,8 +39,6 @@ export type AtlasView = {
   label: string
   /** Fill color for a state. */
   fill: (region: MapRegion, data: AtlasData) => string
-  /** Whether hovering or tapping the state opens its card. */
-  interactive: (region: MapRegion, data: AtlasData) => boolean
   /** Short status read out for a state, e.g. "2 bags". */
   describe: (region: MapRegion, data: AtlasData) => string
   /** Legend entries for the Map Key. */
