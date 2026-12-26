@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { Link } from 'react-router'
 import { regionBoxes } from '../map/geometry'
 import { ATLAS_H as VIEW_H, ATLAS_W as VIEW_W } from './canvas'
 import type { EncyclopediaBag } from '../types'
 import type { AtlasApi, AtlasData } from './types'
+import { TripPanel, useTrip, type Pt, type TripRoute } from './RoadTrip'
+import { bagTourPlay } from './tripPlay'
 
 const BASE = import.meta.env.BASE_URL
 const FLY_MS = 1100
@@ -32,39 +34,51 @@ const firstSentence = (b: EncyclopediaBag) => {
 }
 
 /**
- * M1: a slow tour of the bags, state by state, west to east. Starts only from
- * its button; any click, key or scroll stops it and leaves the map where it is.
+ * M1: a slow tour of the bags, state by state, west to east, on the same
+ * player as the road trip and the every-store tour: Back, Play/Pause, Next,
+ * the count and Stop along the map's bottom; touching the map pauses it and
+ * Escape ends it. At the end the map flies home.
  */
 export function useTour(data: AtlasData | null, apiRef: React.RefObject<AtlasApi | null>) {
   const stops = useMemo(() => (data ? stopsFor(data) : []), [data])
-  const [at, setAt] = useState<number | null>(null)
-  const timer = useRef(0)
-
-  const stop = () => {
-    window.clearTimeout(timer.current)
-    apiRef.current?.halt()
-    setAt(null)
-  }
-  const start = () => setAt(0)
-
-  // Fly to each stop, hold, then move on; at the end, fly home.
-  useEffect(() => {
-    if (at === null) return
-    if (at >= stops.length) {
-      apiRef.current?.flyHome(FLY_MS)
-      setAt(null)
-      return
+  const route = useMemo<TripRoute | null>(() => {
+    if (stops.length < 2) return null
+    return {
+      points: stops.map((s) => [s.x, s.y] as Pt),
+      milesAt: stops.map(() => 0),
+      play: bagTourPlay,
+      driveMs: () => FLY_MS,
+      holdMs: () => HOLD_MS,
+      reducedMs: () => FLY_MS,
+      // Each state framed at its own zoom, centered in the part of the map above the bottom band.
+      camera: (i, { ms, reserve }) => {
+        const s = stops[i]
+        return { x: s.x, y: s.y + (reserve * (VIEW_H / s.zoom)) / 2, zoom: s.zoom, ms: Math.max(ms, FLY_MS) }
+      },
+      endMaxZoom: 1,
     }
-    const s = stops[at]
-    apiRef.current?.flyTo(s.x, s.y, s.zoom, FLY_MS)
-    timer.current = window.setTimeout(() => setAt((n) => (n === null ? null : n + 1)), FLY_MS + HOLD_MS)
-    return () => window.clearTimeout(timer.current)
-  }, [at, stops, apiRef])
+  }, [stops])
+  const trip = useTrip(apiRef, route)
+  // No closing card for this tour: at the end, put the map back to the whole country.
+  const ended = trip.caption?.kind === 'end'
+  useEffect(() => {
+    if (!ended) return
+    trip.stop()
+    apiRef.current?.flyHome(FLY_MS)
+  }, [ended])
+  const at = trip.index
+  return { ...trip, stops, at, running: trip.running || (trip.caption?.kind === 'stop') }
+}
+export type BagTour = ReturnType<typeof useTour>
 
-  // Any real interaction ends the tour (ignoring the tour's own buttons).
-  useEndOnInteraction(at !== null, stop)
-
-  return { stops, at, start, stop, running: at !== null }
+/** Tour the bags' bottom band: its caption card beside the same controls as the other trips. */
+export function TourPanel({ tour }: { tour: BagTour }) {
+  if (tour.at === null || !tour.stops[tour.at]) return null
+  return (
+    <TripPanel trip={tour} noun="tour">
+      <TourCaption stop={tour.stops[tour.at]} index={tour.at} total={tour.stops.length} onStop={tour.stop} inline />
+    </TripPanel>
+  )
 }
 
 /**
@@ -111,10 +125,10 @@ export function CaptionShell({ children, label, inline = false }: { children: Re
 }
 
 /** The caption card shown over the map during the tour. */
-export function TourCaption({ stop, index, total, onStop }: { stop: Stop; index: number; total: number; onStop: () => void }) {
+export function TourCaption({ stop, index, total, onStop, inline = false }: { stop: Stop; index: number; total: number; onStop: () => void; inline?: boolean }) {
   const main = stop.bags[0]
   return (
-    <CaptionShell>
+    <CaptionShell inline={inline}>
       <div className="flex gap-3">
         <img src={`${BASE}bags/thumbs/${main.id}.webp`} alt="" className="h-20 w-auto shrink-0 object-contain drop-shadow-[0_1px_1px_rgba(42,31,20,0.35)]" />
         <div className="min-w-0">

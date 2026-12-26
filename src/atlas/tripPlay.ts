@@ -41,3 +41,5 @@ function playStore(): PlayStore {
 export const bagTripPlay = playStore()
 /** The every-store tour's progress. */
 export const storeTourPlay = playStore()
+/** Tour the bags' progress (no layer draws it; the trip engine needs one). */
+export const bagTourPlay = playStore()
