@@ -3,7 +3,7 @@ import type { View } from '../map/geometry'
 import { ATLAS_FULL as FULL_VIEW, ATLAS_H as VIEW_H, ATLAS_W as VIEW_W, clampAtlas as clampView } from './canvas'
 
 // Deep enough to pull apart stores a few blocks from each other in LA or Manhattan.
-export const ATLAS_MAX_ZOOM = 32
+export const ATLAS_MAX_ZOOM = 64
 const TAP_SLOP_PX = 6
 
 /**
@@ -219,5 +219,6 @@ export function useZoom(svgRef: RefObject<SVGSVGElement | null>, ready: boolean)
     f()
   }
 
-  return { view, setView, zoom, zoomBy, panBy, reset, flyTo, flyHome, flyToBox, halt, clientToSvg, handlers, onKeyDown, dragging }
+  const getView = () => viewRef.current
+  return { view, setView, getView, zoom, zoomBy, panBy, reset, flyTo, flyHome, flyToBox, halt, clientToSvg, handlers, onKeyDown, dragging }
 }

@@ -11,11 +11,12 @@ const SLIDE_MS = 700
 type Piece = { x: number; y: number; w: number; h: number; vy: number; sway: number; phase: number; spin: number; rot: number; color: string; round: boolean }
 
 /**
- * The road trip's finish: confetti falls from the top of the map to the
- * bottom, and a "Road Trip Complete!" banner pops out. With reduced motion,
- * just the banner. Sits over the map and never takes clicks.
+ * A trip's finish: confetti falls from the top of the map to the bottom, and
+ * a banner (e.g. "Road Trip Complete!", with the stops and miles beneath)
+ * slides down. With reduced motion, just the banner. Sits over the map and
+ * never takes clicks.
  */
-export default function Celebration({ stops, miles }: { stops: number; miles: number }) {
+export default function Celebration({ title, subtitle }: { title: string; subtitle: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [reduce] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
   // hidden → down (slid in) → up (sliding away) → gone
@@ -137,10 +138,10 @@ export default function Celebration({ stops, miles }: { stops: number; miles: nu
             <span aria-hidden className="absolute -right-3 top-2 -z-10 h-full w-6 border-2 border-[var(--tj-ink)] bg-[#9a0d24] [clip-path:polygon(0_0,100%_0,55%_50%,100%_100%,0_100%)]" />
             {/* Lettering shrinks on short screens, where the map (and its room up top) is smaller. */}
             <p className="text-[#fbf5e6] text-[clamp(1.35rem,3.3vh,1.875rem)] leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
-              Road Trip Complete!
+              {title}
             </p>
             <p className="mt-1 font-[var(--tj-body)] tracking-[0.2em] text-[0.6rem] sm:text-[0.65rem] uppercase font-semibold text-[#fbf5e6]/90">
-              {stops} stops · {Math.round(miles).toLocaleString('en-US')} miles · every bag
+              {subtitle}
             </p>
           </div>
         </div>

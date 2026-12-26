@@ -41,22 +41,28 @@ export function useAtlasUrl(viewIds: string[], overlayIds: string[], defaultOver
     )
 
   const setView = (id: string) => update({ view: id === viewIds[0] ? null : id }, false)
-  const setLayer = (id: string, on: boolean) => {
+  const setLayer = (id: string, on: boolean) => setLayers({ [id]: on })
+  /** Switches several layers at once, in one history step. */
+  const setLayers = (patch: Record<string, boolean>) => {
     const next = new Set(layers)
-    if (on) next.add(id)
-    else next.delete(id)
+    for (const [id, on] of Object.entries(patch)) {
+      if (on) next.add(id)
+      else next.delete(id)
+    }
     const ordered = overlayIds.filter((o) => next.has(o))
     const isDefault = ordered.length === defaultOverlays.length && defaultOverlays.every((o) => next.has(o))
     update({ layers: isDefault ? null : ordered.join(',') }, false)
   }
   const setAt = (v: View) => {
     const zoom = VIEW_W / v.w
-    update({ at: zoom <= 1.01 ? null : `${Math.round(v.x + v.w / 2)},${Math.round(v.y + v.h / 2)},${+zoom.toFixed(2)}` }, true)
+    // Whole map units are fine for the center until the view is only a few dozen across.
+    const r = (n: number) => (zoom >= 16 ? +n.toFixed(1) : Math.round(n))
+    update({ at: zoom <= 1.01 ? null : `${r(v.x + v.w / 2)},${r(v.y + v.h / 2)},${+zoom.toFixed(2)}` }, true)
   }
 
   const setLens = (open: boolean) => update({ lens: open ? '1' : null }, false)
 
-  return { viewId, layers, initialView, setView, setLayer, setAt, lens, setLens }
+  return { viewId, layers, initialView, setView, setLayer, setLayers, setAt, lens, setLens }
 }
 
 function parseAt(at: string | null): View | undefined {

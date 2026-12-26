@@ -34,6 +34,8 @@ export default function AtlasMap({
   lensOpen = false,
   onLens,
   hideLocator = false,
+  pinStore,
+  pinPulse = true,
   children,
 }: {
   data: AtlasData
@@ -56,6 +58,10 @@ export default function AtlasMap({
   onLens?: (open: boolean) => void
   /** Hide the corner locator (the road trip's bottom band covers that corner). */
   hideLocator?: boolean
+  /** A store to mark with the red pin, e.g. the stop a guided trip is at (store number). */
+  pinStore?: string
+  /** Whether that pin pulses (off while a trip ticks through stores quickly). */
+  pinPulse?: boolean
   children?: ReactNode
 }) {
   const svgRef = useRef<SVGSVGElement>(null)
@@ -108,6 +114,7 @@ export default function AtlasMap({
       flyToBox: z.flyToBox,
       flyHome: z.flyHome,
       halt: z.halt,
+      getView: z.getView,
       reset: z.reset,
       mark: (x, y) => setPing((p) => ({ x, y, n: (p?.n ?? 0) + 1 })),
       openStore: (n, delayMs = 1000) => {
@@ -152,7 +159,11 @@ export default function AtlasMap({
   }, [active?.pinned])
 
   // Any zoom or pan moves the map out from under an open card; so does picking up a tool.
-  useEffect(() => setActive(null), [z.view.x, z.view.y, z.view.w, tool?.id])
+  // (Only when a card is open: a no-op update on every frame of a flight piles
+  // up as nested updates while a trip flies the map around.)
+  useEffect(() => {
+    if (active) setActive(null)
+  }, [z.view.x, z.view.y, z.view.w, tool?.id])
 
   const pointFor = (e: { clientX: number; clientY: number }) => {
     const rect = wrapRef.current!.getBoundingClientRect()
@@ -277,6 +288,10 @@ export default function AtlasMap({
         {/* The store whose card is open gets a red pin, whatever opened it and even with Stores off. */}
         {active?.kind === 'store' && data.storePoints[active.id] && (
           <StorePin x={data.storePoints[active.id][0]} y={data.storePoints[active.id][1]} k={scale * zoom} pulse={!reduceMotion} />
+        )}
+        {/* So does the store a guided trip is at. */}
+        {pinStore && pinStore !== (active?.kind === 'store' ? active.id : undefined) && data.storePoints[pinStore] && (
+          <StorePin x={data.storePoints[pinStore][0]} y={data.storePoints[pinStore][1]} k={scale * zoom} pulse={pinPulse && !reduceMotion} />
         )}
         {tool?.Draw && !inset && (
           <g data-tool={tool.id}>

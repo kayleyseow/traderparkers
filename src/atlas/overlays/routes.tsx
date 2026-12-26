@@ -1,12 +1,13 @@
 import { useMemo } from 'react'
 import { useJson } from '../useJson'
-import { useTripPlay } from '../tripPlay'
+import { bagTripPlay, storeTourPlay } from '../tripPlay'
 import type { AtlasOverlay, DrawContext } from '../types'
 
 export type TripStop = { store: string; state: string; bags: string[]; xy: [number, number] }
 type Routes = {
   bagTrip: { miles: number; stops: TripStop[]; d: string }
-  allStores: { miles: number; stores: number; d: string }
+  /** `order`: store numbers in visiting order; the trip ends back at the first. */
+  allStores: { miles: number; stores: number; order: string[]; d: string }
 }
 
 export const useRoutes = () => useJson<Routes>('atlas-routes.json')
@@ -66,7 +67,7 @@ const roadK = (scale: number, zoom: number) => (scale * zoom) / Math.pow(zoom, 0
 
 function BagTrip({ data, scale, zoom, inset }: DrawContext) {
   const r = useRoutes()
-  const play = useTripPlay()
+  const play = bagTripPlay.use()
   const legs = useMemo(() => (r ? tripLegs(r.bagTrip) : []), [r])
   if (!r) return null
   const k = scale * zoom
@@ -113,16 +114,58 @@ function BagTrip({ data, scale, zoom, inset }: DrawContext) {
   )
 }
 
-function AllStores({ scale, zoom }: DrawContext) {
+/** The every-store tour's stops on the map, in visiting order, from the stores' exact spots. */
+export function useStoreTourPoints(data: DrawContext['data'] | null) {
   const r = useRoutes()
+  return useMemo(() => {
+    if (!data) return { order: [] as string[], points: [] as [number, number][] }
+    const order = r?.allStores.order?.filter((n) => data.storePoints[n]) ?? []
+    return { order, points: order.map((n) => data.storePoints[n]) }
+  }, [r, data])
+}
+
+function AllStores({ data, scale, zoom }: DrawContext) {
+  const r = useRoutes()
+  const play = storeTourPlay.use()
+  const { points } = useStoreTourPoints(data)
   if (!r) return null
   // A cream under-stroke with a dashed ink line on top, thin, since it threads hundreds of stores.
   const k = scale * zoom
-  const d = r.allStores.d
+  if (!play || points.length < 2) {
+    const d = r.allStores.d
+    return (
+      <g className="pointer-events-none" fill="none" strokeLinejoin="round">
+        <path d={d} stroke="#fbf5e6" strokeWidth={2.2 / k} />
+        <path d={d} stroke="var(--tj-ink)" strokeWidth={1.1 / k} strokeDasharray={`${3.5 / k} ${2 / k}`} />
+      </g>
+    )
+  }
+  // While the tour plays: the whole loop as a faint pencil line, the legs
+  // driven so far in full, and the leg under way growing to a red head.
+  const driven = points.slice(0, Math.min(points.length, play.leg + 1))
+  let head: [number, number] | null = null
+  if (play.leg + 1 < points.length && play.t > 0) {
+    const [a, b] = [points[play.leg], points[play.leg + 1]]
+    head = [a[0] + (b[0] - a[0]) * play.t, a[1] + (b[1] - a[1]) * play.t]
+    driven.push(head)
+  }
+  const kk = roadK(scale, zoom)
   return (
-    <g className="pointer-events-none" fill="none" strokeLinejoin="round">
-      <path d={d} stroke="#fbf5e6" strokeWidth={2.2 / k} />
-      <path d={d} stroke="var(--tj-ink)" strokeWidth={1.1 / k} strokeDasharray={`${3.5 / k} ${2 / k}`} />
+    <g className="pointer-events-none" fill="none" strokeLinejoin="round" strokeLinecap="round">
+      <path
+        d={`${pathOf(points)}Z`}
+        stroke="var(--tj-ink)"
+        strokeOpacity={0.28}
+        strokeWidth={0.8 / k}
+        strokeDasharray={`${2.5 / k} ${2.5 / k}`}
+      />
+      {driven.length > 1 && (
+        <>
+          <path d={pathOf(driven)} stroke="#fbf5e6" strokeWidth={3 / kk} />
+          <path d={pathOf(driven)} stroke="var(--tj-ink)" strokeWidth={1.5 / kk} strokeDasharray={`${3.5 / kk} ${2 / kk}`} />
+        </>
+      )}
+      {head && <circle cx={head[0]} cy={head[1]} r={2.4 / k} fill="var(--tj-red)" stroke="#fbf5e6" strokeWidth={0.8 / k} />}
     </g>
   )
 }

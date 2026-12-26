@@ -20,7 +20,9 @@ const ToolsBar = forwardRef<HTMLSpanElement, {
   onTour: () => void
   tripPlaying: boolean
   onTrip: () => void
-}>(function ToolsBar({ view, mapPx, ruler, setRuler, touring, onTour, tripPlaying, onTrip }, readoutRef) {
+  storeTourPlaying: boolean
+  onStoreTour: () => void
+}>(function ToolsBar({ view, mapPx, ruler, setRuler, touring, onTour, tripPlaying, onTrip, storeTourPlaying, onStoreTour }, readoutRef) {
   // Miles per map unit near the middle of the view (Albers is close to true scale across the lower 48).
   const cx = view.x + view.w / 2
   const cy = view.y + view.h / 2
@@ -46,7 +48,7 @@ const ToolsBar = forwardRef<HTMLSpanElement, {
       </div>
       <span className="hidden sm:inline normal-case tracking-normal font-normal italic opacity-70">Albers equal-area projection</span>
       <span ref={readoutRef} aria-hidden className="hidden md:inline tabular-nums min-w-[11.5rem] text-right" />
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-2">
         {ruler && (
           <span className="normal-case tracking-normal font-normal" aria-live="polite">
             {ruler.length < 2 ? 'Click the map to place points' : `${fmtMi(total)} mi`}
@@ -79,6 +81,24 @@ const ToolsBar = forwardRef<HTMLSpanElement, {
               ▶ <span className="hidden sm:inline">Play the </span>
               <span className="sm:hidden">Road</span>
               <span className="hidden sm:inline">road</span> trip
+            </>
+          )}
+        </button>
+        <button
+          type="button"
+          data-tour-ui
+          onClick={onStoreTour}
+          aria-label={storeTourPlaying ? 'Stop the every-store tour' : 'Play the every-store tour'}
+          className={`h-7 px-2.5 border-2 border-[var(--tj-ink)] shadow-[2px_2px_0_var(--tj-ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tj-red)] ${storeTourPlaying ? 'bg-[var(--tj-ink)] text-[var(--tj-cream)]' : 'bg-[var(--tj-cream)] hover:bg-[var(--tj-ink)] hover:text-[var(--tj-cream)]'}`}
+        >
+          {storeTourPlaying ? (
+            <>
+              ■ Stop <span className="hidden sm:inline">store </span>tour
+            </>
+          ) : (
+            <>
+              ▶ <span className="hidden sm:inline">Every-store</span>
+              <span className="sm:hidden">Store</span> tour
             </>
           )}
         </button>

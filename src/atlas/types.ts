@@ -98,5 +98,7 @@ export type AtlasApi = {
   flyHome: (ms?: number) => void
   /** Stop a flight in progress, leaving the map where it is. */
   halt: () => void
+  /** The part of the map in view right now (map units). */
+  getView: () => View
   reset: () => void
 }

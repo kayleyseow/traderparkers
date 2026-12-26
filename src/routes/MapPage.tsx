@@ -10,6 +10,7 @@ import DataMethods from '../atlas/DataMethods'
 import ScrollGate from '../atlas/ScrollGate'
 import { TourCaption, useTour } from '../atlas/Tour'
 import { RoadTripPanel, useRoadTrip } from '../atlas/RoadTrip'
+import { StoreTourPanel, useStoreTour } from '../atlas/StoreTour'
 import Celebration from '../atlas/Celebration'
 import { DEFAULT_OVERLAYS, OVERLAYS, VIEWS } from '../atlas/layers'
 import { useAtlasData } from '../atlas/useAtlasData'
@@ -69,6 +70,25 @@ export default function MapPage() {
     setTripPending(false)
     trip.start()
   }, [tripPending, tripLayerOn])
+  // The every-store tour shows the stores and their towns along its route.
+  const storeTour = useStoreTour(apiRef, data)
+  const [storeTourPending, setStoreTourPending] = useState(false)
+  const storeTourLayers = ['store-tour', 'stores', 'places']
+  const storeTourLayersOn = storeTourLayers.every((id) => url.layers.has(id))
+  useEffect(() => {
+    if (!storeTourPending || !storeTourLayersOn) return
+    setStoreTourPending(false)
+    storeTour.start()
+  }, [storeTourPending, storeTourLayersOn])
+  // Only one guided mode at a time (and no ruler while one plays).
+  const stopGuides = () => {
+    setRuler(null)
+    tour.stop()
+    trip.stop()
+    storeTour.stop()
+    setTripPending(false)
+    setStoreTourPending(false)
+  }
   // No scroll bounce on the map page: overscrolling past the footer showed a
   // blank strip of plain background, and scroll gestures are busy zooming here.
   useLayoutEffect(() => {
@@ -157,7 +177,9 @@ export default function MapPage() {
                   apiRef={apiRef}
                   lensOpen={url.lens}
                   onLens={url.setLens}
-                  hideLocator={trip.active}
+                  hideLocator={trip.active || storeTour.active}
+                  pinStore={storeTour.active ? storeTour.store : undefined}
+                  pinPulse={storeTour.paused}
                   onHover={(pt) => {
                     const el = readoutRef.current
                     if (!el) return
@@ -167,7 +189,14 @@ export default function MapPage() {
                 >
                   {trip.active && <RoadTripPanel data={data} trip={trip} />}
                   {trip.caption?.kind === 'end' && trip.trip && (
-                    <Celebration stops={trip.trip.stops.length} miles={trip.milesAt[trip.milesAt.length - 1] || trip.trip.miles} />
+                    <Celebration
+                      title="Road Trip Complete!"
+                      subtitle={`${trip.trip.stops.length} stops · ${Math.round(trip.milesAt[trip.milesAt.length - 1] || trip.trip.miles).toLocaleString('en-US')} miles · every bag`}
+                    />
+                  )}
+                  {storeTour.active && <StoreTourPanel data={data} tour={storeTour} />}
+                  {storeTour.caption?.kind === 'end' && (
+                    <Celebration title="Every Store Visited!" subtitle={`${storeTour.total} stores · ${storeTour.miles.toLocaleString('en-US')} miles`} />
                   )}
                 </AtlasMap>
               ) : null}
@@ -182,19 +211,29 @@ export default function MapPage() {
                   ruler={ruler}
                   setRuler={setRuler}
                   touring={tour.running}
-                  onTour={() => (tour.running ? tour.stop() : (setRuler(null), trip.stop(), tour.start()))}
+                  onTour={() => (tour.running ? tour.stop() : (stopGuides(), tour.start()))}
                   tripPlaying={trip.running}
                   onTrip={() => {
                     if (trip.running) return trip.stop()
                     // Only one guided mode at a time; the trip needs its layer on.
-                    setRuler(null)
-                    tour.stop()
+                    stopGuides()
                     // Wait for the layer to be on in the link before flying, or the flight's own
                     // link update can land first and switch the layer back off.
                     if (!url.layers.has('bag-trip')) {
                       url.setLayer('bag-trip', true)
                       setTripPending(true)
                     } else trip.start()
+                  }}
+                  storeTourPlaying={storeTour.running}
+                  onStoreTour={() => {
+                    if (storeTour.running) return storeTour.stop()
+                    stopGuides()
+                    // Same wait as the road trip's, for its route, the stores and the town names.
+                    const off = storeTourLayers.filter((id) => !url.layers.has(id))
+                    if (off.length) {
+                      url.setLayers(Object.fromEntries(off.map((id) => [id, true])))
+                      setStoreTourPending(true)
+                    } else storeTour.start()
                   }}
                 />
               )}
