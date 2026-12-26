@@ -13,6 +13,7 @@ import { useAtlasData } from '../atlas/useAtlasData'
 import { useAtlasUrl } from '../atlas/useAtlasUrl'
 import { useTimeline } from '../atlas/timeline'
 import ToolsBar from '../atlas/ToolsBar'
+import PlaceSearch from '../atlas/PlaceSearch'
 import { rulerTool, type RulerPoints } from '../atlas/tools/ruler'
 import type { AtlasApi } from '../atlas/types'
 import type { View } from '../map/geometry'
@@ -180,11 +181,21 @@ export default function MapPage() {
           </div>
           {!small && data && (
             <aside className="w-64 shrink-0 flex flex-col" style={{ maxHeight: availH }}>
+              <PlaceSearch data={data} apiRef={apiRef} className="mb-3" />
               <div ref={setControlsEl} className="mb-3 [&>div]:mt-0 [&>div]:justify-start" />
               {key}
             </aside>
           )}
         </div>
+        {small && data && (
+          <PlaceSearch
+            data={data}
+            apiRef={apiRef}
+            // On a phone the map may be scrolled up out of sight; bring it back to watch the flight.
+            onGo={() => fitRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="mt-4 mx-auto max-w-xl"
+          />
+        )}
         {small && key}
       </section>
       <div className="relative z-10 max-w-6xl mx-auto">

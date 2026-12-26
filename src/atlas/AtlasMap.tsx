@@ -88,7 +88,21 @@ export default function AtlasMap({
     return () => ro.disconnect()
   }, [])
   const layerIds = useMemo(() => new Set(overlays.map((o) => o.id)), [overlays.map((o) => o.id).join(',')])
-  if (apiRef) apiRef.current = { flyTo: z.flyTo, flyHome: z.flyHome, reset: z.reset }
+  // A ring on a spot the page asked to point out (e.g. a search result); fades after a few seconds.
+  const [ping, setPing] = useState<{ x: number; y: number; n: number } | null>(null)
+  useEffect(() => {
+    if (!ping) return
+    const t = window.setTimeout(() => setPing(null), 4500)
+    return () => window.clearTimeout(t)
+  }, [ping])
+  if (apiRef)
+    apiRef.current = {
+      flyTo: z.flyTo,
+      flyToBox: z.flyToBox,
+      flyHome: z.flyHome,
+      reset: z.reset,
+      mark: (x, y) => setPing((p) => ({ x, y, n: (p?.n ?? 0) + 1 })),
+    }
 
   useEffect(() => {
     if (initialView) z.setView(initialView)
@@ -307,6 +321,21 @@ export default function AtlasMap({
         <rect x={0} y={0} width={VIEW_W} height={VIEW_H} fill="transparent" onClick={() => setActive(null)} />
         <Sea map={data.map} zoom={zoom} />
         {renderCopy(1)}
+        {ping && (
+          <g key={ping.n} aria-hidden className="pointer-events-none">
+            <circle
+              cx={ping.x}
+              cy={ping.y}
+              r={11 / (unitPx * zoom)}
+              fill="none"
+              stroke="var(--tj-red)"
+              strokeWidth={2.5 / (unitPx * zoom)}
+              className="motion-safe:animate-ping"
+              style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+            />
+            <circle cx={ping.x} cy={ping.y} r={11 / (unitPx * zoom)} fill="none" stroke="var(--tj-red)" strokeWidth={2 / (unitPx * zoom)} />
+          </g>
+        )}
 
         {/* The Northeast close-up: rises out of its dashed crop rectangle over the
             Atlantic when switched on, and sinks back in when switched off. Zoomed

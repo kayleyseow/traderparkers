@@ -84,6 +84,10 @@ export type AtlasTool = {
 export type AtlasApi = {
   /** Fly (smoothly, unless reduced motion) to a map point at a zoom level. */
   flyTo: (x: number, y: number, zoom: number, ms?: number) => void
+  /** Fly to fit a box (map units: x0, y0, x1, y1). */
+  flyToBox: (box: [number, number, number, number], ms?: number) => void
+  /** Briefly ring a spot (map units) on the main map, e.g. a place just searched for. */
+  mark: (x: number, y: number) => void
   /** Fly back out to the whole map. */
   flyHome: (ms?: number) => void
   reset: () => void
