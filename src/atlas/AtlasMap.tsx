@@ -5,6 +5,7 @@ import { NE_CROP, NOBAG, starPath, type MapRegion, type View } from '../map/geom
 import { ATLAS_H as VIEW_H, ATLAS_W as VIEW_W, JUMPS, LENS, LENS_CLOSED, LENS_SCALE, fromLens } from './canvas'
 import { RegionCard } from '../map/RegionCard'
 import Sea from './Sea'
+import Locator from './Locator'
 import { ATLAS_MAX_ZOOM, useZoom } from './useZoom'
 import type { AtlasApi, AtlasData, AtlasOverlay, AtlasTool, AtlasView, DrawContext } from './types'
 
@@ -241,7 +242,7 @@ export default function AtlasMap({
   return (
     <div ref={wrapRef} className="relative" onKeyDown={z.onKeyDown}>
       {/* A double ink neatline frames the map, like an engraved map's border. */}
-      <div className="border-2 border-[var(--tj-ink)] p-[3px] shadow-[3px_3px_0_var(--tj-ink)]">
+      <div className="relative border-2 border-[var(--tj-ink)] p-[3px] shadow-[3px_3px_0_var(--tj-ink)]">
       <div className="border border-[var(--tj-ink)]/60">
       <svg
         ref={svgRef}
@@ -366,6 +367,7 @@ export default function AtlasMap({
         </g>
       </svg>
       </div>
+      <Locator map={data.map} view={z.view} onGo={(x, y) => z.flyTo(x, y, zoom, 600)} />
       </div>
 
       {(() => {
