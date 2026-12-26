@@ -148,6 +148,11 @@ export function useZoom(svgRef: RefObject<SVGSVGElement | null>, ready: boolean)
     onPointerMove: (e: React.PointerEvent<SVGSVGElement>) => {
       const g = gesture.current
       if (!g.pointers.has(e.pointerId)) return
+      // A mouse button let go outside the window never sends its release; if
+      // the button is no longer held, the drag is over. Without this, moving
+      // back into the window kept dragging from where the drag began, and the
+      // map sprang back.
+      if (e.pointerType !== 'touch' && (e.buttons & 1) === 0) return end(e)
       g.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
       const pts = [...g.pointers.values()]
       const rect = svgRef.current!.getBoundingClientRect()
@@ -175,6 +180,8 @@ export function useZoom(svgRef: RefObject<SVGSVGElement | null>, ready: boolean)
     },
     onPointerUp: (e: React.PointerEvent<SVGSVGElement>) => end(e),
     onPointerCancel: (e: React.PointerEvent<SVGSVGElement>) => end(e),
+    // The browser dropped our hold on the pointer (e.g. the window lost focus mid-drag).
+    onLostPointerCapture: (e: React.PointerEvent<SVGSVGElement>) => end(e),
     onClickCapture: (e: React.MouseEvent) => {
       if (!gesture.current.moved) return
       gesture.current.moved = false
