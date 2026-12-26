@@ -3,7 +3,7 @@ import { useGeo } from './useGeo'
 import { hotspotSummary } from './overlays/hotspots'
 import { andList, clock, useAtlasStats, type AtlasStats } from './atlasStats'
 import { Columns, HBars, SHARE_FILLS, ShareBar } from './charts'
-import Disclosure, { SMALL_CAPS } from './Disclosure'
+import { SMALL_CAPS } from './Disclosure'
 import type { AtlasData } from './types'
 
 const fmt = (n: number) => n.toLocaleString('en-US')
@@ -17,9 +17,12 @@ export default function StatsPanel({ data }: { data: AtlasData }) {
         By the numbers
       </h3>
       {stats ? <Analysis data={data} s={stats} /> : <p className="mt-2 font-[var(--tj-body)] italic text-xs opacity-70">Counting…</p>}
-      <Disclosure title="For map nerds: how clustered are the stores?" className="mt-4">
-        <Numbers data={data} />
-      </Disclosure>
+      {/* The original By the numbers: how clustered the stores are. Shown, not folded away. */}
+      <div className="mt-5">
+        <Panel title="How clustered are the stores?">
+          <Numbers data={data} />
+        </Panel>
+      </div>
     </section>
   )
 }
