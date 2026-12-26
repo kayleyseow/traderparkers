@@ -36,23 +36,24 @@ export const VIEWS: AtlasView[] = [bagsView, plainView, yearsView, colorsView, s
 
 /** Every overlay, in the order the Map Key lists them (within their group). Drawn in `z` order. */
 export const OVERLAYS: AtlasOverlay[] = [
+  // Bags
   stickersOverlay,
   cityRingsOverlay,
   landmarksOverlay,
+  // Stores
   storesOverlay,
   storeCountsOverlay,
   nightOverlay,
-  stateNamesOverlay,
+  // Geography: the land, then people, then getting around, then time
+  terrainOverlay,
   waterOverlay,
+  regionsOverlay,
+  populationOverlay,
   interstatesOverlay,
   railroadsOverlay,
-  terrainOverlay,
-  populationOverlay,
-  neighborsOverlay,
-  regionsOverlay,
   timeZonesOverlay,
   dayNightOverlay,
-  cityNamesOverlay,
+  // Fun things: where stores bunch up, how far apart they are, their middle, then the trips
   hexagonsOverlay,
   hotspotsOverlay,
   territoriesOverlay,
@@ -61,6 +62,10 @@ export const OVERLAYS: AtlasOverlay[] = [
   centerOverlay,
   bagTripOverlay,
   allStoresTourOverlay,
+  // Labels: biggest to smallest
+  stateNamesOverlay,
+  cityNamesOverlay,
+  neighborsOverlay,
 ]
 
 /** Overlays that are on when the page opens with no link settings. */
