@@ -86,8 +86,21 @@ export default function ScrollGate({ anchorRef, small = false }: { anchorRef: Re
       settle()
     }
 
+    const glide = (top: number) => window.scrollTo({ top, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     const onWheel = (e: WheelEvent) => {
-      if (e.defaultPrevented || e.ctrlKey || e.deltaY <= 0 || s.open) return
+      if (e.defaultPrevented || e.ctrlKey || s.open) return
+      // Docked, a scroll up glides back to the page header (big screens).
+      if (e.deltaY < 0) {
+        const g = gate()
+        const y = window.scrollY
+        if (small || y <= 1 || y > g + 2 || innerScroller(e.target)) return
+        e.preventDefault()
+        const now = performance.now()
+        if (now - s.last > GESTURE_GAP_MS) glide(0)
+        s.last = now
+        return
+      }
+      if (e.deltaY === 0) return
       const g = gate()
       const y = window.scrollY
       if (y > g + 2) return
@@ -106,9 +119,12 @@ export default function ScrollGate({ anchorRef, small = false }: { anchorRef: Re
       if (fresh) s.began = now
       s.last = now
       s.lastPx = px
-      // Above the gate (the header still showing): scroll freely, but stop at the map.
+      // Above the gate (the header still showing): on big screens one scroll glides
+      // the map into its docked spot, filling the window; on small ones it scrolls
+      // freely but stops at the gate.
       if (y < g - 1) {
-        window.scrollTo({ top: Math.min(g, y + px) })
+        if (small) window.scrollTo({ top: Math.min(g, y + px) })
+        else if (fresh) glide(g)
         s.carry = true
         return
       }

@@ -30,6 +30,7 @@ export default function AtlasMap({
   initialView,
   onViewChange,
   controlsTarget,
+  fullscreen,
   tool,
   onHover,
   apiRef,
@@ -48,6 +49,8 @@ export default function AtlasMap({
   onViewChange?: (v: View) => void
   /** Where to put the zoom buttons (e.g. beside the map); under the map if not given. */
   controlsTarget?: HTMLElement | null
+  /** Offer a full-screen button (the page owns what goes full screen). */
+  fullscreen?: { on: boolean; toggle: () => void }
   /** The active tool, which takes over clicks on the map. */
   tool?: AtlasTool | null
   /** The map-unit spot under the pointer (null when it leaves the map). */
@@ -484,6 +487,7 @@ export default function AtlasMap({
             }}
             lensOpen={lensOpen}
             onLens={onLens}
+            fullscreen={fullscreen}
           />
         )
         return controlsTarget ? createPortal(controls, controlsTarget) : controls
@@ -565,7 +569,9 @@ function ZoomControls({
   onJump,
   lensOpen,
   onLens,
+  fullscreen,
 }: {
+  fullscreen?: { on: boolean; toggle: () => void }
   zoom: number
   onIn: () => void
   onOut: () => void
@@ -588,6 +594,24 @@ function ZoomControls({
             <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />
           </svg>
         </button>
+        {fullscreen && (
+          <button
+            type="button"
+            aria-label={fullscreen.on ? 'Leave full screen' : 'Full screen'}
+            title={fullscreen.on ? 'Leave full screen (Esc)' : 'Full screen'}
+            aria-pressed={fullscreen.on}
+            onClick={fullscreen.toggle}
+            className={CONTROL}
+          >
+            <svg aria-hidden viewBox="0 0 16 16" width={15} height={15} fill="none" stroke="currentColor" strokeWidth={1.8}>
+              {fullscreen.on ? (
+                <path d="M13.5 7H9V2.5M9 7l4.5-4.5M2.5 9H7v4.5M7 9l-4.5 4.5" />
+              ) : (
+                <path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9" />
+              )}
+            </svg>
+          </button>
+        )}
       </div>
       <label className={`flex items-center gap-2 ${SMALL_CAPS}`}>
         <span className="opacity-60">Jump to</span>

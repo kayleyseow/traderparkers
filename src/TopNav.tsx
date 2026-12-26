@@ -4,6 +4,7 @@ type SecondaryItem = { to: string; label: string; matches: (pathname: string) =>
 
 const SECONDARY: SecondaryItem[] = [
   { to: '/encyclopedia',    label: 'Encyclopedia',    matches: (p) => p === '/encyclopedia' || p.startsWith('/encyclopedia/') },
+  { to: '/map', label: 'Map', matches: (p) => p === '/map' },
   { to: '/pantry', label: 'Pantry', matches: (p) => p === '/pantry' || p.startsWith('/bags/') },
   { to: '/about',      label: 'About',      matches: (p) => p === '/about' },
 ]

@@ -26,6 +26,8 @@ import { formatLngLat, toLngLat } from '../map/projection'
 
 // Space kept under the map at the bottom of the window.
 const BOTTOM_GAP = 16
+// Docked (scrolled so the page header is just out of sight), the map sits this far below the window's top.
+const DOCK_TOP = 12
 const MIN_W = 320
 // Below this width the Map Key sits under the map instead of beside it.
 const SMALL_SCREEN = '(max-width: 1023px)'
@@ -111,7 +113,9 @@ export default function MapPage() {
     if (!el || !data) return
     const fit = () => {
       const maxW = el.parentElement!.clientWidth
-      const avail = window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - BOTTOM_GAP
+      // Beside its key, the map is sized to fill the window once docked (the page
+      // header scrolled away); stacked on small screens, to what's left below it.
+      const avail = small ? window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - BOTTOM_GAP : window.innerHeight - DOCK_TOP - BOTTOM_GAP
       setAvailH(avail)
       let w = maxW
       for (let i = 0; i < 4; i++) {
@@ -133,6 +137,20 @@ export default function MapPage() {
     }
   }, [data, small])
 
+  // Full screen: the map and its key take the whole screen (the browser's own full screen).
+  const stageRef = useRef<HTMLDivElement>(null)
+  const [fullscreen, setFullscreen] = useState(false)
+  useEffect(() => {
+    const onChange = () => setFullscreen(document.fullscreenElement === stageRef.current)
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [])
+  const canFullscreen = typeof document !== 'undefined' && !!document.fullscreenEnabled && !small
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen()
+    else void stageRef.current?.requestFullscreen()
+  }
+
   const view = VIEWS.find((v) => v.id === url.viewId) ?? VIEWS[0]
   const overlays = OVERLAYS.filter((o) => url.layers.has(o.id)).sort((a, b) => a.z - b.z)
   const key = data && (
@@ -153,13 +171,27 @@ export default function MapPage() {
       <CrumpleOverlay />
       <div className="relative z-10 max-w-6xl mx-auto">
         <TopNav />
+        {/* The same page header as the Encyclopedia, Pantry and About; one scroll docks the map under it. */}
+        <header className="text-center mb-8">
+          <p className="font-[var(--tj-body)] tracking-[0.4em] text-xs uppercase font-semibold border border-[var(--tj-ink)] inline-block px-4 py-1.5 mb-6">
+            The Bag Map
+          </p>
+          <h1 id="atlas-heading" className="text-[var(--tj-red)] text-6xl md:text-7xl leading-none" style={{ fontFamily: 'var(--tj-script)' }}>
+            Every Bag, Every Store
+          </h1>
+          <p className="font-[var(--tj-body)] italic text-base md:text-lg mt-4 max-w-xl mx-auto opacity-75">
+            Every Trader Joe’s state and city bag and all of its stores, laid out on one sheet of paper.
+            <span className="hidden lg:inline"> Scroll down and the map fills the screen.</span>
+          </p>
+          <div className="mx-auto mt-6 h-px w-32 bg-[var(--tj-ink)]/40" />
+        </header>
       </div>
       <section aria-labelledby="atlas-heading" className="relative z-10">
-        <h1 id="atlas-heading" className="sr-only">
-          Bag Map
-        </h1>
         <PhoneNote />
-        <div className="flex items-start gap-4">
+        <div
+          ref={stageRef}
+          className="flex items-start gap-4 [&:fullscreen]:bg-[var(--tj-cream)] [&:fullscreen]:px-4 [&:fullscreen]:pt-3 [&:fullscreen]:overflow-auto"
+        >
           <div className="min-w-0 flex-1">
             <div ref={fitRef} className="relative mx-auto max-w-full">
               {data ? (
@@ -173,6 +205,7 @@ export default function MapPage() {
                     setMapView(v)
                   }}
                   controlsTarget={small ? undefined : controlsEl}
+                  fullscreen={canFullscreen ? { on: fullscreen, toggle: toggleFullscreen } : undefined}
                   tool={ruler ? rulerTool(ruler, setRuler) : null}
                   apiRef={apiRef}
                   lensOpen={url.lens}

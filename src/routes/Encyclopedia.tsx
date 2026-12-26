@@ -409,6 +409,15 @@ export default function Encyclopedia() {
         bordered={false}
         banner
       />
+      {/* The full atlas: every bag and store, with layers, tours and stats. */}
+      <p className="mt-3 text-center">
+        <Link
+          to="/map"
+          className="font-[var(--tj-body)] tracking-[0.22em] text-[0.65rem] uppercase font-semibold underline-offset-4 hover:underline opacity-75 hover:opacity-100 hover:text-[var(--tj-red)]"
+        >
+          Open the full map <span aria-hidden>→</span>
+        </Link>
+      </p>
     </div>
   ) : null
 
