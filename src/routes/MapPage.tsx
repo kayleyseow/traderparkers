@@ -263,7 +263,7 @@ export default function MapPage() {
         {/* Facts, numbers and sources: easier to read here than tucked in the Map Key. */}
         {data && (
           <div className="mt-6 grid gap-4 md:grid-cols-3 items-start">
-            <Facts data={data} apiRef={apiRef} />
+            <Facts data={data} apiRef={apiRef} onLayer={(id) => url.setLayer(id, true)} />
             <StatsPanel data={data} />
             <DataMethods data={data} />
           </div>

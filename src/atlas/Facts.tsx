@@ -7,7 +7,8 @@ import type { AtlasApi, AtlasData } from './types'
 const SMALL_CAPS = 'font-[var(--tj-body)] tracking-[0.18em] text-[0.6rem] uppercase font-semibold'
 
 // `store`: the fact is about a store, so Show me opens its card (and pin) too.
-type Fact = { text: string; at?: [number, number]; zoom?: number; store?: string }
+/** `layer`: a map layer Show me switches on, so what the fact is about is drawn. */
+type Fact = { text: string; at?: [number, number]; zoom?: number; store?: string; layer?: string }
 
 const rad = Math.PI / 180
 
@@ -33,7 +34,7 @@ export function sunriseUtcMinutes(lat: number, lng: number, date: Date) {
 }
 
 /** T12: a rotating line of odd facts, each with a button that flies the map there. */
-export default function Facts({ data, apiRef }: { data: AtlasData; apiRef: React.RefObject<AtlasApi | null> }) {
+export default function Facts({ data, apiRef, onLayer }: { data: AtlasData; apiRef: React.RefObject<AtlasApi | null>; onLayer?: (id: string) => void }) {
   const geo = useGeo()
   const coords = useJson<Record<string, [number, number]>>('store-coords.json')
   const elevations = useJson<Record<string, number>>('store-elevations.json')
@@ -49,7 +50,8 @@ export default function Facts({ data, apiRef }: { data: AtlasData; apiRef: React
       out.push({
         text: `The spot in the lower 48 farthest from any Trader Joe’s is in north-east ${f.state === 'MT' ? 'Montana' : f.state ?? 'the country'}, ${f.miles} miles from ${st ? `${st.name}, ${st.state}` : 'the nearest store'}.`,
         at: [f.x, f.y],
-        zoom: 2.2,
+        zoom: 4,
+        layer: 'farthest',
       })
       const lone = store(geo.stats.loneliest.store)
       if (lone) out.push({ text: `Loneliest store: ${lone.name}, ${lone.state}, ${geo.stats.loneliest.miles} miles from the next Trader Joe’s.`, at: pt(geo.stats.loneliest.store), zoom: 3, store: geo.stats.loneliest.store })
@@ -148,6 +150,7 @@ export default function Facts({ data, apiRef }: { data: AtlasData; apiRef: React
           onClick={() => {
             if (!fact.at) return
             const api = apiRef.current
+            if (fact.layer) onLayer?.(fact.layer)
             // A store fact zooms in close enough to see the store, then opens its card,
             // which drops the red pin on it.
             api?.flyTo(fact.at[0], fact.at[1], fact.store ? Math.max(fact.zoom ?? 3, 8) : (fact.zoom ?? 3))
