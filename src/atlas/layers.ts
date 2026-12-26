@@ -27,6 +27,7 @@ import { neighborsOverlay } from './overlays/neighbors'
 import { regionsOverlay } from './overlays/regions'
 import { timeZonesOverlay } from './overlays/timezones'
 import { railroadsOverlay } from './overlays/railroads'
+import { dayNightOverlay } from './overlays/daynight'
 import type { AtlasOverlay, AtlasView } from './types'
 
 /** Every view, in the order the Map Key lists them. The first is the default. */
@@ -48,6 +49,7 @@ export const OVERLAYS: AtlasOverlay[] = [
   neighborsOverlay,
   regionsOverlay,
   timeZonesOverlay,
+  dayNightOverlay,
   cityNamesOverlay,
   hexagonsOverlay,
   hotspotsOverlay,
